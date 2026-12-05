@@ -297,6 +297,7 @@ export default async function PaginaInterior(
               <div className="int-fila-texto">
                 <h2>{b.titulo[lang]}</h2>
                 <p>{b.cuerpo[lang]}</p>
+                <Enlaces lang={lang} claves={b.enlaces} />
               </div>
             </article>
           ))}
@@ -306,6 +307,7 @@ export default async function PaginaInterior(
                 <div key={b.titulo.es}>
                   <h3>{b.titulo[lang]}</h3>
                   <p>{b.cuerpo[lang]}</p>
+                  <Enlaces lang={lang} claves={b.enlaces} />
                 </div>
               ))}
             </div>
@@ -428,6 +430,24 @@ function Entorno({ lang, foto }: { lang: Idioma; foto: FotoPagina }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * Los enlaces de un bloque a las páginas que su texto nombra (`enlaces` en
+ * lib/contenido.ts). El texto decía «tiene página propia» o «see Small events»
+ * y no había dónde hacer clic; para el rastreador, esa mención no existía.
+ */
+function Enlaces({ lang, claves }: { lang: Idioma; claves?: ClaveRuta[] }) {
+  if (!claves?.length) return null;
+  return (
+    <p className="int-enlaces">
+      {claves.map((c) => (
+        <a key={c} href={href(c, lang)}>
+          {c === "faq" ? (lang === "es" ? "Preguntas frecuentes" : "Frequently asked questions") : pagina(c)?.h1[lang]}
+        </a>
+      ))}
+    </p>
   );
 }
 

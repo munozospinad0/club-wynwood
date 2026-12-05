@@ -109,6 +109,11 @@
 /* Si sobra un solo bloque ocupa la fila entera: el ancho de lectura lo pone el texto, no la rejilla. */
 .int-resto p { margin: 0; font-size: 15px; line-height: 1.68; color: #4a4335; max-width: 68ch; }
 
+/* Los enlaces de un bloque a las páginas que su texto nombra. */
+.int-fila-texto .int-enlaces,
+.int-resto .int-enlaces { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; font-size: 14px; }
+.int-enlaces a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--ocre); text-underline-offset: 4px; }
+
 /* ── el entorno: el predio sobre la manzana, al lado de sus cifras ── */
 .int-entorno {
   display: grid;

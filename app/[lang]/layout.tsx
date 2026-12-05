@@ -19,6 +19,16 @@ export function generateStaticParams() {
   return IDIOMAS.map((lang) => ({ lang }));
 }
 
+/**
+ * SOLO EXISTEN /es Y /en. Medido en producción el 5-dic-2026: /foo, /fr, /tour
+ * y /index.html respondían 200 con la portada en inglés entera, porque
+ * `asIdioma` convierte cualquier primer segmento en el idioma por defecto. Para
+ * un buscador eso es un 404 blando: direcciones infinitas con el mismo
+ * contenido. Con esto, lo que no sea un idioma de `generateStaticParams` es 404,
+ * igual que ya pasa con los slugs en [slug]/page.tsx.
+ */
+export const dynamicParams = false;
+
 export async function generateMetadata(
   { params }: { params: Promise<{ lang: string }> }
 ): Promise<Metadata> {

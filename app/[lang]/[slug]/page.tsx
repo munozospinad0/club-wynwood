@@ -216,8 +216,13 @@ export default async function PaginaInterior(
   const p = pagina(clave);
   if (!p) notFound();
 
-  const ld = grafo(localBusiness(lang), eventVenue(lang), breadcrumb(lang, p.h1[lang], url(clave, lang)));
   const heroe = heroeDe(clave, p.foto, lang);
+  const ld = grafo(
+    localBusiness(lang),
+    eventVenue(lang),
+    webPage(lang, clave, p.title[lang].split(" | ")[0], { descripcion: p.description[lang], imagen: heroe }),
+    breadcrumb(lang, p.h1[lang], url(clave, lang))
+  );
   const fotos = fotosDeBloques(p.bloques, heroe?.id, lang);
   const conFoto = p.bloques.slice(0, fotos.length);
   const resto = p.bloques.slice(fotos.length);

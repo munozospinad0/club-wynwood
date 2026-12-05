@@ -1,6 +1,6 @@
 import { VENUE, ESPACIOS, FICHA, NO_INCLUIDO } from "./venue";
 import { foto } from "./fotos";
-import { BASE, url, type Idioma } from "./i18n";
+import { BASE, url, type ClaveRuta, type Idioma } from "./i18n";
 
 /**
  * Datos estructurados, derivados de lib/venue.ts.
@@ -186,13 +186,36 @@ export function faqPage(lang: Idioma, preguntas: Pregunta[]) {
  * transcripción del recorrido guiado, que son exactamente las ocho preguntas
  * que hace un productor con su respuesta. Un modelo que quiera citar «qué pasa
  * si llueve en un venue de Wynwood» tiene ahí el párrafo entero, limpio.
+ *
+ * 5-dic-2026: también en las interiores. Solo la portada y las preguntas se
+ * declaraban como página; /en/weddings o /en/the-garden —las que traen
+ * solicitudes— llevaban el negocio y las migas, pero nada decía de qué trata
+ * esa página ni cuál es su foto. `extra` lleva la descripción y la foto que
+ * abre la página, como `ImageObject` con su pie (punto 2.5 del plan).
  */
-export function webPage(lang: Idioma, clave: "home" | "faq", nombre: string) {
+export function webPage(
+  lang: Idioma,
+  clave: ClaveRuta,
+  nombre: string,
+  extra?: { descripcion?: string; imagen?: { src: string; w: number; h: number; pie: string } | null },
+) {
   return {
     "@type": "WebPage",
     "@id": `${url(clave, lang)}#webpage`,
     url: url(clave, lang),
     name: nombre,
+    ...(extra?.descripcion ? { description: extra.descripcion } : {}),
+    ...(extra?.imagen
+      ? {
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            contentUrl: `${BASE}${extra.imagen.src}`,
+            width: extra.imagen.w,
+            height: extra.imagen.h,
+            caption: extra.imagen.pie,
+          },
+        }
+      : {}),
     inLanguage: lang === "es" ? "es-US" : "en-US",
     about: { "@id": ID_VENUE },
     isPartOf: { "@type": "WebSite", "@id": `${BASE}/#sitio`, url: BASE, name: VENUE.nombre },

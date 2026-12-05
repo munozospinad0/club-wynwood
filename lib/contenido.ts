@@ -1474,6 +1474,23 @@ export const FAQ: Array<{ q: Record<Idioma, string>; a: Record<Idioma, string> }
       en: "Yes. You can rent the Garden and the Pavilion separately or together. They sit side by side and share the central walkway, so together they work as one continuous venue rather than two separate rooms.",
     },
   },
+  /* 5-dic-2026: tres preguntas que hace quien organiza y que ninguna respuesta contestaba de frente
+     (qué eventos, si es cerrado o abierto, por dónde entra la carga). Solo con datos de venue.ts y de
+     las páginas que ya existen. Van después de la sexta para no cambiar las que la portada deja abiertas. */
+  {
+    q: { es: "¿Qué tipos de evento se pueden hacer en Club Wynwood?", en: "What kinds of events can I host at Club Wynwood?" },
+    a: {
+      es: "Bodas, quinceañeras, Sweet 16, graduaciones, bridal showers y baby showers, cumpleaños, eventos corporativos y offsites, fiestas de fin de año de empresa, activaciones de marca, pop-ups y mercados, desfiles de moda, y rodajes y sesiones de fotos. Se alquila el espacio exterior y tú traes la producción; cada tipo de evento tiene su página en este sitio.",
+      en: "Weddings, quinceañeras, Sweet 16s, graduations, bridal and baby showers, birthday parties, corporate events and offsites, company holiday parties, brand activations, pop-ups and markets, runway shows, and film and photo shoots. You rent the outdoor space and bring your own production; each event type has its own page on this site.",
+    },
+  },
+  {
+    q: { es: "¿Club Wynwood es un espacio cerrado o al aire libre?", en: "Is Club Wynwood an indoor or an outdoor venue?" },
+    a: {
+      es: "Al aire libre. El Jardín son ~18.000 ft² a cielo abierto y el Pabellón son ~4.000 ft² bajo techo de paja, abierto por los cuatro costados, sin paredes y sin aire acondicionado. El edificio de dos niveles que está al lado se alquila aparte, desde el 1 de noviembre de 2026.",
+      en: "Outdoor. The Garden is ~18,000 sq ft of open-air space and the Pavilion is ~4,000 sq ft under a thatched roof, open on all four sides, with no walls and no air conditioning. The two-level building next to them is rented separately, from November 1, 2026.",
+    },
+  },
   {
     q: { es: "¿Hasta qué hora se puede, y con cuánto volumen?", en: "How late can we go, and how loud?" },
     a: {
@@ -1486,6 +1503,13 @@ export const FAQ: Array<{ q: Record<Idioma, string>; a: Record<Idioma, string> }
     a: {
       es: "Hay estacionamiento propio. El detalle —amperaje y fase, plazas de parking, número de baños, ancho del portón de carga, curfew y límite de dB— se revisa contigo en la visita técnica: no lo publicamos porque no lo hemos medido nosotros.",
       en: "There's on-site parking. The details — amperage and phase, number of parking spaces, number of restrooms, freight gate width, curfew and decibel limit — are reviewed with you at the site visit: we don't publish them because we haven't measured them ourselves yet.",
+    },
+  },
+  {
+    q: { es: "¿Por dónde entran los proveedores y la carga?", en: "Where do vendors and trucks load in?" },
+    a: {
+      es: "Por una entrada de carga propia, en NW 1st Ct, aparte de la entrada principal por la que llegan los invitados: el montaje y la llegada no se cruzan. El ancho del portón y el horario de descarga se confirman en la visita técnica.",
+      en: "Through a separate freight entrance on NW 1st Ct, apart from the main entrance guests use, so load-in and guest arrivals don't cross. The gate width and the unloading hours are confirmed at the site visit.",
     },
   },
   {

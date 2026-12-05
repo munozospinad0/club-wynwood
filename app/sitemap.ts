@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
-import { BCP47, IDIOMAS, RUTAS, todasLasRutas, url, type ClaveRuta } from "@/lib/i18n";
+import { execSync } from "node:child_process";
+import { BASE, BCP47, IDIOMAS, IDIOMA_POR_DEFECTO, RUTAS, todasLasRutas, url, type ClaveRuta, type Idioma } from "@/lib/i18n";
+import { pagina } from "@/lib/contenido";
+import { foto, PORTADA } from "@/lib/fotos";
+import { fotoFaq, heroeDe } from "@/lib/fotosPagina";
 
 /**
  * Sitemap con alternativas por idioma.
@@ -15,10 +19,35 @@ import { BCP47, IDIOMAS, RUTAS, todasLasRutas, url, type ClaveRuta } from "@/lib
  * lastmod sale del commit, no de Date.now(): una fecha que cambia en cada build
  * sin que cambie el contenido es exactamente el patrón de "toques programados"
  * que Google aprendió a descontar.
+ *
+ * 5-dic-2026: aquí se leía `VERCEL_GIT_COMMIT_DATE`, una variable que Vercel no
+ * define (su lista de variables de sistema trae el SHA, el mensaje y el autor del
+ * commit, no la fecha). Medido en producción: las 50 URLs decían 2026-08-14, la
+ * fecha de respaldo, cuatro meses después. Ahora la fecha se le pide a git en la
+ * compilación; si git no está, queda la de respaldo, que hay que subir a mano.
  */
-const LASTMOD = new Date(
-  process.env.VERCEL_GIT_COMMIT_DATE ?? process.env.FECHA_BUILD ?? "2026-08-14"
-);
+function fechaDelCommit(): string | undefined {
+  try {
+    return execSync("git log -1 --format=%cI", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim() || undefined;
+  } catch {
+    return undefined;
+  }
+}
+const LASTMOD = new Date(process.env.FECHA_BUILD ?? fechaDelCommit() ?? "2026-12-05");
+
+/**
+ * La foto que abre cada página, para el sitemap de imágenes: es la misma que ve
+ * el visitante (lib/fotosPagina.ts), así que ninguna lleva marcas ajenas.
+ */
+function imagenDe(clave: ClaveRuta, lang: Idioma): string[] | undefined {
+  const p = pagina(clave);
+  const src =
+    clave === "home" ? foto(PORTADA).src
+    : clave === "faq" ? fotoFaq(lang).src
+    : p ? heroeDe(clave, p.foto, lang)?.src ?? p.foto.src
+    : undefined;
+  return src ? [`${BASE}${src}`] : undefined;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return todasLasRutas().map(({ clave, lang, url: loc }) => ({
@@ -26,10 +55,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: LASTMOD,
     changeFrequency: clave === "home" ? ("weekly" as const) : ("monthly" as const),
     alternates: {
-      languages: Object.fromEntries(
-        IDIOMAS.map((l) => [BCP47[l], url(clave as ClaveRuta, l)])
-      ),
+      languages: {
+        ...Object.fromEntries(
+          IDIOMAS.map((l) => [BCP47[l], url(clave as ClaveRuta, l)])
+        ),
+        // El mismo x-default que declara el <head> de cada página (lib/i18n.ts).
+        "x-default": url(clave as ClaveRuta, IDIOMA_POR_DEFECTO),
+      },
     },
+    images: imagenDe(clave as ClaveRuta, lang),
   }));
 }
 

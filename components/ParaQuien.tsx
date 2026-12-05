@@ -1,5 +1,16 @@
 import { DISPONIBILIDAD, PARA_QUIEN, USOS } from "@/lib/venue";
-import type { Idioma } from "@/lib/i18n";
+import { href, type ClaveRuta, type Idioma } from "@/lib/i18n";
+import { pagina } from "@/lib/contenido";
+
+/**
+ * Los tipos de evento con página propia (5-dic-2026). El cuerpo de la portada solo enlazaba a los dos
+ * espacios, a los aforos y a las preguntas: a bodas, corporativo o showers se llegaba únicamente por la
+ * barra y el pie. La portada es la página que más enlaces recibe, así que aquí los reparte.
+ */
+const EVENTOS: ClaveRuta[] = [
+  "bodas", "showers", "quinces", "sweet16", "graduaciones", "cumpleanosAdultos",
+  "corporativo", "offsite", "finDeAno", "artbasel", "popups", "produccion",
+];
 
 /**
  * PARA QUIÉN, DESDE CUÁNDO Y LA SEMANA QUE MANDA.
@@ -76,6 +87,18 @@ export default function ParaQuien({ lang }: { lang: Idioma }) {
           <div className="ojo" style={{ marginBottom: 14 }}>{es ? "Para quién" : "Who it's for"}</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {PARA_QUIEN.map((p) => <span key={p.en} style={etiqueta}>{es ? p.es : p.en}</span>)}
+          </div>
+        </div>
+
+        {/* ── Para qué: cada tipo de evento, con su página ── */}
+        <div style={{ gridColumn: "1 / -1" }}>
+          <div className="ojo" style={{ marginBottom: 14 }}>{es ? "Para qué" : "What you can host"}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {EVENTOS.map((c) => (
+              <a key={c} href={href(c, lang)} style={{ ...etiqueta, borderColor: "var(--tinta)", textDecoration: "none" }}>
+                {pagina(c)?.h1[lang] ?? c}
+              </a>
+            ))}
           </div>
         </div>
       </div>

@@ -196,7 +196,11 @@ export default async function Layout(
   const nombre = (clave: ClaveRuta) => PAGINAS.find((p) => p.clave === clave)?.h1[lang] ?? clave;
   const GRUPOS: Array<{ titulo: string; claves: ClaveRuta[] }> = [
     { titulo: es ? "Qué se alquila" : "The spaces", claves: ["jardin", "tikiHut", "aforos"] },
-    { titulo: es ? "Para qué" : "Events", claves: ["bodas", "quinces", "graduaciones", "corporativo", "finDeAno", "artbasel", "popups", "produccion", "pequenos", "offsite"] },
+    // 5-dic-2026: seis páginas no estaban en el pie y solo recibían enlaces de cuatro páginas cada una
+    // (las demás, de 25): bodas pequeñas, cena de ensayo, showers, Sweet 16, cumpleaños de adulto y
+    // desfiles. /en/bridal-shower-venue, una de ellas, es de las que han traído solicitudes.
+    { titulo: es ? "Celebraciones" : "Celebrations", claves: ["bodas", "bodasIntimas", "finDeSemanaBoda", "showers", "quinces", "sweet16", "graduaciones", "cumpleanosAdultos", "pequenos"] },
+    { titulo: es ? "Marcas y empresas" : "Brands and companies", claves: ["corporativo", "offsite", "finDeAno", "artbasel", "swimWeek", "popups", "produccion"] },
     { titulo: es ? "Cómo funciona" : "Planning", claves: ["guia", "barrio", "salonVsJardin", "faq"] },
   ];
 

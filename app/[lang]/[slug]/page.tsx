@@ -71,7 +71,8 @@ export async function generateMetadata(
         ? "Preguntas frecuentes de Club Wynwood: qué incluye el alquiler, cuánta gente cabe, plan de lluvia, catering y barra, estacionamiento, carga y cómo se cotiza."
         : "Club Wynwood FAQ: what the rental includes, how many people fit, the rain plan, catering and bar, parking, load-in, the liquor license and how quotes work.",
       alternates: alternativas("faq", lang),
-      openGraph: og("faq"),
+      // Sin `images`, un openGraph propio deja la página sin og:image (comprobado en la compilación): la foto que abre la página.
+      openGraph: { ...og("faq"), images: [{ url: fotoFaq(lang).src }] },
     };
   }
 

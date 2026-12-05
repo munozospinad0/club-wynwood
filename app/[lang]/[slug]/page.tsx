@@ -3,7 +3,7 @@ import Image from "next/image";
 import Cierre from "@/components/Cierre";
 import { notFound } from "next/navigation";
 import {
-  IDIOMAS, RUTAS, alternativas, asIdioma, href, url,
+  BCP47, IDIOMAS, RUTAS, alternativas, asIdioma, href, url,
   type ClaveRuta, type Idioma,
 } from "@/lib/i18n";
 import { PAGINAS, FAQ, pagina } from "@/lib/contenido";
@@ -48,13 +48,30 @@ export async function generateMetadata(
   const clave = claveDeSegmento(lang, slug);
   if (!clave) return {};
 
+  /**
+   * 5-dic-2026: el `openGraph` de una página REEMPLAZA al del layout, no se
+   * mezcla con él. Medido en producción: las interiores salían sin og:type,
+   * og:site_name ni og:locale (solo título, descripción e imagen), y ninguna
+   * página declaraba og:url. Aquí se repiten los del layout y se añade la URL.
+   */
+  const og = (c: ClaveRuta) => ({
+    type: "website" as const,
+    siteName: "Club Wynwood",
+    locale: BCP47[lang],
+    url: url(c, lang),
+  });
+
   if (clave === "faq") {
     return {
-      title: lang === "es" ? "Preguntas frecuentes" : "Frequently asked questions",
+      // El título decía solo «Frequently asked questions»: no nombraba ni una de las preguntas que se buscan.
+      title: lang === "es"
+        ? "Preguntas frecuentes: aforo, lluvia, catering y licencia de licor"
+        : "FAQ: capacity, rain plan, catering and liquor license",
       description: lang === "es"
-        ? "Qué incluye el alquiler, cuánta gente cabe, qué pasa si llueve, dónde queda y cómo se cotiza Club Wynwood."
-        : "What renting includes, how many people fit, what happens if it rains, where it is and how Club Wynwood is quoted.",
+        ? "Preguntas frecuentes de Club Wynwood: qué incluye el alquiler, cuánta gente cabe, plan de lluvia, catering y barra, estacionamiento, carga y cómo se cotiza."
+        : "Club Wynwood FAQ: what the rental includes, how many people fit, the rain plan, catering and bar, parking, load-in, the liquor license and how quotes work.",
       alternates: alternativas("faq", lang),
+      openGraph: og("faq"),
     };
   }
 
@@ -77,7 +94,7 @@ export async function generateMetadata(
     description: p.description[lang],
     alternates: alternativas(clave, lang),
     // La misma foto que abre la página: dos de las de contenido.ts llevan el parche del logo borrado.
-    openGraph: { images: [{ url: heroeDe(clave, p.foto, lang)?.src ?? p.foto.src }] },
+    openGraph: { ...og(clave), images: [{ url: heroeDe(clave, p.foto, lang)?.src ?? p.foto.src }] },
   };
 }
 

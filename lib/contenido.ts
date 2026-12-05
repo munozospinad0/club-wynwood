@@ -41,8 +41,8 @@ export const PAGINAS: Pagina[] = [
       en: "The Garden is ~18,000 sq ft of open-air space in Wynwood, Miami — the largest part of the venue, and the one you can build out freely. A paved walkway runs from the building door to the parking lot, with artificial turf on one side and sand on the other, two rows of real palms, picnic tables and six furnished cabanas.",
     },
     title: {
-      es: "El Jardín — ~18.000 ft² al aire libre en Wynwood | Club Wynwood",
-      en: "The Garden — ~18,000 sq ft outdoors in Wynwood | Club Wynwood",
+      es: "El Jardín — ~18.000 ft² al aire libre para eventos en Wynwood | Club Wynwood",
+      en: "The Garden — ~18,000 sq ft outdoor event space in Wynwood | Club Wynwood",
     },
     description: {
       es: "El Jardín de Club Wynwood: ~18.000 ft² al aire libre en Wynwood, Miami. Paseo pavimentado, césped artificial, palmeras reales y seis cabañas amuebladas.",
@@ -98,12 +98,12 @@ export const PAGINAS: Pagina[] = [
       en: "The Pavilion is ~4,000 sq ft of covered space: a thatched hip roof on nine timber posts, open on all four sides. It's the venue's permanent shade and your rain plan, with no need to change venues. It handles rain that falls straight down; on a windy day, you'll want to add side walls.",
     },
     title: {
-      es: "El Pabellón — ~4.000 ft² techados en Wynwood | Club Wynwood",
-      en: "The Pavilion — ~4,000 sq ft covered in Wynwood | Club Wynwood",
+      es: "El Pabellón — ~4.000 ft² techados para eventos en Wynwood | Club Wynwood",
+      en: "The Pavilion — ~4,000 sq ft covered event space in Wynwood | Club Wynwood",
     },
     description: {
       es: "El Pabellón: ~4.000 ft² bajo techo de paja, abierto por los cuatro costados, en Wynwood, Miami. Sombra todo el día y el plan de lluvia ya construido.",
-      en: "Club Wynwood's Pavilion: a ~4,000 sq ft thatched-roof space on a timber frame, open on all four sides. Permanent shade and a built-in rain plan in Wynwood, Miami.",
+      en: "Club Wynwood's Pavilion: a ~4,000 sq ft thatched-roof space, open on all four sides. Permanent shade and a built-in rain plan in Wynwood, Miami.",
     },
     cifras: [
       { etiqueta: { es: "Superficie techada", en: "Covered area" }, valor: { es: "~4 000 ft²", en: "~4,000 sq ft" } },
@@ -155,12 +155,12 @@ export const PAGINAS: Pagina[] = [
       en: "Club Wynwood hosts weddings of up to ~300 seated or ~600 standing guests using the whole venue. Hold the ceremony in the Garden and the reception under the Pavilion, or the other way around. The ~4,000 sq ft covered Pavilion is also your rain plan, so you never have to change venues.",
     },
     title: {
-      es: "Bodas al aire libre en Wynwood, Miami | Club Wynwood",
-      en: "Outdoor weddings in Wynwood, Miami | Club Wynwood",
+      es: "Lugar para bodas al aire libre en Wynwood, Miami | Club Wynwood",
+      en: "Outdoor wedding venue in Wynwood, Miami | Club Wynwood",
     },
     description: {
-      es: "Venue para bodas al aire libre en Wynwood, Miami: ~22.000 ft², hasta ~300 sentados y un pabellón techado de ~4.000 ft² como plan de lluvia.",
-      en: "Outdoor wedding venue in Wynwood, Miami: ~22,000 sq ft, up to ~300 seated and a ~4,000 sq ft covered pavilion as the rain plan.",
+      es: "Venue para bodas al aire libre en Wynwood, Miami: ceremonia y recepción en ~22.000 ft², hasta ~300 sentados y un pabellón techado como plan de lluvia.",
+      en: "Outdoor wedding venue in Wynwood, Miami: ceremony and reception on ~22,000 sq ft, up to ~300 seated, with a ~4,000 sq ft covered pavilion as the rain plan.",
     },
     cifras: [
       { etiqueta: { es: "Sentados", en: "Seated" }, valor: "~300" },
@@ -213,7 +213,7 @@ export const PAGINAS: Pagina[] = [
     },
     title: {
       es: "Activaciones de marca y eventos corporativos en Wynwood | Club Wynwood",
-      en: "Brand activations and corporate events in Wynwood | Club Wynwood",
+      en: "Corporate event and brand activation venue in Wynwood | Club Wynwood",
     },
     description: {
       es: "Espacio para activaciones de marca y eventos corporativos en Wynwood, Miami: ~22.000 ft² al aire libre, ~600 de pie y montaje libre.",
@@ -416,7 +416,7 @@ export const PAGINAS: Pagina[] = [
     },
     description: {
       es: "Venue al aire libre para quinceañeras en Wynwood, Miami: hasta ~300 sentados, jardín para la entrada y el vals, y ~4.000 ft² techados para la cena.",
-      en: "Open-air quinceañera venue in Wynwood, Miami: up to ~300 seated, a garden for the grand entrance and the waltz, and ~4,000 sq ft of covered space for dinner and dancing.",
+      en: "Open-air quinceañera venue in Wynwood, Miami: up to ~300 seated, a garden for the grand entrance and the waltz, and ~4,000 sq ft under cover for dinner.",
     },
     cifras: [
       { etiqueta: { es: "Sentados", en: "Seated" }, valor: "~300" },
@@ -529,8 +529,8 @@ export const PAGINAS: Pagina[] = [
       en: "Pop-up and market space in Wynwood, Miami | Club Wynwood",
     },
     description: {
-      es: "Recinto al aire libre para pop-ups y mercados en Wynwood: ~22.000 ft², paseo pavimentado para montar módulos y ~4.000 ft² techados. A 4 min a pie de Wynwood Walls.",
-      en: "Open-air space for pop-ups and markets in Wynwood: ~22,000 sq ft, a paved walkway to line with vendor booths, and ~4,000 sq ft under a roof. A four-minute walk from Wynwood Walls.",
+      es: "Recinto al aire libre para pop-ups y mercados en Wynwood: ~22.000 ft², paseo pavimentado para los módulos y ~4.000 ft² techados. A 4 min a pie de Wynwood Walls.",
+      en: "Open-air space for pop-ups and markets in Wynwood: ~22,000 sq ft, a paved walkway for vendor booths and ~4,000 sq ft under a roof. 4 minutes on foot from Wynwood Walls.",
     },
     cifras: [
       { etiqueta: { es: "Superficie", en: "Area" }, valor: { es: "~22 000 ft²", en: "~22,000 sq ft" } },
@@ -797,8 +797,8 @@ export const PAGINAS: Pagina[] = [
       en: "Company holiday party venue in Wynwood, Miami | Club Wynwood",
     },
     description: {
-      es: "Venue al aire libre para la fiesta de fin de año de tu empresa en Wynwood: cóctel en el jardín y cena bajo el pabellón techado; hasta ~300 sentados en el recinto completo.",
-      en: "Open-air venue for your company holiday party in Wynwood: cocktails in the garden and dinner under the covered pavilion; up to ~300 seated using the whole venue.",
+      es: "Venue al aire libre para la fiesta de fin de año de tu empresa en Wynwood: cóctel en el jardín y cena bajo el pabellón techado; hasta ~300 sentados.",
+      en: "Open-air venue for your company holiday party in Wynwood: cocktails in the garden and dinner under the covered pavilion; up to ~300 seated.",
     },
     cifras: [
       { etiqueta: { es: "Sentados (recinto completo)", en: "Seated (whole venue)" }, valor: "~300" },
@@ -997,7 +997,7 @@ export const PAGINAS: Pagina[] = [
     },
     description: {
       es: "Cumpleaños de adultos en Wynwood, Miami: desde 150 invitados se alquila el recinto entero, ~22.000 ft² al aire libre, licencia de licor propia y parking propio.",
-      en: "Adult birthday party venue in Wynwood, Miami: from 150 guests, you rent the whole venue — ~22,000 sq ft outdoors, with its own liquor license and on-site parking.",
+      en: "Adult birthday party venue in Wynwood, Miami: from 150 guests, you rent the whole venue: ~22,000 sq ft outdoors, its own liquor license and on-site parking.",
     },
     cifras: [
       { etiqueta: { es: "Recinto completo", en: "Whole venue" }, valor: { es: "~22.000 ft²", en: "~22,000 sq ft" } },
@@ -1123,7 +1123,7 @@ export const PAGINAS: Pagina[] = [
     },
     description: {
       es: "Bridal shower o baby shower a mediodía en Wynwood, Miami: el Pabellón suelto, ~4.000 ft² de paja abiertos por los cuatro costados, y el catering lo traes tú.",
-      en: "Open-air bridal and baby shower venue in Wynwood, Miami: book the Pavilion on its own — ~4,000 sq ft of thatched shade, open on four sides — and bring your own caterer.",
+      en: "Open-air bridal and baby shower venue in Wynwood, Miami: book the Pavilion on its own, ~4,000 sq ft of thatched shade, and bring your own caterer.",
     },
     cifras: [
       { etiqueta: { es: "Sombra bajo techo", en: "Shaded area" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
@@ -1186,7 +1186,7 @@ export const PAGINAS: Pagina[] = [
     },
     description: {
       es: "Cena de ensayo y fin de semana de boda en Wynwood, Miami: la víspera bajo el pabellón techado, el after-party en el jardín. No vendemos comida: tu catering.",
-      en: "Rehearsal dinner venue in Wynwood, Miami: Friday's dinner under the covered Pavilion, Saturday's after-party in the Garden. We don't sell food; you hire your own caterer.",
+      en: "Rehearsal dinner venue in Wynwood, Miami: Friday's dinner under the covered Pavilion, Saturday's after-party in the Garden. You hire your own caterer.",
     },
     cifras: [
       { etiqueta: { es: "Bajo techo (la cena)", en: "Covered (the dinner)" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
@@ -1249,7 +1249,7 @@ export const PAGINAS: Pagina[] = [
     },
     description: {
       es: "¿Buscas un salón de fiestas en Miami? Esto es un recinto al aire libre de ~22.000 ft² en Wynwood, con ~4.000 techados, tu catering y licencia de licor propia.",
-      en: "Looking for a party hall rental in Miami? This is a ~22,000 sq ft open-air venue in Wynwood, with ~4,000 sq ft under the Pavilion, your choice of caterer and its own liquor license.",
+      en: "Party hall rental in Miami, outdoors: a ~22,000 sq ft venue in Wynwood with ~4,000 sq ft under the Pavilion, your own caterer and its own liquor license.",
     },
     cifras: [
       { etiqueta: { es: "Techado", en: "Covered" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
@@ -1312,7 +1312,7 @@ export const PAGINAS: Pagina[] = [
     },
     description: {
       es: "Sweet 16 al aire libre en Wynwood, Miami: hasta ~150 invitados, solo el Pabellón de ~4.000 ft²; con más, el recinto completo de ~22.000 ft². Llega vacío.",
-      en: "Outdoor Sweet 16 venue in Wynwood, Miami: for up to ~150 guests, book just the ~4,000 sq ft Pavilion; for more, the whole ~22,000 sq ft venue. The space comes empty.",
+      en: "Outdoor Sweet 16 venue in Wynwood, Miami: for up to ~150 guests, book just the ~4,000 sq ft Pavilion; for more, the whole ~22,000 sq ft venue.",
     },
     cifras: [
       { etiqueta: { es: "Solo el Pabellón", en: "Pavilion only" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
@@ -1375,7 +1375,7 @@ export const PAGINAS: Pagina[] = [
     },
     description: {
       es: "Venue para desfiles y shows satélite de Swim Week en Wynwood, Miami: un paseo pavimentado de ~15 × 108 ft que ya es pasarela, backstage techado y carga aparte.",
-      en: "Runway show venue in Wynwood, Miami, for Swim Week satellite shows: a ~15 × 108 ft paved walkway that's already a runway, a covered backstage and its own load-in gate.",
+      en: "Runway show venue in Wynwood, Miami, for Swim Week satellite shows: a ~15 × 108 ft paved walkway as the runway, a covered backstage and its own load-in gate.",
     },
     cifras: [
       { etiqueta: { es: "Traza de pasarela (según plano)", en: "Runway (per site plan)" }, valor: { es: "~15 × ~108 ft", en: "~15 × ~108 ft" } },

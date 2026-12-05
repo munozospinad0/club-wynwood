@@ -46,8 +46,8 @@ export async function generateMetadata(
     metadataBase: new URL(BASE),
     title: {
       default: es
-        ? "Club Wynwood — Jardín de eventos al aire libre · Wynwood, Miami"
-        : "Club Wynwood — Open-air event garden · Wynwood, Miami",
+        ? "Club Wynwood — Lugar para eventos al aire libre en Wynwood, Miami"
+        : "Club Wynwood — Outdoor event venue for rent in Wynwood, Miami",
       template: "%s | Club Wynwood",
     },
     // Por debajo de 160 caracteres a propósito: pasado ese punto Google trunca,
@@ -56,7 +56,7 @@ export async function generateMetadata(
     // uno corto. Se comprueba con `.qa/meta-largas.mjs`.
     description: es
       ? "Venue al aire libre en Wynwood, Miami: ~22.000 ft² entre jardín y pabellón techado, ~600 de pie. Tú traes la producción; nosotros el espacio."
-      : "Open-air event venue in Wynwood, Miami: ~22,000 sq ft of garden and covered pavilion, with room for ~600 standing. You bring the production; we provide the space.",
+      : "Outdoor event venue for rent in Wynwood, Miami: ~22,000 sq ft of garden and covered pavilion, ~600 standing. You bring the production; we provide the space.",
     alternates: alternativas("home", lang),
     // Cerrado mientras esto viva en Vercel: robots.txt solo frena el rastreo,
     // no la indexación de una URL que alguien enlace. La meta sí. Se necesitan

@@ -1,12 +1,17 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { IDIOMA_POR_DEFECTO } from "@/lib/i18n";
 
 /**
  * La raíz redirige al idioma por defecto, CONSERVANDO EL QUERY STRING.
  *
- * Se hace con redirect() del servidor (307) y no con JavaScript en cliente:
+ * Se hace con una redirección del servidor y no con JavaScript en cliente:
  * los rastreadores de IA priorizan velocidad sobre ejecutar scripts, y una
  * redirección en cliente los deja mirando una página vacía.
+ *
+ * 5-dic-2026: es permanente (308) y no temporal (307). La raíz siempre va al
+ * mismo sitio —no se negocia el idioma—, y la raíz es la dirección que enlazan
+ * los directorios y los perfiles: con una temporal el buscador puede quedarse
+ * con «/» como dirección buena en vez de pasarle la señal a /en.
  *
  * ─────────────────────────────────────────────────────────────────────────
  * POR QUÉ SE ARRASTRAN LOS PARÁMETROS, Y POR QUÉ ERA URGENTE
@@ -37,5 +42,5 @@ export default async function Raiz({
     else if (valor !== undefined) q.set(clave, valor);
   }
   const cola = q.toString();
-  redirect(`/${IDIOMA_POR_DEFECTO}${cola ? `?${cola}` : ""}`);
+  permanentRedirect(`/${IDIOMA_POR_DEFECTO}${cola ? `?${cola}` : ""}`);
 }

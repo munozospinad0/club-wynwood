@@ -152,6 +152,8 @@ const SIN_PALAPA: Array<[RegExp, string]> = [
   [/la palapa techada/g, "el pabellón techado"],
   [/de la palapa/g, "del pabellón"],
   [/la palapa/g, "el pabellón"],
+  // «Para eso está la palapa: … y abierta por los cuatro costados» quedaba «el pabellón … abierta».
+  [/y abierta por los cuatro costados/g, "y abierto por los cuatro costados"],
   [/the thatched structure/g, "the covered pavilion"],
   [/the structure/g, "the pavilion"],
 ];

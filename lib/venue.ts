@@ -83,11 +83,8 @@ export const NO_INCLUIDO = [
  * noviembre. Dos tipos de uso: evento y oficina (el edificio). La cocina del
  * edificio es un adicional. El recinto tiene licencia de licor propia, con su
  * propio número (no todos los venues la tienen): se dice, no se publica el número.
+ * Desde el 15-dic-2026 el sitio dice «disponible ya»: las dos fechas pasaron.
  */
-export const DISPONIBILIDAD = {
-  exterior: { desde: "2026-10-01", es: "1 de octubre de 2026", en: "October 1, 2026" },
-  edificio: { desde: "2026-11-01", es: "1 de noviembre de 2026", en: "November 1, 2026" },
-} as const;
 export const USOS = [
   { clave: "evento", es: "Eventos", en: "Events", detalleEs: "El jardín, el pabellón, o todo junto; el edificio como salón, camerinos o plan B.", detalleEn: "The Garden, the Pavilion or both; the building as an indoor hall, green rooms or a backup plan." },
   { clave: "oficina", es: "Oficina", en: "Office", detalleEs: "El edificio de dos niveles, desde el 1 de noviembre, como sede o espacio de trabajo.", detalleEn: "The two-level building, available from November 1 as an office or workspace." },
@@ -172,7 +169,7 @@ export const FICHA: Dato[] = [
     valorEs: "Propia, con número de licencia propio", valorEn: "The venue's own, with its own license number",
     estado: "verificado", fuente: "Daniel, 7-sep-2026: licencia de licor de Miami válida para el club, número propio" },
   { clave: "disponibilidad", es: "Disponibilidad", en: "Availability",
-    valorEs: "Exterior desde el 1 oct 2026 · edificio desde el 1 nov 2026", valorEn: "Outdoors from Oct 1, 2026 · building from Nov 1, 2026",
+    valorEs: "Disponible ya: exterior y edificio (el edificio se alquila aparte)", valorEn: "Available now: outdoors and the building (rented separately)",
     estado: "verificado", fuente: "Daniel, 7-sep-2026" },
   { clave: "accesos", es: "Entradas", en: "Entrances",
     valorEs: "Principal por NW 21st Ct (invitados) · carga por NW 1st Ct", valorEn: "Main on NW 21st Ct (guests) · freight on NW 1st Ct",

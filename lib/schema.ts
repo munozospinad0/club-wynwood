@@ -23,6 +23,13 @@ const ID_NEGOCIO = `${BASE}/#negocio`;
 const ID_VENUE = `${BASE}/#venue`;
 
 /**
+ * Los perfiles del Club en otras webs (15-dic-2026). Google: `sameAs` es «The URL
+ * of a page on another website with additional information about your
+ * organization». La página de Facebook no tiene nombre de usuario: va por su id.
+ */
+const PERFILES = ["https://www.instagram.com/club.wynwood/", "https://www.facebook.com/1267838203087103"];
+
+/**
  * LAS FOTOS, EN EL SCHEMA. Para un venue son el campo que más pesa: Google las
  * usa en el panel de conocimiento y en el paquete local, y los motores
  * generativos las citan al describir el sitio. Una sola imagen es lo mínimo;
@@ -68,6 +75,10 @@ export function localBusiness(lang: Idioma) {
     name: VENUE.nombre,
     description: desc,
     url: url("home", lang),
+    // El logo dorado sobre blanco, el de la marca (Google: «can help Google better
+    // understand which logo you want to show»).
+    logo: `${BASE}/evento-nov18/logo-club-wynwood.png`,
+    sameAs: PERFILES,
     telephone: VENUE.telefono,
     email: VENUE.email,
     image: FOTOS,

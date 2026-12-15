@@ -731,19 +731,19 @@ export const PAGINAS: Pagina[] = [
     ojo: { es: "Temporada · diciembre", en: "Season · December" },
     h1: { es: "Art Basel y Miami Art Week", en: "Art Basel and Miami Art Week" },
     respuesta: {
-      es: "Miami Art Week 2026 va del 30 de noviembre al 6 de diciembre, y este recinto está dentro del Arts District, a tres cuadras de Mana Wynwood —donde se montan Red Dot y Spectrum— y a cuatro minutos a pie de Wynwood Walls. Son ~22.000 ft² al aire libre con ~4.000 techados, aforo de ~600 de pie, estacionamiento propio y licencia de licor propia.",
-      en: "Miami Art Week 2026 runs from November 30 to December 6, and this venue is inside the Arts District, three blocks from Mana Wynwood (home to Red Dot and Spectrum) and a four-minute walk from Wynwood Walls: ~22,000 sq ft outdoors, ~4,000 of them covered, room for ~600 standing, on-site parking and its own liquor license.",
+      es: "Para Miami Art Week, este recinto está dentro del Arts District, a tres cuadras de Mana Wynwood —donde se montan Red Dot y Spectrum— y a cuatro minutos a pie de Wynwood Walls. Son ~22.000 ft² al aire libre con ~4.000 techados, aforo de ~600 de pie, estacionamiento propio y licencia de licor propia.",
+      en: "For Miami Art Week, this venue is inside the Arts District, three blocks from Mana Wynwood (home to Red Dot and Spectrum) and a four-minute walk from Wynwood Walls: ~22,000 sq ft outdoors, ~4,000 of them covered, room for ~600 standing, on-site parking and its own liquor license.",
     },
     title: {
-      es: "Venue para Miami Art Week 2026 en Wynwood, Miami | Club Wynwood",
-      en: "Miami Art Week 2026 venue in Wynwood, Miami | Club Wynwood",
+      es: "Venue para Miami Art Week en Wynwood, Miami | Club Wynwood",
+      en: "Miami Art Week venue in Wynwood, Miami | Club Wynwood",
     },
     description: {
-      es: "Recinto al aire libre de ~22.000 ft² en Wynwood para Miami Art Week 2026, del 30 de noviembre al 6 de diciembre. A tres cuadras de Mana.",
-      en: "A ~22,000 sq ft open-air site in Wynwood for Miami Art Week 2026, November 30 to December 6. Three blocks from Mana Wynwood.",
+      es: "Recinto al aire libre de ~22.000 ft² en Wynwood para Miami Art Week, con pabellón techado. A tres cuadras de Mana.",
+      en: "A ~22,000 sq ft open-air site in Wynwood for Miami Art Week, with a covered pavilion. Three blocks from Mana Wynwood.",
     },
     cifras: [
-      { etiqueta: { es: "Miami Art Week 2026", en: "Miami Art Week 2026" }, valor: { es: "30 nov – 6 dic", en: "Nov 30 – Dec 6" } },
+      { etiqueta: { es: "A Wynwood Walls", en: "To Wynwood Walls" }, valor: { es: "4 min a pie", en: "4-min walk" } },
       { etiqueta: { es: "A Mana Wynwood", en: "To Mana Wynwood" }, valor: { es: "3 cuadras", en: "3 blocks" } },
       { etiqueta: { es: "De pie", en: "Standing" }, valor: "~600" },
     ],
@@ -791,11 +791,11 @@ export const PAGINAS: Pagina[] = [
         },
       },
       {
-        titulo: { es: "Del 30 de noviembre al 6 de diciembre", en: "November 30 to December 6" },
+        titulo: { es: "La semana más disputada del año", en: "The busiest week of the year" },
         enlaces: ["swimWeek"],
         cuerpo: {
-          es: "Miami Art Week 2026 va del 30 de noviembre al 6 de diciembre, con Art Basel Miami Beach del 4 al 6. Es la semana más disputada del año en el barrio. Si tu activación necesita permiso de evento especial de la City of Miami, conviene empezar pronto: el equipo lo revisa contigo. Escríbenos con la fecha y el aforo y te decimos disponibilidad real. Si lo tuyo es la otra semana grande del año, un desfile satélite de Miami Swim Week, tiene página propia: Desfiles de moda.",
-          en: "Miami Art Week 2026 runs from November 30 to December 6, with Art Basel Miami Beach from December 4 to 6. It's the busiest week of the year in this neighborhood. If your activation needs a City of Miami special-event permit, it's best to start early: our team will go through it with you. Send us your date and guest count and we'll reply with real availability. Planning a Miami Swim Week satellite show instead? See Runway shows.",
+          es: "Miami Art Week, con Art Basel Miami Beach, es la semana más disputada del año en el barrio. Si tu activación necesita permiso de evento especial de la City of Miami, conviene empezar pronto: el equipo lo revisa contigo. Escríbenos con la fecha y el aforo y te decimos disponibilidad real. Si lo tuyo es la otra semana grande del año, un desfile satélite de Miami Swim Week, tiene página propia: Desfiles de moda.",
+          en: "Miami Art Week, with Art Basel Miami Beach, is the busiest week of the year in this neighborhood. If your activation needs a City of Miami special-event permit, it's best to start early: our team will go through it with you. Send us your date and guest count and we'll reply with real availability. Planning a Miami Swim Week satellite show instead? See Runway shows.",
         },
       },
       {
@@ -1559,8 +1559,8 @@ export const FAQ: Array<{ q: Record<Idioma, string>; a: Record<Idioma, string> }
   {
     q: { es: "¿Desde cuándo se puede reservar?", en: "When can I book it?" },
     a: {
-      es: "El exterior —el Jardín y el Pabellón— está disponible desde el 1 de octubre de 2026. El edificio, desde el 1 de noviembre de 2026. Para Miami Art Week (30 de noviembre al 6 de diciembre), escríbenos con tu fecha y el equipo revisa la disponibilidad.",
-      en: "The outdoor venue — the Garden and the Pavilion — is available from October 1, 2026, and the building from November 1, 2026. For Miami Art Week (November 30 to December 6), send us your date and our team will check availability.",
+      es: "El exterior —el Jardín y el Pabellón— y el edificio ya están disponibles; el edificio se alquila aparte. Escríbenos con tu fecha y el equipo revisa la disponibilidad.",
+      en: "The outdoor venue — the Garden and the Pavilion — and the building are available now; the building is rented separately. Send us your date and our team will check availability.",
     },
   },
   {

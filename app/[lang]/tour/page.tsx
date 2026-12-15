@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { asIdioma, BASE, IDIOMAS, type Idioma } from "@/lib/i18n";
-import { FICHA, VENUE, DISPONIBILIDAD, USOS } from "@/lib/venue";
+import { FICHA, VENUE, USOS } from "@/lib/venue";
 import Recorrido from "@/components/Recorrido";
 import Formulario from "@/components/Formulario";
 import BotonRecorrido from "@/components/BotonRecorrido";
@@ -126,8 +126,8 @@ export default async function Landing({ params }: { params: Promise<{ lang: stri
 
           <p className="lp-nota">
             {es
-              ? `Exterior disponible desde el ${DISPONIBILIDAD.exterior.es} · edificio desde el ${DISPONIBILIDAD.edificio.es}.`
-              : `Outdoors available from ${DISPONIBILIDAD.exterior.en} · the building from ${DISPONIBILIDAD.edificio.en}.`}
+              ? "El exterior y el edificio ya están disponibles; el edificio se alquila aparte."
+              : "The outdoor venue and the building are available now; the building is rented separately."}
           </p>
         </div>
 

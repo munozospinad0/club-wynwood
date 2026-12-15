@@ -96,3 +96,9 @@ se descarga una vez:
    voz con las marcas de tiempo que apunta la página. Unos cuatro minutos por archivo.
 
 Detalle y decisiones en `ESTADO.md`.
+
+## Avisar a Bing después de publicar (15-dic-2026)
+
+`node herramientas/indexnow.mjs --ya` manda las URL del sitemap a IndexNow, que las comparte con Bing
+y los demás buscadores que lo usan (Copilot lee de Bing). Sin `--ya` solo las lista. Correrlo después
+de cada despliegue a producción que cambie texto.

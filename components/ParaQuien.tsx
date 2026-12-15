@@ -1,4 +1,4 @@
-import { DISPONIBILIDAD, PARA_QUIEN, USOS } from "@/lib/venue";
+import { PARA_QUIEN, USOS } from "@/lib/venue";
 import { href, type ClaveRuta, type Idioma } from "@/lib/i18n";
 import { pagina } from "@/lib/contenido";
 
@@ -39,9 +39,9 @@ export default function ParaQuien({ lang }: { lang: Idioma }) {
 
         {/* ── Art Week: la fecha que manda ── */}
         <div>
-          <div className="ojo" style={{ marginBottom: 16 }}>{es ? "Miami Art Week 2026" : "Miami Art Week 2026"}</div>
+          <div className="ojo" style={{ marginBottom: 16 }}>Miami Art Week</div>
           <h2 style={{ marginBottom: 14 }}>
-            {es ? <>30 de noviembre al 6 de diciembre.<br />Consulta tu fecha.</> : <>November 30 to December 6.<br />Ask about your date.</>}
+            {es ? <>¿Planeas para Art Week?<br />Consulta tu fecha.</> : <>Planning for Art Week?<br />Ask about your date.</>}
           </h2>
           <p style={{ margin: "0 0 18px", fontSize: 15, lineHeight: 1.65, color: "var(--texto)", maxWidth: "46ch" }}>
             {es
@@ -63,8 +63,8 @@ export default function ParaQuien({ lang }: { lang: Idioma }) {
           <div className="ojo" style={{ marginBottom: 16 }}>{es ? "Disponibilidad y usos" : "Availability and uses"}</div>
           <dl style={{ margin: "0 0 26px" }}>
             {[
-              { k: es ? "Exterior: jardín y Pabellón" : "Outdoors: the Garden and the Pavilion", v: es ? `desde el ${DISPONIBILIDAD.exterior.es}` : `from ${DISPONIBILIDAD.exterior.en}` },
-              { k: es ? "Edificio · 2 niveles" : "Building · 2 levels", v: es ? `desde el ${DISPONIBILIDAD.edificio.es}` : `from ${DISPONIBILIDAD.edificio.en}` },
+              { k: es ? "Exterior: jardín y Pabellón" : "Outdoors: the Garden and the Pavilion", v: es ? "disponible ya" : "available now" },
+              { k: es ? "Edificio · 2 niveles" : "Building · 2 levels", v: es ? "disponible ya, se alquila aparte" : "available now, rented separately" },
             ].map((f) => (
               <div key={f.k} style={{ display: "flex", justifyContent: "space-between", gap: 20, padding: "11px 0", borderBottom: "1px solid var(--regla)" }}>
                 <dt style={{ fontSize: 14.5 }}>{f.k}</dt>

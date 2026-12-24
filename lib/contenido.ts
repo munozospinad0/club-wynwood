@@ -15,6 +15,10 @@ import type { Idioma, ClaveRuta } from "./i18n";
 
 export interface Bloque {
   titulo: Record<Idioma, string>;
+  /** Lo que se lee de un vistazo, en una o dos frases. Cuando está, el cuerpo queda plegado debajo (sigue entero en el HTML). */
+  corto?: Record<Idioma, string>;
+  /** Solo en la guía: lo que responde Club Wynwood a esa pregunta. */
+  aqui?: Record<Idioma, string>;
   cuerpo: Record<Idioma, string>;
   /**
    * Las páginas que este bloque nombra («tiene página propia», «see Small
@@ -27,8 +31,12 @@ export interface Bloque {
 
 export interface Pagina {
   clave: Exclude<ClaveRuta, "home" | "faq">;
+  /** De qué va la página, con la palabra que se busca. Va dentro del h1, encima del titular. */
   ojo: Record<Idioma, string>;
+  /** El nombre corto: migas, pie, tarjetas y enlaces. */
   h1: Record<Idioma, string>;
+  /** El titular grande: la razón para elegir el sitio, en una frase. */
+  titular: Record<Idioma, string>;
   /** El bloque de respuesta. 40-60 palabras, conclusión primero. */
   respuesta: Record<Idioma, string>;
   title: Record<Idioma, string>;
@@ -41,8 +49,9 @@ export interface Pagina {
 export const PAGINAS: Pagina[] = [
   {
     clave: "jardin",
-    ojo: { es: "Espacio 01 · al aire libre", en: "Space 01 · open-air" },
+    ojo: { es: "El Jardín, al aire libre", en: "The Garden, open-air" },
     h1: { es: "El Jardín", en: "The Garden" },
+    titular: { es: "Un jardín entre palmeras, en pleno Wynwood.", en: "A palm garden in the middle of Wynwood." },
     respuesta: {
       es: "El Jardín son ~18.000 ft² de exterior continuo en Wynwood, Miami: la superficie mayor del recinto y la que admite montaje libre. Un paseo pavimentado baja de la puerta del edificio al estacionamiento, con césped artificial del lado del pabellón y arena del lado de las cabañas, dos hileras de palmeras reales, un área de arena con mesas de picnic y seis cabañas amuebladas.",
       en: "The Garden is ~18,000 sq ft of open-air space in Wynwood, Miami — the largest part of the venue, and the one you can build out freely. A paved walkway runs from the building door to the parking lot, with artificial turf on one side and sand on the other, two rows of real palms, picnic tables and six furnished cabanas.",
@@ -56,7 +65,7 @@ export const PAGINAS: Pagina[] = [
       en: "Club Wynwood's Garden: ~18,000 sq ft of outdoor space in Wynwood, Miami, with a paved walkway, artificial turf, two rows of palms and six furnished cabanas.",
     },
     cifras: [
-      { etiqueta: { es: "Superficie", en: "Area" }, valor: { es: "~18 000 ft²", en: "~18,000 sq ft" } },
+      { etiqueta: { es: "Superficie", en: "Area" }, valor: { es: "~18.000 ft²", en: "~18,000 sq ft" } },
       { etiqueta: { es: "Cabañas amuebladas", en: "Furnished cabanas" }, valor: "6" },
       { etiqueta: { es: "De pie (recinto completo)", en: "Standing (whole venue)" }, valor: "~600" },
     ],
@@ -74,6 +83,10 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "Qué hay en el suelo", en: "What's on the ground" },
+        corto: {
+          es: "Un paseo pavimentado al centro, césped artificial a un lado y arena al otro. Tres superficies a pocos pasos, cerradas por setos.",
+          en: "A paved walkway down the middle, artificial turf on one side and sand on the other. Three surfaces a few steps apart, enclosed by hedges.",
+        },
         enlaces: ["offsite"],
         cuerpo: {
           es: "Paseo pavimentado central de la puerta al estacionamiento, con césped artificial a un lado y arena al otro. Setos perimetrales cierran el recinto y mesas de picnic fijas completan el mobiliario existente. El paseo es pavimento firme; lo que vaya sobre la arena se revisa contigo en la visita. El paseo mide unos 15 ft de ancho por 108 de largo, según el plano del predio; medida aproximada hasta contrastarla con el levantamiento. Tres superficies a pocos metros es también lo que aprovecha un offsite de empresa para zonificar sin mover mobiliario.",
@@ -100,8 +113,9 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "tikiHut",
-    ojo: { es: "Espacio 02 · techado", en: "Space 02 · covered" },
+    ojo: { es: "El Pabellón, techado", en: "The Pavilion, covered" },
     h1: { es: "El Pabellón", en: "The Pavilion" },
+    titular: { es: "El techo que salva la fecha.", en: "The roof that saves the date." },
     respuesta: {
       es: "El Pabellón son ~4.000 ft² techados: techo de paja a cuatro aguas sobre nueve postes de madera, abierto por los cuatro costados. Es la zona de sombra permanente del recinto y el plan anti-lluvia de la fecha, sin mover el evento de sede. Para el agua que cae recta basta solo; con viento conviene cerrar los costados.",
       en: "The Pavilion is ~4,000 sq ft of covered space: a thatched hip roof on nine timber posts, open on all four sides. It's the venue's permanent shade and your rain plan, with no need to change venues. It handles rain that falls straight down; on a windy day, you'll want to add side walls.",
@@ -115,8 +129,8 @@ export const PAGINAS: Pagina[] = [
       en: "Club Wynwood's Pavilion: a ~4,000 sq ft thatched-roof space, open on all four sides. Permanent shade and a built-in rain plan in Wynwood, Miami.",
     },
     cifras: [
-      { etiqueta: { es: "Superficie techada", en: "Covered area" }, valor: { es: "~4 000 ft²", en: "~4,000 sq ft" } },
-      { etiqueta: { es: "Recinto completo", en: "Whole venue" }, valor: { es: "~22 000 ft²", en: "~22,000 sq ft" } },
+      { etiqueta: { es: "Superficie techada", en: "Covered area" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
+      { etiqueta: { es: "Recinto completo", en: "Whole venue" }, valor: { es: "~22.000 ft²", en: "~22,000 sq ft" } },
       { etiqueta: { es: "Sentados (recinto completo)", en: "Seated (whole venue)" }, valor: "~300" },
     ],
     foto: {
@@ -133,6 +147,10 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "Por qué importa en Miami", en: "Why it matters in Miami" },
+        corto: {
+          es: "El evento tiene a dónde moverse sin cancelar: el techo es fijo y ya está ahí. Con viento, conviene cerrar los costados.",
+          en: "Your event has somewhere to go instead of being canceled: the roof is permanent and already there. On a windy day, add side walls.",
+        },
         enlaces: ["bodasIntimas"],
         cuerpo: {
           es: "Una fecha al aire libre en Miami depende del cielo. ~4.000 ft² techados significan que el evento tiene a dónde moverse sin cancelar. La cubierta es fija y ya está ahí: para el agua que cae recta basta sola, y con viento conviene cerrar los costados. Contratado suelto, sin el jardín, es además el formato de una boda pequeña de 30 a 80: ceremonia, cena y baile bajo la misma paja.",
@@ -141,10 +159,14 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Abierta por los costados", en: "Open on all sides" },
+        corto: {
+          es: "Corre el aire y se ve el jardín. Se alquila solo: para menos de ~150 invitados suele ser la medida justa, según el montaje.",
+          en: "The air moves and the Garden stays in view. You can rent it on its own: for fewer than ~150 guests it's usually the right size, depending on the layout.",
+        },
         enlaces: ["pequenos", "sweet16"],
         cuerpo: {
           es: "No es una sala: no hay cerramiento. Eso mantiene la ventilación y la continuidad visual con el Jardín, y es la razón por la que el recinto se lee como un solo espacio y no como dos. Se contrata suelto, sin el jardín: para un evento pequeño o un Sweet 16 de menos de ~150 invitados suele ser la medida justa, según el montaje; se confirma en la visita.",
-          en: "It isn't a room: there are no walls. That keeps the air moving and the view open to the Garden, which is why the whole property feels like one space rather than two. You can book it on its own, without the Garden; for a small event or a Sweet 16 with fewer than ~150 guests, it's usually the right size, according to the layout; confirmed at the site visit.",
+          en: "It isn't a room: there are no walls. That keeps the air moving and the view open to the Garden, which is why the whole property feels like one space rather than two. You can book it on its own, without the Garden; for a small event or a Sweet 16 with fewer than ~150 guests, it's usually the right size, depending on the layout and confirmed at the site visit.",
         },
       },
       {
@@ -159,8 +181,9 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "bodas",
-    ojo: { es: "Uso · boda", en: "Use · wedding" },
+    ojo: { es: "Bodas en Wynwood, Miami", en: "Weddings in Wynwood, Miami" },
     h1: { es: "Bodas", en: "Weddings" },
+    titular: { es: "Cásate entre palmeras. Si llueve, hay techo.", en: "Marry under the palms. If it rains, there's a roof." },
     respuesta: {
       es: "Club Wynwood admite bodas de hasta ~300 invitados sentados o ~600 de pie usando el recinto completo. La ceremonia va en el Jardín y la recepción bajo el pabellón, o al revés, y los ~4.000 ft² techados son el plan de lluvia sin cambiar de sede.",
       en: "Club Wynwood hosts weddings of up to ~300 seated or ~600 standing guests using the whole venue. Hold the ceremony in the Garden and the reception under the Pavilion, or the other way around. The ~4,000 sq ft covered Pavilion is also your rain plan, so you never have to change venues.",
@@ -176,7 +199,7 @@ export const PAGINAS: Pagina[] = [
     cifras: [
       { etiqueta: { es: "Sentados", en: "Seated" }, valor: "~300" },
       { etiqueta: { es: "De pie", en: "Standing" }, valor: "~600" },
-      { etiqueta: { es: "Plan de lluvia", en: "Rain plan" }, valor: { es: "~4 000 ft²", en: "~4,000 sq ft" } },
+      { etiqueta: { es: "Plan de lluvia", en: "Rain plan" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
     ],
     foto: {
       src: "/fotos/cw-50-pabellon-dron.webp",
@@ -192,18 +215,22 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "Dos ambientes en un recinto", en: "Two settings, one site" },
+        corto: {
+          es: "Ceremonia, cóctel y baile en espacios distintos, sin que nadie salga del recinto. Tiene sentido desde unos 80 invitados.",
+          en: "Ceremony, cocktail hour and dancing in different spaces, and nobody leaves the property. It makes sense from about 80 guests up.",
+        },
         enlaces: ["bodasIntimas", "finDeSemanaBoda"],
         cuerpo: {
-          es: "El Jardín y el Pabellón son contiguos y comparten el paseo. Eso permite separar ceremonia, cóctel y baile sin que los invitados salgan del recinto ni haya traslado. Ese reparto tiene sentido a partir de unos 80 invitados; por debajo, el recinto completo queda grande y la boda cabe en el Pabellón solo: son las bodas pequeñas de 30 a 80. La cena de ensayo tiene su propia página: la misma dirección, la noche anterior.",
-          en: "The Garden and the Pavilion sit side by side and share the walkway, so you can hold the ceremony, cocktail hour and dancing in different spaces without guests ever leaving the property. That split makes sense from about 80 guests up. With fewer guests, the whole venue feels too big and the Pavilion alone is enough — see Small weddings (30 to 80 guests). The rehearsal dinner has its own page: same address, the night before.",
+          es: "El Jardín y el Pabellón son contiguos y comparten el paseo. Eso permite separar ceremonia, cóctel y baile sin que los invitados salgan del recinto ni haya traslado. Ese reparto tiene sentido a partir de unos 80 invitados; por debajo, el recinto completo queda grande y la boda cabe en el Pabellón solo: son las bodas pequeñas de 30 a 80.",
+          en: "The Garden and the Pavilion sit side by side and share the walkway, so you can hold the ceremony, cocktail hour and dancing in different spaces without guests ever leaving the property. That split makes sense from about 80 guests up. With fewer guests, the whole venue feels too big and the Pavilion alone is enough — see Small weddings (30 to 80 guests).",
         },
       },
       {
         titulo: { es: "Tu planner, tus proveedores", en: "Your planner, your vendors" },
         enlaces: ["showers"],
         cuerpo: {
-          es: "No imponemos catering ni decoración. Trabajas con tu wedding planner y tus proveedores; nosotros entregamos el espacio. Las seis cabañas amuebladas y las mesas de picnic ya están en el jardín. El bridal shower, meses antes, cabe en el Pabellón suelto: está en la página de showers.",
-          en: "We don't require a caterer or a decorator. You work with your own wedding planner and vendors; we provide the space. The six furnished cabanas and the picnic tables are already in the Garden. For the bridal shower a few months earlier, the Pavilion on its own is enough — see the showers page.",
+          es: "No imponemos catering ni decoración. Trabajas con tu wedding planner y tus proveedores; nosotros entregamos el espacio. Las seis cabañas amuebladas y las mesas de picnic ya están en el jardín. El bridal shower, meses antes, cabe en el Pabellón suelto.",
+          en: "We don't require a caterer or a decorator. You work with your own wedding planner and vendors; we provide the space. The six furnished cabanas and the picnic tables are already in the Garden. For the bridal shower a few months earlier, the Pavilion on its own is enough.",
         },
       },
       {
@@ -219,8 +246,9 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "corporativo",
-    ojo: { es: "Uso · marca", en: "Use · brand" },
+    ojo: { es: "Activaciones y eventos de empresa en Wynwood", en: "Brand activations and corporate events in Wynwood" },
     h1: { es: "Activaciones y corporativo", en: "Brand activations and corporate events" },
+    titular: { es: "Un lienzo en blanco para tu marca.", en: "A blank canvas for your brand." },
     respuesta: {
       es: "Club Wynwood son ~22.000 ft² al aire libre en el Wynwood Arts District con aforo de ~600 de pie. El recinto llega vacío: la agencia monta la marca sin pelear con la decoración de nadie, sobre superficie firme y con límites claros.",
       en: "Club Wynwood offers ~22,000 sq ft of outdoor space in the Wynwood Arts District, with room for ~600 people standing. You get the venue empty, so your agency can build the brand experience without working around someone else's decor — on firm ground and within clear boundaries.",
@@ -235,8 +263,8 @@ export const PAGINAS: Pagina[] = [
     },
     cifras: [
       { etiqueta: { es: "De pie", en: "Standing" }, valor: "~600" },
-      { etiqueta: { es: "Superficie total", en: "Total area" }, valor: { es: "~22 000 ft²", en: "~22,000 sq ft" } },
-      { etiqueta: { es: "Techado", en: "Covered" }, valor: { es: "~4 000 ft²", en: "~4,000 sq ft" } },
+      { etiqueta: { es: "Superficie total", en: "Total area" }, valor: { es: "~22.000 ft²", en: "~22,000 sq ft" } },
+      { etiqueta: { es: "Techado", en: "Covered" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
     ],
     foto: {
       src: "/fotos/cw-50-pabellon-dron.webp",
@@ -252,10 +280,14 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "Un lienzo, no un salón", en: "A canvas, not a ballroom" },
+        corto: {
+          es: "El recinto llega vacío y no impone estética: superficie firme, límites claros y nada que compita con lo que montas.",
+          en: "The venue comes empty and has no look of its own: firm ground, clear boundaries and nothing competing with what you build.",
+        },
         enlaces: ["faq", "swimWeek", "salonVsJardin"],
         cuerpo: {
-          es: "La razón por la que una marca elige este recinto es que no tiene estética propia que imponer. Superficie firme, límites claros y lo que incluye el alquiler explicado en las preguntas frecuentes. Si la activación es un desfile o una presentación de colección, la pasarela sobre el paseo tiene página propia: Desfiles de moda. Esta página es para marcas y empresas; si lo que buscas es un salón de fiestas para una celebración familiar, la comparación salón/jardín está en «Salón de fiestas en Miami, al aire libre».",
-          en: "Brands choose this venue because it has no look of its own to impose: firm ground, clear boundaries and what's included spelled out in the FAQ. If your activation is a runway show or a collection launch, see Runway shows — the walkway doubles as a runway. This page is for brands and companies; if you're looking for a party hall for a family celebration, see “Outdoor party hall rental in Miami,” which compares a hall with this garden.",
+          es: "La razón por la que una marca elige este recinto es que no tiene estética propia que imponer. Superficie firme, límites claros y lo que incluye el alquiler explicado en las preguntas frecuentes.",
+          en: "Brands choose this venue because it has no look of its own to impose: firm ground, clear boundaries and what's included spelled out in the FAQ.",
         },
       },
       {
@@ -270,8 +302,8 @@ export const PAGINAS: Pagina[] = [
         titulo: { es: "Lo que decide un productor", en: "What producers need to know" },
         enlaces: ["offsite"],
         cuerpo: {
-          es: "Potencia, load-in, ancho de portón, parking, curfew y límite de dB se revisan contigo en la visita técnica. Preferimos eso a publicar cifras que luego no se sostengan. Si lo que traes no es una marca ni un lanzamiento sino tu propio equipo —un retiro, una jornada de trabajo fuera de la oficina—, esa es otra página: offsite de empresa.",
-          en: "Power, load-in, gate width, parking, curfew and decibel limit are reviewed with you at the site visit. We'd rather do that than publish figures that might not hold up. If you're not bringing a brand or a launch but your own team — a retreat or a day away from the office — see Corporate offsites.",
+          es: "Potencia, load-in, ancho de portón, parking, curfew y límite de dB se revisan contigo en la visita técnica. Preferimos eso a publicar cifras que luego no se sostengan.",
+          en: "Power, load-in, gate width, parking, curfew and decibel limit are reviewed with you at the site visit. We'd rather do that than publish figures that might not hold up.",
         },
       },
     ],
@@ -279,8 +311,9 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "produccion",
-    ojo: { es: "Uso · producción", en: "Use · production" },
+    ojo: { es: "Rodajes y producción en Wynwood", en: "Film and photo shoots in Wynwood" },
     h1: { es: "Rodajes y producción", en: "Film and photo shoots" },
+    titular: { es: "Palmeras, paja y mural en una sola locación.", en: "Palms, thatch and a mural in one location." },
     respuesta: {
       es: "Club Wynwood es un recinto privado de ~22.000 ft² con tres texturas a pocos metros: palmeras y césped, paja sobre madera, y pavimento continuo. Hay luz natural todo el día y ~4.000 ft² de sombra fija que sirven de base o de cobertura si cambia el clima.",
       en: "Club Wynwood is a private ~22,000 sq ft location with three looks a few steps apart: palms and turf, thatch on timber, and a long paved walkway. You get natural light all day and ~4,000 sq ft of permanent shade for base camp, or for cover if the weather turns.",
@@ -294,8 +327,8 @@ export const PAGINAS: Pagina[] = [
       en: "Outdoor location in Wynwood for film and photo shoots: palms, a ~4,000 sq ft covered pavilion, turf and a paved walkway. ~22,000 sq ft, fully private.",
     },
     cifras: [
-      { etiqueta: { es: "Superficie privada", en: "Private area" }, valor: { es: "~22 000 ft²", en: "~22,000 sq ft" } },
-      { etiqueta: { es: "Sombra fija", en: "Permanent shade" }, valor: { es: "~4 000 ft²", en: "~4,000 sq ft" } },
+      { etiqueta: { es: "Superficie privada", en: "Private area" }, valor: { es: "~22.000 ft²", en: "~22,000 sq ft" } },
+      { etiqueta: { es: "Sombra fija", en: "Permanent shade" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
       { etiqueta: { es: "Cabañas amuebladas", en: "Furnished cabanas" }, valor: "6" },
     ],
     foto: {
@@ -336,11 +369,12 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "guia",
-    ojo: { es: "Guía", en: "Guide" },
+    ojo: { es: "Guía para elegir venue en Wynwood", en: "A checklist for choosing a Wynwood venue" },
     h1: { es: "Organizar un evento en Wynwood", en: "Hosting an event in Wynwood" },
+    titular: { es: "Seis preguntas antes de reservar un venue.", en: "Six questions to ask before you book." },
     respuesta: {
-      es: "Para hacer un evento en Wynwood hay seis cosas que se deciden antes que el sitio: cuánta gente, si hay plan de lluvia, cuánta potencia necesita tu producción, por dónde entra el camión, hasta qué hora puedes sonar y quién pone la barra. Esta página es la lista de preguntas, en el orden en que conviene hacerlas.",
-      en: "Before you pick a venue in Wynwood, settle six things: how many guests, your rain plan, how much power your production needs, where the truck loads in, how late the music can run, and who runs the bar. This page is that checklist, in the order you should ask.",
+      es: "Para hacer un evento en Wynwood hay seis cosas que se deciden antes que el sitio: cuánta gente, si hay plan de lluvia, cuánta potencia necesita tu producción, por dónde entra el camión, hasta qué hora puedes sonar y quién pone la barra. Aquí están en el orden en que conviene preguntarlas, con lo que respondemos nosotros.",
+      en: "Before you pick a venue in Wynwood, settle six things: how many guests, your rain plan, how much power your production needs, where the truck loads in, how late the music can run, and who runs the bar. Here they are in the order to ask them, with our own answers.",
     },
     title: {
       es: "Cómo organizar un evento en Wynwood, Miami — la lista de preguntas | Club Wynwood",
@@ -351,9 +385,9 @@ export const PAGINAS: Pagina[] = [
       en: "The six questions to ask any Wynwood venue before booking — capacity, rain plan, power, load-in, curfew and bar — and how we answer them.",
     },
     cifras: [
-      { etiqueta: { es: "Preguntas", en: "Questions" }, valor: "6" },
-      { etiqueta: { es: "Publicadas aquí", en: "Answered here" }, valor: { es: "3 de 6", en: "3 of 6" } },
-      { etiqueta: { es: "El resto", en: "The rest" }, valor: { es: "En la visita", en: "Site visit" } },
+      { etiqueta: { es: "De pie", en: "Standing" }, valor: "~600" },
+      { etiqueta: { es: "Sentados", en: "Seated" }, valor: "~300" },
+      { etiqueta: { es: "Techado", en: "Covered" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
     ],
     foto: {
       src: "/fotos/cw-50-pabellon-dron.webp",
@@ -368,42 +402,66 @@ export const PAGINAS: Pagina[] = [
     },
     bloques: [
       {
-        titulo: { es: "1. ¿Cuánta gente, y sentada o de pie?", en: "1. How many people, seated or standing?" },
+        titulo: { es: "¿Cuánta gente, y sentada o de pie?", en: "How many people, seated or standing?" },
+        aqui: {
+          es: "~600 de pie y ~300 sentados, usando el recinto completo.",
+          en: "~600 standing and ~300 seated, using the whole venue.",
+        },
         cuerpo: {
-          es: "Es la primera y la que cambia todo lo demás. Un recinto que aguanta 600 de pie no aguanta 600 sentados: con mesas redondas y pista, la misma superficie baja a la mitad. Pide siempre las dos cifras por separado, y pregunta cuál es el aforo con TU montaje, no el máximo teórico. Aquí son ~600 de pie y ~300 sentados en el recinto completo.",
-          en: "This comes first because it changes everything else. A venue that holds 600 people standing doesn't hold 600 seated: with round tables and a dance floor, the same space fits about half. Always ask for both numbers, and ask for the capacity with YOUR layout, not the theoretical maximum. Here it's ~600 standing and ~300 seated using the whole venue.",
+          es: "Es la primera y la que cambia todo lo demás. Un recinto que aguanta 600 de pie no aguanta 600 sentados: con mesas redondas y pista, la misma superficie baja a la mitad. Pide siempre las dos cifras por separado, y pregunta cuál es el aforo con TU montaje, no el máximo teórico.",
+          en: "This comes first because it changes everything else. A venue that holds 600 people standing doesn't hold 600 seated: with round tables and a dance floor, the same space fits about half. Always ask for both numbers, and ask for the capacity with YOUR layout, not the theoretical maximum.",
         },
       },
       {
-        titulo: { es: "2. ¿Qué pasa si llueve?", en: "2. What happens if it rains?" },
+        titulo: { es: "¿Qué pasa si llueve?", en: "What happens if it rains?" },
+        aqui: {
+          es: "~4.000 ft² de techo fijo. Con viento, se suman cierres laterales.",
+          en: "~4,000 sq ft of permanent roof. On a windy day, add side walls.",
+        },
         cuerpo: {
-          es: "En Miami esta pregunta no es opcional. Hay tres respuestas posibles y solo una es buena: «hay cubierta fija», «se alquila carpa» (súmalo al presupuesto y comprueba que cabe) o «se reprograma» (que no es un plan). Pregunta cuántos ft² están techados de verdad, no si «hay una zona cubierta». Aquí son ~4.000 ft² de pabellón fijo.",
-          en: "In Miami this question isn't optional. There are three possible answers and only one is good: “there's a permanent roof,” “you rent a tent” (add it to the budget and make sure it fits) or “we reschedule” (which isn't a plan). Ask how many square feet are actually covered, not just whether “there's a covered area.” Here it's ~4,000 sq ft of permanent roof.",
+          es: "En Miami esta pregunta no es opcional. Hay tres respuestas posibles y solo una es buena: «hay cubierta fija», «se alquila carpa» (súmalo al presupuesto y comprueba que cabe) o «se reprograma» (que no es un plan). Pregunta cuántos ft² están techados de verdad, no si «hay una zona cubierta».",
+          en: "In Miami this question isn't optional. There are three possible answers and only one is good: “there's a permanent roof,” “you rent a tent” (add it to the budget and make sure it fits) or “we reschedule” (which isn't a plan). Ask how many square feet are actually covered, not just whether “there's a covered area.”",
         },
       },
       {
-        titulo: { es: "3. ¿Cuánta potencia hay, y de qué tipo?", en: "3. How much power, and what kind?" },
+        titulo: { es: "¿Cuánta potencia hay, y de qué tipo?", en: "How much power, and what kind?" },
+        aqui: {
+          es: "Se revisa contigo en la visita, antes de firmar.",
+          en: "Reviewed with you at the site visit, before you sign.",
+        },
         cuerpo: {
           es: "No basta con «sí hay luz». Tu proveedor de sonido e iluminación necesita amperaje y fase, y si el recinto no lo tiene, entra un generador —que cuesta, hace ruido y necesita sitio—. Pide el dato por escrito antes de firmar. Si un venue no te lo sabe decir, es que nadie lo ha medido.",
           en: "“Yes, there's power” isn't enough. Your sound and lighting vendor needs the amperage and phase, and if the venue doesn't have enough, you need a generator — which costs money, makes noise and takes up space. Get the numbers in writing before you sign. If a venue can't tell you, nobody has measured it.",
         },
       },
       {
-        titulo: { es: "4. ¿Por dónde entra el camión?", en: "4. Where does the truck load in?" },
+        titulo: { es: "¿Por dónde entra el camión?", en: "Where does the truck load in?" },
+        aqui: {
+          es: "Por NW 1st Ct, aparte de los invitados. El ancho del portón se mide en la visita.",
+          en: "On NW 1st Ct, apart from the guests. The gate width is measured at the site visit.",
+        },
         cuerpo: {
           es: "El ancho del portón decide si tu producción entra rodando o a mano, y eso son horas de montaje y dinero. Pregunta ancho libre, si hay drive-in, y a qué hora se puede empezar a descargar. En Wynwood, además, la calle importa: no todas admiten un camión parado.",
           en: "The gate width decides whether your production rolls in or gets carried in by hand, and that means hours of load-in and money. Ask for the clear width, whether trucks can drive in, and what time you can start unloading. In Wynwood the street matters too: not every street lets a truck park.",
         },
       },
       {
-        titulo: { es: "5. ¿Hasta qué hora, y con cuántos decibelios?", en: "5. How late, and how loud?" },
+        titulo: { es: "¿Hasta qué hora, y con cuántos decibelios?", en: "How late, and how loud?" },
+        aqui: {
+          es: "El horario y el límite se revisan contigo en la visita.",
+          en: "The curfew and the limit are reviewed with you at the site visit.",
+        },
         cuerpo: {
           es: "Curfew y límite de dB son dos cosas distintas y las dos te pueden cortar la fiesta. Wynwood es un barrio con vivienda, así que pregunta las dos por escrito y confirma quién responde si aparece una queja. Un venue que no tiene clara esta respuesta te está pasando el riesgo a ti.",
           en: "Curfew and decibel limit are two different things, and either one can end your party. Wynwood has residents, so get both in writing and confirm who handles it if a neighbor complains. A venue that isn't clear about this is passing the risk on to you.",
         },
       },
       {
-        titulo: { es: "6. ¿Quién pone la barra?", en: "6. Who provides the bar?" },
+        titulo: { es: "¿Quién pone la barra?", en: "Who provides the bar?" },
+        aqui: {
+          es: "Licencia de licor propia y área donde montarla. La opera tu equipo.",
+          en: "Our own liquor license and an area to set it up. Your team runs it.",
+        },
         cuerpo: {
           es: "Hay tres modelos: el venue tiene licencia y vende, el venue te obliga a su proveedor, o traes tu barra con tu licencia. Cambian el presupuesto y el margen por completo. Pregúntalo antes de enamorarte del sitio, porque es donde más se rompen las cuentas.",
           en: "There are three models: the venue has a license and sells the drinks, the venue requires you to use its supplier, or you bring your own bar under your own license. Each one changes your budget and margins completely. Ask before you fall in love with a venue, because this is where budgets most often fall apart.",
@@ -422,8 +480,9 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "quinces",
-    ojo: { es: "Uso · quinceañera", en: "Use · quinceañera" },
+    ojo: { es: "Quinceañeras en Wynwood, Miami", en: "Quinceañeras in Wynwood, Miami" },
     h1: { es: "Quinceañeras", en: "Quinceañeras" },
+    titular: { es: "Una entrada entre palmeras para sus quince.", en: "A grand entrance between the palms." },
     respuesta: {
       es: "El recinto admite hasta ~300 invitados sentados, con la entrada y el vals en el jardín y la cena y el baile bajo el pabellón techado de ~4.000 ft². Los ~4.000 ft² cubiertos son además el plan de lluvia, así que la fecha no depende del cielo de Miami.",
       en: "The venue holds up to ~300 seated guests, with the grand entrance and the waltz in the Garden and dinner and dancing under the ~4,000 sq ft covered Pavilion. That covered space is also your rain plan, so the date doesn't depend on Miami weather.",
@@ -438,7 +497,7 @@ export const PAGINAS: Pagina[] = [
     },
     cifras: [
       { etiqueta: { es: "Sentados", en: "Seated" }, valor: "~300" },
-      { etiqueta: { es: "Bajo techo", en: "Covered" }, valor: { es: "~4 000 ft²", en: "~4,000 sq ft" } },
+      { etiqueta: { es: "Bajo techo", en: "Covered" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
       { etiqueta: { es: "Cabañas", en: "Cabanas" }, valor: "6" },
     ],
     foto: {
@@ -455,25 +514,37 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "La entrada tiene recorrido", en: "The grand entrance is already built" },
+        corto: {
+          es: "Un paseo de 15 × 108 ft entre dos hileras de palmeras reales. No hay que montarlo ni alfombrarlo.",
+          en: "A 15 × 108 ft walkway between two rows of royal palms. Nothing to build, no runner to roll out.",
+        },
         cuerpo: {
-          es: "El paseo pavimentado recorre el jardín de la puerta del edificio al estacionamiento, 15 × 108 ft entre dos hileras de palmeras reales. Es un pasillo de entrada que ya existe: no hay que montarlo ni alfombrarlo, y las fotos salen con las palmeras, el cielo abierto y el techo de paja del pabellón de fondo, no con una pared. Los murales del barrio quedan a cuatro minutos a pie, en Wynwood Walls. Es el mismo paseo que en los desfiles de moda hace de pasarela; aquí es pasillo de entrada, sin tarima ni backstage.",
-          en: "The paved walkway runs from the building door to the parking lot: 15 by 108 ft between two rows of real palms. It's a ready-made entrance aisle — nothing to build, no runner to roll out — and your photos get palms, open sky and the Pavilion's thatched roof in the background instead of a wall. The Wynwood Walls murals are a four-minute walk away. The same walkway works as a runway for fashion shows; here it's simply the entrance aisle, with no stage and no backstage.",
+          es: "El paseo pavimentado recorre el jardín de la puerta del edificio al estacionamiento, 15 × 108 ft entre dos hileras de palmeras reales. Es un pasillo de entrada que ya existe: no hay que montarlo ni alfombrarlo, y las fotos salen con las palmeras, el cielo abierto y el techo de paja del pabellón de fondo, no con una pared. Los murales del barrio quedan a cuatro minutos a pie, en Wynwood Walls.",
+          en: "The paved walkway runs from the building door to the parking lot: 15 by 108 ft between two rows of real palms. It's a ready-made entrance aisle — nothing to build, no runner to roll out — and your photos get palms, open sky and the Pavilion's thatched roof in the background instead of a wall. The Wynwood Walls murals are a four-minute walk away.",
         },
       },
       {
         titulo: { es: "Cena y baile bajo techo", en: "Dinner and dancing under cover" },
+        corto: {
+          es: "El Pabellón cubre la parte sentada: resuelve la lluvia y el sol de las cinco. Si es un Sweet 16 de menos de ~150, puede bastar solo.",
+          en: "The Pavilion covers the seated part, so rain and the late-afternoon sun are both handled. For a Sweet 16 under ~150 guests, it can be enough on its own.",
+        },
         enlaces: ["sweet16"],
         cuerpo: {
           es: "El pabellón de ~4.000 ft² cubre la parte sentada del evento. Eso resuelve dos cosas a la vez: la lluvia y el sol de Miami a las cinco de la tarde. Las seis cabañas amuebladas del jardín funcionan como zonas de descanso para los invitados mayores. Si la fiesta es un Sweet 16 —de pie, con DJ y sin vals— y son menos de ~150 invitados (según el montaje; se confirma en la visita), la página de Sweet 16 explica cuándo basta con el Pabellón solo.",
-          en: "The ~4,000 sq ft Pavilion covers the seated part of the event, which solves two problems at once: rain and the late-afternoon Miami sun. The six furnished cabanas in the Garden give older guests a place to rest. If the party is a Sweet 16 — standing, with a DJ and no waltz — with fewer than ~150 guests (according to the layout; confirmed at the site visit), the Sweet 16 page explains when the Pavilion alone is enough.",
+          en: "The ~4,000 sq ft Pavilion covers the seated part of the event, which solves two problems at once: rain and the late-afternoon Miami sun. The six furnished cabanas in the Garden give older guests a place to rest. If the party is a Sweet 16 — standing, with a DJ and no waltz — with fewer than ~150 guests (depending on the layout; confirmed at the site visit), the Sweet 16 page explains when the Pavilion alone is enough.",
         },
       },
       {
         titulo: { es: "Tu decoración, sin competencia", en: "Your decor, with nothing to compete with" },
+        corto: {
+          es: "Aquí no hay moqueta ni lámparas: el color y el montaje los pone la familia o su decorador.",
+          en: "No carpet and no chandeliers: the colors and the setup come from the family or their decorator.",
+        },
         enlaces: ["salonVsJardin"],
         cuerpo: {
-          es: "El recinto no tiene una estética propia que imponer. Eso importa en una quinceañera más que en ningún otro evento: el color y el montaje los pone la familia o su decorador, y aquí no hay moqueta ni lámparas ni un salón que pelee con ellos. Si la fiesta no es una quinceañera —un cumpleaños, un aniversario, una celebración familiar—, la comparación entre un salón de fiestas y este jardín está en «Salón de fiestas en Miami, al aire libre».",
-          en: "The venue has no look of its own to impose. That matters more at a quinceañera than at almost any other event: the colors and the setup come from the family or their decorator, and here there's no carpet, no chandeliers and no ballroom decor competing with them. If the party isn't a quinceañera — a birthday, an anniversary, a family celebration — see “Outdoor party hall rental in Miami,” which compares a banquet hall with this garden.",
+          es: "El recinto no tiene una estética propia que imponer. Eso importa en una quinceañera más que en ningún otro evento: el color y el montaje los pone la familia o su decorador, y aquí no hay moqueta ni lámparas ni un salón que pelee con ellos.",
+          en: "The venue has no look of its own to impose. That matters more at a quinceañera than at almost any other event: the colors and the setup come from the family or their decorator, and here there's no carpet, no chandeliers and no ballroom decor competing with them.",
         },
       },
     ],
@@ -481,8 +552,9 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "aforos",
-    ojo: { es: "Ficha · aforo", en: "Specs · capacity" },
+    ojo: { es: "Aforo y montajes", en: "Capacity and layouts" },
     h1: { es: "Aforo y montajes", en: "Capacity and layouts" },
+    titular: { es: "Unos 600 de pie. O 300 sentados.", en: "About 600 standing. Or 300 seated." },
     respuesta: {
       es: "Club Wynwood admite ~600 personas de pie o ~300 sentadas usando el recinto completo de ~22.000 ft². La diferencia no es un truco: con mesas redondas, pista y servicio, la misma superficie rinde aproximadamente la mitad. El aforo con tu montaje concreto se confirma en la visita técnica.",
       en: "Club Wynwood holds ~600 people standing or ~300 seated across the whole ~22,000 sq ft venue. The difference isn't a trick: once you add round tables, a dance floor and service aisles, the same space fits roughly half as many people. Capacity for your specific layout is confirmed at the site visit.",
@@ -498,7 +570,7 @@ export const PAGINAS: Pagina[] = [
     cifras: [
       { etiqueta: { es: "De pie", en: "Standing" }, valor: "~600" },
       { etiqueta: { es: "Sentados", en: "Seated" }, valor: "~300" },
-      { etiqueta: { es: "Superficie", en: "Area" }, valor: { es: "~22 000 ft²", en: "~22,000 sq ft" } },
+      { etiqueta: { es: "Superficie", en: "Area" }, valor: { es: "~22.000 ft²", en: "~22,000 sq ft" } },
     ],
     foto: {
       src: "/fotos/cw-50-pabellon-dron.webp",
@@ -515,16 +587,20 @@ export const PAGINAS: Pagina[] = [
       {
         titulo: { es: "Por qué 600 y 300 son tan distintos", en: "Why 600 and 300 are so different" },
         cuerpo: {
-          es: "Una persona de pie en un cóctel ocupa alrededor de un tercio de lo que ocupa sentada en una mesa redonda con su silla, su parte de mesa y el pasillo del servicio. Añade pista de baile, escenario y barra y la superficie útil baja otra vez. Por eso ningún venue serio te da una sola cifra.",
-          en: "A standing guest at a cocktail party takes up roughly a third of the space of a guest seated at a round table, once you count their share of the table and the service aisle. Add a dance floor, a stage and a bar, and the usable space shrinks again. That's why no serious venue gives you a single number.",
+          es: "Una persona de pie en un cóctel pide unos 8 ft²; sentada a una mesa redonda, unos 14, contando su silla, su parte de mesa y el pasillo del servicio. Son los estándares que usa la calculadora. Añade pista de baile, escenario y barra y la superficie útil baja otra vez. Por eso ningún venue serio te da una sola cifra.",
+          en: "A standing guest at a cocktail party needs about 8 sq ft; seated at a round table, about 14, counting the chair, their share of the table and the service aisle. Those are the standards the calculator uses. Add a dance floor, a stage and a bar, and the usable space shrinks again. That's why no serious venue gives you a single number.",
         },
       },
       {
         titulo: { es: "Por separado o combinado", en: "Separately or combined" },
+        corto: {
+          es: "El Jardín y el Pabellón se alquilan sueltos o juntos. Si contratas solo uno, el aforo baja en proporción.",
+          en: "Rent the Garden and the Pavilion separately or together. If you book only one, capacity drops in proportion.",
+        },
         enlaces: ["jardin", "tikiHut", "salonVsJardin"],
         cuerpo: {
-          es: "El Jardín (~18.000 ft²) y el Pabellón (~4.000 ft²) se alquilan sueltos o juntos. Las cifras de ~600 y ~300 son del recinto completo; si contratas solo uno de los dos, el aforo baja en proporción a la superficie que uses. Son contiguos y comparten el paseo, así que combinados funcionan como un solo recinto. Una fiesta de pie con DJ —un Sweet 16, por ejemplo— usa la superficie de otra manera que un banquete, y por eso se mide contra la cifra de pie, no contra la de sentados. Si llegaste buscando un salón de fiestas, la comparación entre un salón y este jardín —entradas, licencia de licor, cocina— está en la página «Salón de fiestas en Miami, al aire libre»; aquí solo el aforo.",
-          en: "The Garden (~18,000 sq ft) and the Pavilion (~4,000 sq ft) can be rented separately or together. The ~600 and ~300 figures are for the whole venue; if you book only one space, capacity drops in proportion. The two spaces sit side by side and share the walkway, so together they work as one venue. A standing party with a DJ — a Sweet 16, for example — uses space differently from a banquet, so it's measured against the standing figure, not the seated one. If you're comparing us with a banquet hall — entrances, liquor license, kitchen — see “Outdoor party hall rental in Miami.” This page covers capacity only.",
+          es: "El Jardín (~18.000 ft²) y el Pabellón (~4.000 ft²) se alquilan sueltos o juntos. Las cifras de ~600 y ~300 son del recinto completo; si contratas solo uno de los dos, el aforo baja en proporción a la superficie que uses. Son contiguos y comparten el paseo, así que combinados funcionan como un solo recinto. Una fiesta de pie con DJ —un Sweet 16, por ejemplo— usa la superficie de otra manera que un banquete, y por eso se mide contra la cifra de pie, no contra la de sentados.",
+          en: "The Garden (~18,000 sq ft) and the Pavilion (~4,000 sq ft) can be rented separately or together. The ~600 and ~300 figures are for the whole venue; if you book only one space, capacity drops in proportion. The two spaces sit side by side and share the walkway, so together they work as one venue. A standing party with a DJ — a Sweet 16, for example — uses space differently from a banquet, so it's measured against the standing figure, not the seated one.",
         },
       },
       {
@@ -539,8 +615,9 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "popups",
-    ojo: { es: "Uso · pop-up", en: "Use · pop-up" },
+    ojo: { es: "Pop-ups y mercados en Wynwood", en: "Pop-ups and markets in Wynwood" },
     h1: { es: "Pop-ups y mercados", en: "Pop-ups and markets" },
+    titular: { es: "Tu mercado, donde la gente ya camina.", en: "Your market, where people already walk." },
     respuesta: {
       es: "Un pop-up en Wynwood necesita tres cosas: superficie firme donde montar módulos, público que ya esté paseando por el barrio, y una cubierta para que el sábado no dependa del cielo. Aquí son ~22.000 ft² con paseo pavimentado de extremo a extremo y ~4.000 ft² techados, a cuatro minutos a pie de Wynwood Walls.",
       en: "A pop-up in Wynwood needs three things: firm ground to build on, foot traffic that's already in the neighborhood, and cover so a rainy Saturday doesn't sink the day. Here you get ~22,000 sq ft with a paved walkway running end to end and ~4,000 sq ft under a roof, a four-minute walk from Wynwood Walls.",
@@ -554,7 +631,7 @@ export const PAGINAS: Pagina[] = [
       en: "Open-air space for pop-ups and markets in Wynwood: ~22,000 sq ft, a paved walkway for vendor booths and ~4,000 sq ft under a roof. 4 minutes on foot from Wynwood Walls.",
     },
     cifras: [
-      { etiqueta: { es: "Superficie", en: "Area" }, valor: { es: "~22 000 ft²", en: "~22,000 sq ft" } },
+      { etiqueta: { es: "Superficie", en: "Area" }, valor: { es: "~22.000 ft²", en: "~22,000 sq ft" } },
       { etiqueta: { es: "A Wynwood Walls", en: "To Wynwood Walls" }, valor: "4 min" },
       { etiqueta: { es: "De pie", en: "Standing" }, valor: "~600" },
     ],
@@ -607,8 +684,9 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "graduaciones",
-    ojo: { es: "Uso · graduación", en: "Use · graduation" },
+    ojo: { es: "Graduaciones en Wynwood, Miami", en: "Graduations in Wynwood, Miami" },
     h1: { es: "Graduaciones", en: "Graduations" },
+    titular: { es: "Una graduación al aire libre, con techo si llueve.", en: "An outdoor graduation, with a roof if it rains." },
     respuesta: {
       es: "El recinto admite ~300 invitados sentados o ~600 de pie, que cubre desde una promoción entera hasta una fiesta de familia. La ceremonia o los discursos van en el jardín, la cena bajo el pabellón techado, y los ~4.000 ft² cubiertos resuelven la lluvia de mayo y junio en Miami.",
       en: "The venue holds ~300 seated or ~600 standing guests — enough for anything from a whole graduating class to a family party. Hold the ceremony or speeches in the Garden and dinner under the covered Pavilion; its ~4,000 sq ft roof handles Miami's May and June rain.",
@@ -624,7 +702,7 @@ export const PAGINAS: Pagina[] = [
     cifras: [
       { etiqueta: { es: "De pie", en: "Standing" }, valor: "~600" },
       { etiqueta: { es: "Sentados", en: "Seated" }, valor: "~300" },
-      { etiqueta: { es: "Techado", en: "Covered" }, valor: { es: "~4 000 ft²", en: "~4,000 sq ft" } },
+      { etiqueta: { es: "Techado", en: "Covered" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
     ],
     foto: {
       src: "/fotos/cw-50-pabellon-dron.webp",
@@ -664,11 +742,12 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "pequenos",
-    ojo: { es: "Uso · evento pequeño", en: "Use · small event" },
+    ojo: { es: "Eventos pequeños, de 50 a 150 invitados", en: "Small events, 50 to 150 guests" },
     h1: { es: "Eventos pequeños", en: "Small events" },
+    titular: { es: "Alquila solo el Pabellón.", en: "Rent just the Pavilion." },
     respuesta: {
       es: "Sí se puede alquilar solo una parte. El Pabellón son ~4.000 ft² techados que se contratan sueltos, sin el jardín, y esa es la medida que encaja con un bautizo, un cumpleaños íntimo o una comida de familia de 50 a 150 invitados, según el montaje; se confirma en la visita. Contratar los ~22.000 ft² completos para eso no tiene sentido y no lo recomendamos.",
-      en: "Yes, you can rent just one part. The Pavilion — ~4,000 sq ft under a roof — can be booked on its own, without the Garden, and it's the right size for a christening, an intimate birthday or a family lunch of 50 to 150 guests, according to the layout; confirmed at the site visit. Renting the full ~22,000 sq ft for that makes no sense, and we don't recommend it.",
+      en: "Yes, you can rent just one part. The Pavilion — ~4,000 sq ft under a roof — can be booked on its own, without the Garden, and it's the right size for a christening, an intimate birthday or a family lunch of 50 to 150 guests, depending on the layout and confirmed at the site visit. Renting the full ~22,000 sq ft for that makes no sense, and we don't recommend it.",
     },
     title: {
       es: "Eventos pequeños en Wynwood: alquilar solo el Pabellón | Club Wynwood",
@@ -679,7 +758,7 @@ export const PAGINAS: Pagina[] = [
       en: "For christenings, intimate birthdays and gatherings of 50 to 150 guests, rent just the Pavilion: ~4,000 sq ft under roof in Wynwood, not the whole garden.",
     },
     cifras: [
-      { etiqueta: { es: "Solo el Pabellón", en: "Pavilion only" }, valor: { es: "~4 000 ft²", en: "~4,000 sq ft" } },
+      { etiqueta: { es: "Solo el Pabellón", en: "Pavilion only" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
       { etiqueta: { es: "Invitados", en: "Guests" }, valor: "50–150" },
       { etiqueta: { es: "Techado", en: "Covered" }, valor: "100%" },
     ],
@@ -697,14 +776,22 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "Por qué no alquilarlo todo", en: "Why not book the whole venue" },
+        corto: {
+          es: "Ochenta personas en ~22.000 ft² se ven perdidas, y pagas superficie que no usas. Bajo el Pabellón, el grupo queda reunido.",
+          en: "Eighty people look lost in ~22,000 sq ft, and you'd pay for space you don't use. Under the Pavilion, the group stays together.",
+        },
         enlaces: ["bodasIntimas", "finDeSemanaBoda", "sweet16", "cumpleanosAdultos", "salonVsJardin"],
         cuerpo: {
-          es: "Un evento de 80 personas en ~22.000 ft² se ve vacío, y además pagas superficie que no usas. Con solo el Pabellón el grupo queda reunido bajo techo, la conversación funciona y el presupuesto se va a comida y decoración en vez de a metros cuadrados. Una fiesta de compromiso o una cena de ensayo de ese tamaño entran aquí; si lo que se organiza es el fin de semana de boda entero, con dos noches seguidas, eso está en la página de la cena de ensayo. Si lo que se celebra es la boda misma, con 30 a 80 invitados, tiene página propia: bodas pequeñas de 30 a 80. Vale igual para un Sweet 16 de menos de ~150 invitados; la página de Sweet 16 lo desarrolla con el formato de pie y con DJ. A partir de 150 invitados la cuenta se invierte: un cumpleaños de adulto grande, de noche, es el recinto entero, y eso lo cuenta la página de cumpleaños de adulto. A partir de unos 150 sentados, cuando hacen falta el jardín y el pabellón juntos, la comparación con un salón de fiestas tiene su propia página: «Salón de fiestas en Miami, al aire libre».",
-          en: "An 80-person event in ~22,000 sq ft looks empty, and you'd be paying for space you don't use. With just the Pavilion, the group stays together under one roof, conversation flows, and the budget goes to food and decor instead of square footage. It's the right size for an engagement party, a rehearsal dinner, a small wedding of 30 to 80 guests or a Sweet 16 with fewer than ~150 guests — each one has its own page. From about 150 guests up, it makes sense to book the whole venue.",
+          es: "Un evento de 80 personas en ~22.000 ft² se ve vacío, y además pagas superficie que no usas. Con solo el Pabellón el grupo queda reunido bajo techo, la conversación funciona y el presupuesto se va a comida y decoración en vez de a metros cuadrados. Es la medida de una fiesta de compromiso, una cena de ensayo, una boda de 30 a 80 invitados o un Sweet 16 de menos de ~150. A partir de unos 150 invitados tiene más sentido el recinto entero.",
+          en: "An 80-person event in ~22,000 sq ft looks empty, and you'd be paying for space you don't use. With just the Pavilion, the group stays together under one roof, conversation flows, and the budget goes to food and decor instead of square footage. It's the right size for an engagement party, a rehearsal dinner, a small wedding of 30 to 80 guests or a Sweet 16 with fewer than ~150 guests. From about 150 guests up, it makes sense to book the whole venue.",
         },
       },
       {
         titulo: { es: "Techado y abierto a la vez", en: "Covered and open at once" },
+        corto: {
+          es: "Sombra sin encierro: justo lo que pide un bautizo, un almuerzo de cumpleaños o un shower a mediodía.",
+          en: "Shade without feeling shut in: just what a christening, a birthday lunch or a midday shower needs.",
+        },
         enlaces: ["showers", "offsite"],
         cuerpo: {
           es: "El pabellón tiene techo de paja pero no tiene paredes: está abierto por los cuatro costados. Para un evento de día eso significa sombra sin encierro y sin aire acondicionado, que es exactamente lo que se busca en un bautizo o un almuerzo de cumpleaños a mediodía. Si lo que organizas es un bridal shower o un baby shower, la página de showers cuenta ese montaje de mediodía. Vale igual para una empresa: un equipo de hasta 150 personas cabe bajo el Pabellón suelto; si la jornada necesita zonificar el jardín entero, mira la página de offsite de empresa.",
@@ -728,8 +815,9 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "artbasel",
-    ojo: { es: "Temporada · diciembre", en: "Season · December" },
+    ojo: { es: "Venue para Miami Art Week", en: "A venue for Miami Art Week" },
     h1: { es: "Art Basel y Miami Art Week", en: "Art Basel and Miami Art Week" },
+    titular: { es: "La semana del arte, a tres cuadras de Mana.", en: "Art Week, three blocks from Mana." },
     respuesta: {
       es: "Para Miami Art Week, este recinto está dentro del Arts District, a tres cuadras de Mana Wynwood —donde se montan Red Dot y Spectrum— y a cuatro minutos a pie de Wynwood Walls. Son ~22.000 ft² al aire libre con ~4.000 techados, aforo de ~600 de pie, estacionamiento propio y licencia de licor propia.",
       en: "For Miami Art Week, this venue is inside the Arts District, three blocks from Mana Wynwood (home to Red Dot and Spectrum) and a four-minute walk from Wynwood Walls: ~22,000 sq ft outdoors, ~4,000 of them covered, room for ~600 standing, on-site parking and its own liquor license.",
@@ -786,16 +874,16 @@ export const PAGINAS: Pagina[] = [
       {
         titulo: { es: "Las ferias que traen al público están al lado", en: "The fairs that draw the crowds are next door" },
         cuerpo: {
-          es: "Red Dot y Spectrum se montan en Mana Wynwood, a tres cuadras, del 2 al 6 de diciembre; NADA ocupa Ice Palace, en el borde del barrio, del 1 al 5. Eso significa que el coleccionista y el galerista que salen de la feria ya están caminando por aquí. Las fiestas y activaciones que funcionaron en el barrio el año pasado fueron justo de este formato: lote abierto, DJ, barra y montaje propio.",
-          en: "Red Dot and Spectrum set up at Mana Wynwood, three blocks away, from December 2 to 6, and NADA is at Ice Palace, on the edge of the neighborhood, from December 1 to 5. So the collectors and gallerists leaving the fairs are already walking the neighborhood. The parties and activations that worked in the neighborhood last year used exactly this format: an open lot, a DJ, a bar and your own build.",
+          es: "En 2026, Red Dot y Spectrum se montaron en Mana Wynwood, a tres cuadras, y NADA en Ice Palace, en el borde del barrio. El coleccionista y el galerista que salen de la feria ya están caminando por aquí.",
+          en: "In 2026, Red Dot and Spectrum set up at Mana Wynwood, three blocks away, and NADA at Ice Palace, on the edge of the neighborhood. The collectors and gallerists leaving the fairs are already walking these streets.",
         },
       },
       {
         titulo: { es: "La semana más disputada del año", en: "The busiest week of the year" },
         enlaces: ["swimWeek"],
         cuerpo: {
-          es: "Miami Art Week, con Art Basel Miami Beach, es la semana más disputada del año en el barrio. Si tu activación necesita permiso de evento especial de la City of Miami, conviene empezar pronto: el equipo lo revisa contigo. Escríbenos con la fecha y el aforo y te decimos disponibilidad real. Si lo tuyo es la otra semana grande del año, un desfile satélite de Miami Swim Week, tiene página propia: Desfiles de moda.",
-          en: "Miami Art Week, with Art Basel Miami Beach, is the busiest week of the year in this neighborhood. If your activation needs a City of Miami special-event permit, it's best to start early: our team will go through it with you. Send us your date and guest count and we'll reply with real availability. Planning a Miami Swim Week satellite show instead? See Runway shows.",
+          es: "Miami Art Week, con Art Basel Miami Beach, es la semana más disputada del año en el barrio. Si tu activación necesita permiso de evento especial de la City of Miami, conviene empezar pronto: el equipo lo revisa contigo. Escríbenos con la fecha y el aforo y te decimos disponibilidad real.",
+          en: "Miami Art Week, with Art Basel Miami Beach, is the busiest week of the year in this neighborhood. If your activation needs a City of Miami special-event permit, it's best to start early: our team will go through it with you. Send us your date and guest count and we'll reply with real availability.",
         },
       },
       {
@@ -810,8 +898,9 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "finDeAno",
-    ojo: { es: "Uso · fin de año", en: "Use · holiday party" },
+    ojo: { es: "Fiesta de fin de año de empresa", en: "Company holiday party in Wynwood" },
     h1: { es: "Fiesta de fin de año de empresa", en: "Company holiday party" },
+    titular: { es: "Diciembre en Miami se celebra afuera.", en: "In Miami, December happens outdoors." },
     respuesta: {
       es: "Una fiesta de empresa de 100 a 300 personas: cóctel de llegada y discursos en el jardín, y cena bajo el pabellón techado. El aforo sentado con tu montaje se confirma en la visita. Diciembre en Miami se hace al aire libre —es de los mejores meses— y los ~4.000 ft² cubiertos quitan el riesgo de la lluvia sin encerrar a nadie.",
       en: "A holiday party for 100 to 300 people: welcome cocktails and speeches in the Garden, and dinner under the covered Pavilion. Seated capacity for your layout is confirmed at the site visit. December is one of the best months to be outdoors in Miami, and the ~4,000 sq ft roof takes away the rain risk without shutting anyone indoors.",
@@ -827,7 +916,7 @@ export const PAGINAS: Pagina[] = [
     cifras: [
       { etiqueta: { es: "Sentados (recinto completo)", en: "Seated (whole venue)" }, valor: "~300" },
       { etiqueta: { es: "Cóctel de pie", en: "Standing cocktail" }, valor: "~600" },
-      { etiqueta: { es: "Bajo techo", en: "Covered" }, valor: { es: "~4 000 ft²", en: "~4,000 sq ft" } },
+      { etiqueta: { es: "Bajo techo", en: "Covered" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
     ],
     foto: {
       // La única foto nocturna que tenemos, y esta es LA página donde importa:
@@ -862,16 +951,16 @@ export const PAGINAS: Pagina[] = [
         titulo: { es: "Sin proveedor impuesto", en: "No required vendors" },
         enlaces: ["salonVsJardin"],
         cuerpo: {
-          es: "Los hoteles suelen atar el catering y la barra a su cocina, y ahí es donde se va el presupuesto de una cena de empresa. Aquí se alquila el espacio: eliges proveedor, menú y barra, y decides tú cuánto se va en la partida más grande. Y si lo que estás comparando es un salón de fiestas y no un hotel, la página «Salón de fiestas en Miami, al aire libre» hace esa comparación punto por punto.",
-          en: "Hotels usually tie catering and bar service to their own kitchen, and that's where a company dinner's budget goes. Here you rent the space and choose your caterer, menu and bar, so you decide what goes into the biggest line item. If you're comparing us with a banquet hall rather than a hotel, see “Outdoor party hall rental in Miami” for a point-by-point comparison.",
+          es: "Los hoteles suelen atar el catering y la barra a su cocina, y ahí es donde se va el presupuesto de una cena de empresa. Aquí se alquila el espacio: eliges proveedor, menú y barra, y decides tú cuánto se va en la partida más grande.",
+          en: "Hotels usually tie catering and bar service to their own kitchen, and that's where a company dinner's budget goes. Here you rent the space and choose your caterer, menu and bar, so you decide what goes into the biggest line item.",
         },
       },
       {
         titulo: { es: "Diciembre coincide con Art Week", en: "December overlaps with Art Week" },
         enlaces: ["artbasel", "cumpleanosAdultos"],
         cuerpo: {
-          es: "Las dos primeras semanas de diciembre coinciden con Art Week. Si la fecha es esa, conviene escribir con tiempo: mándanos el número de asistentes y el equipo revisa qué hay libre. Y si lo que se celebra no es la empresa sino un cumpleaños de 30, 40 o 50 con más de 150 invitados, para eso está la página de cumpleaños de adulto.",
-          en: "The first two weeks of December overlap with Art Week. If that's your date, reach out early: send us your guest count and our team will check what's available. If you're celebrating a 30th, 40th or 50th birthday with more than 150 guests rather than a company party, see Adult birthday parties.",
+          es: "La primera semana de diciembre suele coincidir con Art Week. Si la fecha es esa, conviene escribir con tiempo: mándanos el número de asistentes y el equipo revisa qué hay libre.",
+          en: "The first week of December usually overlaps with Art Week. If that's your date, reach out early: send us your guest count and our team will check what's available.",
         },
       },
     ],
@@ -879,11 +968,12 @@ export const PAGINAS: Pagina[] = [
 
   {
     clave: "barrio",
-    ojo: { es: "El barrio", en: "The neighborhood" },
+    ojo: { es: "Por qué Wynwood", en: "Why Wynwood" },
     h1: { es: "Por qué Wynwood", en: "Why Wynwood" },
+    titular: { es: "Los murales ya están. Trae el evento.", en: "The murals are up. Bring the event." },
     respuesta: {
-      es: "Wynwood es el distrito de arte de Miami y, para un evento, tres cosas lo hacen distinto: el barrio se recorre a pie, está a tres minutos del acceso a la I-95 y a dieciséis del aeropuerto, y los murales dan un fondo que ningún salón puede montar. Esta página es para quien está eligiendo barrio antes que local.",
-      en: "Wynwood is Miami's arts district, and three things make it different for an event: it's walkable, it's three minutes from I-95 and sixteen from the airport, and its murals are a backdrop no ballroom can build. This page is for anyone choosing a neighborhood before choosing a venue.",
+      es: "Wynwood es el distrito de arte de Miami y, para un evento, tres cosas lo hacen distinto: el barrio se recorre a pie, está a tres minutos del acceso a la I-95 y a dieciséis del aeropuerto, y los murales dan un fondo que ningún salón puede montar.",
+      en: "Wynwood is Miami's arts district, and three things make it different for an event: it's walkable, it's three minutes from I-95 and sixteen from the airport, and its murals are a backdrop no ballroom can build.",
     },
     title: {
       es: "Por qué hacer tu evento en Wynwood, Miami | Club Wynwood",
@@ -921,8 +1011,8 @@ export const PAGINAS: Pagina[] = [
         titulo: { es: "Está bien conectado", en: "It's well connected" },
         enlaces: ["finDeSemanaBoda"],
         cuerpo: {
-          es: "Tres minutos al acceso de la I-95, seis a Midtown y el Design District, nueve a Downtown y Brickell, dieciséis al aeropuerto MIA y dieciocho a Miami Beach. Para un evento con invitados de fuera, esos dieciséis minutos al aeropuerto valen más que cualquier argumento de marca. Para la cena de ensayo de una boda de destino, con la familia aterrizando el jueves, hay página propia.",
-          en: "Three minutes to I-95, six to Midtown and the Design District, nine to Downtown and Brickell, sixteen to Miami International Airport and eighteen to Miami Beach. For an event with out-of-town guests, being sixteen minutes from the airport is worth more than any marketing pitch. Planning the rehearsal dinner for a destination wedding, with family flying in on Thursday? It has its own page.",
+          es: "Tres minutos al acceso de la I-95, seis a Midtown y el Design District, nueve a Downtown y Brickell, dieciséis al aeropuerto MIA y dieciocho a Miami Beach. Para un evento con invitados de fuera, esos dieciséis minutos al aeropuerto valen más que cualquier argumento de marca.",
+          en: "Three minutes to I-95, six to Midtown and the Design District, nine to Downtown and Brickell, sixteen to Miami International Airport and eighteen to Miami Beach. For an event with out-of-town guests, being sixteen minutes from the airport is worth more than any marketing pitch.",
         },
       },
       {
@@ -949,8 +1039,9 @@ export const PAGINAS: Pagina[] = [
    */
   {
     clave: "offsite",
-    ojo: { es: "Uso · offsite de empresa", en: "Use · corporate offsite" },
+    ojo: { es: "Offsite de empresa en Wynwood", en: "Corporate offsites in Wynwood" },
     h1: { es: "Offsite de empresa", en: "Corporate offsites and retreats" },
+    titular: { es: "Saca al equipo de la oficina.", en: "Get your team out of the office." },
     respuesta: {
       es: "Club Wynwood funciona como sede de offsite y retiro de empresa al aire libre en Wynwood, Miami: ~18.000 ft² con pavimento, césped artificial y arena a pocos metros, seis cabañas amuebladas y ~4.000 ft² bajo el Pabellón para el almuerzo. No es una sala de reuniones: sin salas, sin AV, sin proyector.",
       en: "Club Wynwood is an outdoor venue for corporate offsites and retreats in Wynwood, Miami: ~18,000 sq ft with paving, artificial turf and sand a few steps apart, six furnished cabanas and ~4,000 sq ft under the Pavilion for lunch. It isn't a meeting venue: there are no breakout rooms, no AV and no projector.",
@@ -977,6 +1068,10 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "Empieza por lo que no hay", en: "Start with what isn't here" },
+        corto: {
+          es: "Al aire libre no hay salas, proyector ni aire acondicionado. Tu equipo trae las actividades, igual que el catering.",
+          en: "Outdoors there are no meeting rooms, no projector and no air conditioning. Your team brings the activities, just like the catering.",
+        },
         cuerpo: {
           es: "Al aire libre no hay salas de reunión, ni equipo audiovisual, ni proyector, ni climatización; la conectividad se confirma en la visita. Se alquila el recinto vacío: las actividades las trae tu equipo, igual que el catering. Un facilitador, una empresa de dinámicas de grupo o un proveedor de actividades monta aquí con lo suyo, y lo que nadie traiga no está. El exterior —el Jardín y el Pabellón— ya se puede reservar. El edificio de 15.961 ft² se alquila aparte, y su cocina se suma cuando el catering la necesita. Quien necesita una sala con proyector y aire acondicionado necesita un salón de hotel, no un recinto al aire libre.",
           en: "Outdoors there are no meeting rooms, no AV, no projector and no climate control; Wi-Fi and connectivity are confirmed at the site visit. You rent the venue empty: your team brings the activities the same way it brings the catering. A facilitator or team-building company sets up here with its own equipment — if nobody brings it, it isn't here. The outdoor venue (the Garden and the Pavilion) is available now. The 15,961 sq ft building is rented separately, and its kitchen can be added when catering needs it. If you need a room with a projector and air conditioning, you need a hotel ballroom, not an open-air venue.",
@@ -984,6 +1079,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Tres suelos y seis rincones", en: "Three surfaces, six cabanas" },
+        corto: {
+          es: "Arena para la dinámica, pavimento para las mesas, césped para cerrar el día. Y seis cabañas con sofás para conversar.",
+          en: "Sand for the challenge, paving for the tables, turf for the debrief. Plus six cabanas with sofas to sit and talk.",
+        },
         cuerpo: {
           es: "Las tres superficies del Jardín —pavimento, césped artificial y arena— están a pocos metros unas de otras, y eso es lo que un facilitador de team building aprovecha sin mover un solo mueble: la dinámica física sobre la arena, las mesas de trabajo sobre el pavimento firme del paseo, la puesta en común sobre el césped. Cada grupo cambia de zona caminando y el día no se detiene a reorganizar nada. Las seis cabañas amuebladas —pérgolas con cortinas y sofás— son seis rincones de reunión ya montados: sitios para conversar, no escritorios. Cabañas, mesas de picnic y setos perimetrales están fijos, así que el plano del día parte de ellos y no al revés.",
           en: "The Garden's three surfaces — paving, artificial turf and sand — are a few steps apart, and a team-building facilitator can use all three without moving any furniture: physical challenges on the sand, breakout tables on the paved walkway, the debrief on the turf. Each group moves on foot and the day never stops to reset. The six furnished cabanas — pergolas with curtains and sofas — are six ready-made spots to sit and talk, not desks. The cabanas, picnic tables and hedges are all fixed, so the day's layout starts from them, not the other way around.",
@@ -991,14 +1090,22 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "A la sombra, no al sol", en: "In the shade, not the sun" },
+        corto: {
+          es: "El Pabellón es comedor y zona de trabajo: ~4.000 ft² de sombra. Para 40 u 80 personas suele bastar solo.",
+          en: "The Pavilion is lunch room and workspace: ~4,000 sq ft of shade. For 40 or 80 people it's usually enough on its own.",
+        },
         enlaces: ["pequenos"],
         cuerpo: {
-          es: "Un día de octubre en Miami se aguanta a la sombra, no al sol, así que la agenda se arma alrededor del Pabellón: ~4.000 ft² techados de paja que son el comedor de mediodía, con sombra y sin aire acondicionado, y el único techo del exterior cuando llueve. Para el agua que cae recta basta solo; con viento entra de lado, y un offsite de enero conviene que presupueste cierres laterales. El recinto completo admite ~600 de pie o ~300 sentados; un equipo de 40 u 80 personas usa una fracción, y para ese tamaño suele bastar el Pabellón suelto, como en los eventos pequeños. Las sesiones al sol van temprano; el trabajo largo, bajo la paja.",
-          en: "An October day in Miami is comfortable in the shade, not in the sun, so plan the agenda around the Pavilion: ~4,000 sq ft of thatched roof that works as the lunch area — shaded, without air conditioning — and the only covered space outdoors when it rains. It handles straight-down rain; since it's open on the sides, wind can blow rain in, so a January offsite should budget for side walls. The whole venue holds ~600 standing or ~300 seated; a team of 40 or 80 uses a fraction of that, so for a group that size the Pavilion on its own is usually the right booking (see Small events). Schedule sessions in the sun early; long working sessions go under the Pavilion.",
+          es: "Un día de Miami se aguanta a la sombra, no al sol, así que la agenda se arma alrededor del Pabellón: ~4.000 ft² techados de paja que son el comedor de mediodía, con sombra y sin aire acondicionado, y el único techo del exterior cuando llueve. Para el agua que cae recta basta solo; con viento entra de lado, y un offsite de enero conviene que presupueste cierres laterales. El recinto completo admite ~600 de pie o ~300 sentados; un equipo de 40 u 80 personas usa una fracción, y para ese tamaño suele bastar el Pabellón suelto, como en los eventos pequeños. Las sesiones al sol van temprano; el trabajo largo, bajo la paja.",
+          en: "A Miami day is comfortable in the shade, not in the sun, so plan the agenda around the Pavilion: ~4,000 sq ft of thatched roof that works as the lunch area — shaded, without air conditioning — and the only covered space outdoors when it rains. It handles straight-down rain; since it's open on the sides, wind can blow rain in, so a January offsite should budget for side walls. The whole venue holds ~600 standing or ~300 seated; a team of 40 or 80 uses a fraction of that, so for a group that size the Pavilion on its own is usually the right booking (see Small events). Schedule sessions in the sun early; long working sessions go under the Pavilion.",
         },
       },
       {
         titulo: { es: "El montaje que nadie ve", en: "A load-in nobody sees" },
+        corto: {
+          es: "La carga entra por NW 1st Ct y el equipo por NW 21st Ct. Nadie llega y encuentra un camión abierto.",
+          en: "Freight comes in on NW 1st Ct and your team on NW 21st Ct. Nobody arrives to an open truck.",
+        },
         cuerpo: {
           es: "Hay dos entradas y no se cruzan: la carga entra por NW 1st Ct y los invitados por NW 21st Ct. Para un offsite eso pesa más de lo que parece. El proveedor de la actividad descarga, arma y prueba por su puerta mientras el equipo llega por la otra, y la primera impresión del día no es un camión abierto ni cajas a medio sacar. Hay estacionamiento propio en el predio, así que quien viene en coche no busca sitio en la calle. Lo que todavía no publicamos —potencia y amperaje, ancho del portón de carga, número de baños, plazas de estacionamiento y curfew— lo revisa el equipo contigo en la visita.",
           en: "There are two entrances, and they never cross: freight comes in on NW 1st Ct and guests on NW 21st Ct. For an offsite, that matters more than it sounds. The activity vendor unloads, sets up and tests through one gate while your team walks in through the other, so the day doesn't start with an open truck or half-unpacked crates. There's also on-site parking, so nobody driving in has to hunt for a spot on the street. What we don't publish yet — electrical service and amperage, freight gate width, number of restrooms, parking spaces and curfew — we go through with you at the site visit.",
@@ -1013,11 +1120,12 @@ export const PAGINAS: Pagina[] = [
    */
   {
     clave: "cumpleanosAdultos",
-    ojo: { es: "Uso · cumpleaños de adulto", en: "Use · adult birthday" },
+    ojo: { es: "Cumpleaños de adulto en Wynwood", en: "Adult birthday parties in Wynwood" },
     h1: { es: "Cumpleaños de adulto en Wynwood", en: "Adult birthday parties in Wynwood" },
+    titular: { es: "No reserves una mesa. Reserva el lugar.", en: "Don't book a table. Book the place." },
     respuesta: {
       es: "Para un cumpleaños de 30, 40 o 50 con más de 150 invitados, Club Wynwood se alquila entero: ~22.000 ft² al aire libre en Wynwood, Miami, con ~4.000 ft² bajo el pabellón, estacionamiento propio y licencia de licor propia. Por debajo de 150 invitados —según el montaje; se confirma en la visita— se alquila solo el Pabellón. Se alquila el recinto vacío, no una mesa.",
-      en: "For a 30th, 40th or 50th birthday with more than 150 guests, you rent all of Club Wynwood: ~22,000 sq ft of open-air space in Wynwood, Miami, with ~4,000 sq ft under the Pavilion, on-site parking and its own liquor license. With fewer than 150 guests (according to the layout; confirmed at the site visit), you rent just the Pavilion. Either way, you rent the empty venue, not a table.",
+      en: "For a 30th, 40th or 50th birthday with more than 150 guests, you rent all of Club Wynwood: ~22,000 sq ft of open-air space in Wynwood, Miami, with ~4,000 sq ft under the Pavilion, on-site parking and its own liquor license. With fewer than 150 guests (depending on the layout; confirmed at the site visit), you rent just the Pavilion. Either way, you rent the empty venue, not a table.",
     },
     title: {
       es: "Fiesta de cumpleaños para adultos en Wynwood | Club Wynwood",
@@ -1041,6 +1149,10 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "Un club te vende una mesa; esto es el recinto entero", en: "A club sells you a table; here you get the whole venue" },
+        corto: {
+          es: "En un club la fiesta sigue siendo del local. Aquí alquilas el recinto vacío y traes tu música, tu decoración y tu comida.",
+          en: "At a club, the night still belongs to the club. Here you rent the empty venue and bring your own music, decor and food.",
+        },
         cuerpo: {
           es: "Cuando cumples 30, 40 o 50, la opción por defecto es reservar mesa en un club: pagas un mínimo de consumo, te dan una sección acordonada y la fiesta sigue siendo del local. Aquí el trato es el contrario: alquilas el recinto vacío —~22.000 ft² al aire libre, con ~4.000 ft² bajo el pabellón— y traes tu música, tu decoración y tu comida. El presupuesto depende del espacio, las horas y el día. El corte es el tamaño: a partir de 150 invitados tiene sentido el recinto entero; por debajo, se alquila solo el Pabellón, que es lo que explica la página de eventos pequeños.",
           en: "When you turn 30, 40 or 50, the usual choice is a table at a club: you commit to a minimum spend, you get a roped-off section, and the night still belongs to the club. This is the opposite: you rent the empty venue — ~22,000 sq ft outdoors, ~4,000 of them under the Pavilion — and bring your own music, decor and food. The price depends on the space, the hours and the date. The dividing line is the guest count: from 150 guests up, the whole venue makes sense; below that, you rent just the Pavilion (see Small events).",
@@ -1048,6 +1160,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "150, 300 o 600: cómo se reparte la noche", en: "150, 300 or 600: how the night is laid out" },
+        corto: {
+          es: "Cena y pista bajo el Pabellón; llegada, fotos y descanso en el Jardín. Desde 150 invitados tiene sentido el recinto entero.",
+          en: "Dinner and dance floor under the Pavilion; arrivals, photos and lounge in the Garden. From 150 guests up, the whole venue makes sense.",
+        },
         enlaces: ["aforos"],
         cuerpo: {
           es: "El recinto completo admite ~600 personas de pie o ~300 sentadas; con solo una parte, proporcionalmente menos. Para un cumpleaños de noche el reparto que funciona es cena y pista bajo el pabellón y el resto en el jardín: llegada y fotos por el paseo pavimentado entre las dos hileras de palmeras, mesas de picnic fijas y seis cabañas amuebladas del lado de la arena, que sirven de zona de descanso. Los ~4.000 ft² techados son además el plan de lluvia: si cae un aguacero, la pista y la cena ya están bajo cubierta. El pabellón está abierto por los cuatro costados; con viento entra agua de lado, así que en invierno conviene presupuestar cierres laterales. El aforo con tu montaje concreto se confirma en la visita.",
@@ -1056,6 +1172,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Licencia de licor propia y un área donde montar la barra", en: "Its own liquor license, and an area to set up a bar" },
+        corto: {
+          es: "Hay área donde montar barra y la opera tu equipo o tu proveedor. Nadie te impone uno.",
+          en: "There's an area to set up a bar, run by your team or your vendor. There's no required one.",
+        },
         cuerpo: {
           es: "El recinto tiene licencia de licor propia, con su propio número, cosa que no todos los espacios de la zona pueden decir. Hay área donde montar barra; dónde queda dentro de tu montaje se define en la visita. La barra la opera tu equipo o tu proveedor; qué se sirve y en qué condiciones lo revisa el equipo contigo antes de firmar, para que nada se improvise la noche del evento. No hay proveedor de barra impuesto, y el alquiler depende del espacio, las horas y el día. Si el plan es barra libre o coctelería, dilo en el primer correo: condiciona dónde va la barra, el hielo y la carga.",
           en: "The venue holds its own liquor license, with its own license number — not every space in Wynwood can say that. There's an area to set up a bar; exactly where it goes in your layout is decided at the site visit. Your team or your vendor runs the bar; what's served and on what terms is reviewed with you before you sign, so nothing is improvised on the night. There's no required bar vendor, and the rental depends on the space, the hours and the date. If you're planning an open bar or a cocktail menu, mention it in your first message: it determines where the bar, the ice and the load-in go.",
@@ -1063,6 +1183,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Dos puertas, y hasta qué hora", en: "Two gates, and how late you can go" },
+        corto: {
+          es: "Los invitados entran por NW 21st Ct; el hielo y el DJ, por NW 1st Ct. El horario tope y los decibelios se revisan en la visita.",
+          en: "Guests come in on NW 21st Ct; the ice and the DJ, on NW 1st Ct. The curfew and decibel limit are reviewed at the site visit.",
+        },
         cuerpo: {
           es: "Los invitados entran por NW 21st Ct y la carga —proveedores, hielo, sonido— por NW 1st Ct, con su propia puerta: la reposición de hielo y la descarga del DJ no cruzan la fiesta. Los setos perimetrales cierran el jardín por la calle y hay estacionamiento en el propio predio, al este y al sur. El recinto se alquila por franja, con fecha y hora; qué queda cerrado, desde qué hora y con qué control de acceso se revisa contigo en la visita técnica, igual que el horario tope y el límite de decibelios: Wynwood tiene vecinos y esas cifras todavía no están confirmadas. Si el plan es DJ hasta tarde, dilo en el primer correo.",
           en: "Guests come in through NW 21st Ct, and load-in — vendors, ice, sound equipment — uses a separate service gate on NW 1st Ct, so ice runs and the DJ's load-in never cut through the party. Hedges separate the Garden from the street, and there's parking on the property, to the east and south. You rent the venue for a specific date and time slot; which areas are closed off, from when, and how access is controlled are reviewed with you at the site visit, along with the curfew and the decibel limit: Wynwood has residential neighbors, and those numbers aren't confirmed yet. If you're planning for the DJ to play late, mention it in your first message.",
@@ -1077,8 +1201,9 @@ export const PAGINAS: Pagina[] = [
    */
   {
     clave: "bodasIntimas",
-    ojo: { es: "Uso · boda pequeña", en: "Use · small wedding" },
+    ojo: { es: "Bodas pequeñas, de 30 a 80 invitados", en: "Small weddings, 30 to 80 guests" },
     h1: { es: "Bodas pequeñas", en: "Small weddings" },
+    titular: { es: "Ceremonia, cena y baile bajo un mismo techo.", en: "Ceremony, dinner and dancing under one roof." },
     respuesta: {
       es: "Una boda de 30 a 80 invitados en Wynwood, Miami, se resuelve contratando solo el Pabellón: ~4.000 ft² cubiertos que se alquilan sueltos, sin el jardín, con ceremonia, cena y baile bajo la misma paja. El montaje se define con tu plano en la visita. No hay paquete cerrado; hay licencia de licor propia y área donde montar barra.",
       en: "A wedding of 30 to 80 guests in Wynwood, Miami, only needs the Pavilion: ~4,000 sq ft under one roof, rented on its own without the Garden, with the ceremony, dinner and dancing all in one place. The seating layout is worked out from your floor plan at the site visit. There are no set packages, and the venue holds its own liquor license.",
@@ -1105,6 +1230,10 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "Ceremonia, cena y baile bajo un mismo techo", en: "Ceremony, dinner and dancing under one roof" },
+        corto: {
+          es: "Sin sala aparte y sin traslados. Está abierto por los cuatro costados: en invierno, suma cierres laterales al presupuesto.",
+          en: "No second room and no moving guests around. It's open on all four sides: for a winter date, budget for side walls.",
+        },
         enlaces: ["tikiHut", "bodas"],
         cuerpo: {
           es: "Para 30 a 80 invitados ese es el formato: ceremonia, cena y baile bajo la misma cubierta, sin sala aparte y sin traslado de invitados entre espacios. Cuántas mesas entran y de qué tamaño se resuelve con tu plano en la visita: las cifras de aforo bajo el pabellón son estimaciones según el montaje, no una medición. Lo que no hay son paredes: el pabellón está abierto por los cuatro costados, así que no tiene aire acondicionado y con viento la lluvia entra de lado; una fecha de invierno conviene que presupueste cierres laterales como parte del plan de lluvia. Las dimensiones y la estructura están en la página del Pabellón. Por encima de 80 invitados el montaje pide el recinto completo: esa es la página de bodas.",
@@ -1113,6 +1242,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "El pasillo mide 15 × 108 ft, y es del Jardín", en: "The aisle is 15 × 108 ft, and it's part of the Garden" },
+        corto: {
+          es: "¿Quieres la entrada entre las palmeras? El paseo es parte del Jardín: hay que sumarlo a la reserva.",
+          en: "Want the processional between the palms? The walkway is part of the Garden, so you'd add it to your booking.",
+        },
         enlaces: ["jardin"],
         cuerpo: {
           es: "El paseo pavimentado del recinto mide unos 15 ft de ancho por 108 de largo entre dos hileras de palmeras reales: baja de la puerta del edificio hasta el estacionamiento del sur y pasa por delante del pabellón, que queda a su lado oeste. La medida sale del plano del predio y es aproximada. Es la decisión que separa las dos formas de contratar esta boda. Con solo el Pabellón, la ceremonia se celebra dentro del pabellón. Si quieres la entrada sobre el paseo, entre las palmeras, el paseo pertenece al Jardín y hay que sumar el Jardín al contrato: el recinto pasa a ser el completo, y lo describe la página del Jardín.",
@@ -1121,6 +1254,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Sin paquete cerrado", en: "No set package" },
+        corto: {
+          es: "Traes catering, sonido, luz y mobiliario. Control total sobre el menú y la estética, y toda la responsabilidad.",
+          en: "You bring the caterer, sound, lighting and rentals. Full control of the menu and the look, and full responsibility with it.",
+        },
         cuerpo: {
           es: "No hay paquete cerrado. Contratas el espacio y traes a tus proveedores: catering, sonido, iluminación, mobiliario y montaje. El recinto tiene licencia de licor propia, con su propio número, y hay área donde montar barra, que opera tu equipo; sus condiciones las revisa el equipo contigo. Es lo contrario del paquete de boda pequeña de un hotel, y corta en los dos sentidos: aquí no viene nada resuelto. Si nadie contrata catering, no hay comida, y al aire libre no hay cocina: la del edificio se suma al alquiler cuando el catering la necesita. Para 30 a 80 invitados eso da control total sobre el menú y la estética, y toda la responsabilidad.",
           en: "There's no set package. You book the space and bring your own vendors: caterer, sound, lighting, rentals and load-in crew. The venue holds its own liquor license, and there's an area to set up a bar, run by your team; our team goes through the bar terms with you. It's the opposite of a hotel's small-wedding package, and that cuts both ways: nothing is handled for you. If nobody books a caterer, there's no food, and there's no kitchen outdoors — the building's kitchen can be added to the rental if your caterer needs it. For 30 to 80 guests, you get full control of the menu and the look, and full responsibility with it.",
@@ -1128,6 +1265,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Invitados por una puerta, proveedores por otra", en: "Guests through one gate, vendors through another" },
+        corto: {
+          es: "El catering no se cruza con la fila de llegada. Hay estacionamiento propio y MIA queda a 16 minutos.",
+          en: "The caterer never crosses the guests' path. There's on-site parking, and MIA is 16 minutes away.",
+        },
         cuerpo: {
           es: "Los invitados entran por NW 21st Ct y la carga por NW 1st Ct: el catering y el sonido no se cruzan con la fila de llegada. Hay estacionamiento en el propio predio; el número de plazas se confirma en la visita. La dirección es 2129 NW 1st Ct, a cuatro minutos a pie de Wynwood Walls y a 16 minutos en coche del aeropuerto MIA, lo que importa cuando media lista de invitados llega de fuera. Las seis cabañas amuebladas están en el jardín, al otro lado del paseo, del lado de la arena: son fijas y cuentan en el plano aunque solo contrates el Pabellón, pero usarlas como zona de descanso significa sumar el Jardín. El exterior ya se puede reservar.",
           en: "Guests come in on NW 21st Ct and vendors on NW 1st Ct, so the caterer and the sound crew never cross the guests' path. There's parking on the property; the number of spaces is confirmed at the site visit. The address is 2129 NW 1st Ct, a four-minute walk from Wynwood Walls and a 16-minute drive from Miami International Airport (MIA) — useful when half the guest list is flying in. The six furnished cabanas are across the walkway in the Garden, on the sand side; to use them as a lounge, add the Garden to your booking. The outdoor space is available for events now.",
@@ -1142,11 +1283,12 @@ export const PAGINAS: Pagina[] = [
    */
   {
     clave: "showers",
-    ojo: { es: "Uso · shower a mediodía", en: "Use · bridal and baby showers" },
+    ojo: { es: "Bridal showers y baby showers en Wynwood", en: "Bridal and baby showers in Wynwood" },
     h1: { es: "Bridal showers y baby showers", en: "Bridal and baby showers" },
+    titular: { es: "Un brunch a la sombra, con luz de día.", en: "Brunch in the shade, in full daylight." },
     respuesta: {
       es: "Club Wynwood alquila el Pabellón suelto para bridal showers y baby showers de mediodía en Wynwood, Miami: ~4.000 ft² de techo de paja continuo, abierto por los cuatro costados, para grupos de 50 a 150 invitados (según el montaje; se confirma en la visita), a la sombra y sin aire acondicionado. La decoración y el catering los traes tú.",
-      en: "You can rent the Pavilion on its own for a midday bridal or baby shower in Wynwood, Miami: ~4,000 sq ft under a continuous thatched roof, open on all four sides, for 50 to 150 guests (according to the layout; confirmed at the site visit), in the shade — no walls around you and no air conditioning. You bring the decor and the caterer.",
+      en: "You can rent the Pavilion on its own for a midday bridal or baby shower in Wynwood, Miami: ~4,000 sq ft under a continuous thatched roof, open on all four sides, for 50 to 150 guests (depending on the layout; confirmed at the site visit), in the shade — no walls around you and no air conditioning. You bring the decor and the caterer.",
     },
     title: {
       es: "Bridal shower y baby shower en Wynwood, Miami | Club Wynwood",
@@ -1160,7 +1302,7 @@ export const PAGINAS: Pagina[] = [
       { etiqueta: { es: "Sombra bajo techo", en: "Shaded area" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
       { etiqueta: { es: "Cabañas, en el jardín", en: "Cabanas (in the Garden)" }, valor: { es: "6", en: "6" } },
       { etiqueta: { es: "Jardín, si entra en la reserva", en: "Garden (optional)" }, valor: { es: "~18.000 ft²", en: "~18,000 sq ft" } },
-      { etiqueta: { es: "Exterior, se reserva desde", en: "Available from" }, valor: { es: "1 oct 2026", en: "Oct 1, 2026" } },
+      { etiqueta: { es: "Invitados, según el montaje", en: "Guests, depending on layout" }, valor: "50–150" },
     ],
     foto: {
       src: "/assets/flyer-palapa-lounge.jpg",
@@ -1170,6 +1312,10 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "El problema de un bridal shower es la hora", en: "The problem with a shower brunch is the time of day" },
+        corto: {
+          es: "Entre las once y las tres cae el peor sol de Miami. El Pabellón da sombra continua sin encerrar a nadie.",
+          en: "Eleven to three is the worst sun of the Miami day. The Pavilion gives you continuous shade without shutting anyone in.",
+        },
         cuerpo: {
           es: "Un shower casi nunca es de noche: es un brunch o un almuerzo, entre las once y las tres. Es el peor sol del día en Miami, y por eso la alternativa habitual es un restaurante, que resuelve el sol encerrando a treinta personas en una sala con aire acondicionado. Aquí el pabellón hace lo mismo sin cerrar nada: techo de paja a cuatro aguas, ~4.000 ft² de sombra continua, abierto por los cuatro costados. Corre el aire, se oye la conversación y las fotos salen con luz de día, no con luz de techo. El pabellón para el sol y la lluvia vertical, pero no tiene cierres laterales: con viento el agua entra de lado, y un shower fuera de la temporada seca conviene que presupueste carpas laterales.",
           en: "A shower is almost never a night event: it's brunch or lunch, somewhere between 11 and 3. That's the worst sun of the Miami day, which is why most showers end up in a restaurant, with thirty people shut in a room and the air conditioning running. The Pavilion keeps everyone out of the sun without closing anything in: a thatched hip roof with about 4,000 sq ft of continuous shade, open on all four sides. The air moves, conversation flows, and the photos come out in daylight instead of under ceiling lights. The roof handles sun and straight-down rain, but it has no sides: wind can blow rain in, so a shower outside the dry season should budget for side panels.",
@@ -1177,6 +1323,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Qué hay debajo del techo: nueve postes y césped", en: "What's under the roof: nine posts and turf" },
+        corto: {
+          es: "La mesa larga, los postres y el fondo de fotos van entre nueve postes de madera, sobre césped artificial.",
+          en: "The long table, the desserts and the photo backdrop go between nine timber posts, on artificial turf.",
+        },
         cuerpo: {
           es: "El montaje gira alrededor de tres cosas que ya existen. Los postes: el techo de paja descansa sobre una retícula de nueve postes de madera, a unos 24 ft entre ejes, y la mesa larga, la de postres y el fondo de fotos van entre ellos, no contra una pared. El piso: bajo el pabellón es césped artificial; la arena del jardín queda del lado de las cabañas, no aquí. Y el paseo pavimentado entre las dos hileras de palmeras, fondo de fotos sin montar nada, a cuatro minutos a pie de Wynwood Walls. Colgar de la estructura —arcos, guirnaldas, telas— se estudia en la visita técnica: cada carga se revisa punto por punto antes de autorizarla, y no hay límite de carga publicado porque no está levantado.",
           en: "Three things that are already there shape the layout. The posts: the roof rests on a grid of nine timber posts, about 24 ft apart, and the long table, the dessert table and the photo backdrop go between them, not against a wall. The floor: under the Pavilion it's artificial turf; the sand is over on the cabana side of the Garden. And the paved walkway between the two rows of palms, a photo backdrop before you set up anything, a four-minute walk from Wynwood Walls. Hanging anything from the Pavilion — arches, garlands, fabric — is reviewed at the site visit, point by point, before it's approved; we don't publish a load limit because it hasn't been measured yet.",
@@ -1184,6 +1334,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Brunch sin cocina al aire libre, y la pregunta de las mimosas", en: "Brunch without an outdoor kitchen, and the mimosa question" },
+        corto: {
+          es: "Tu catering monta en el sitio. Si necesita cocina, se suma la del edificio. Y hay área donde montar barra.",
+          en: "Your caterer sets up on site. If they need a kitchen, the building's can be added. And there's an area to set up a bar.",
+        },
         cuerpo: {
           es: "Al aire libre no hay cocina: el catering del brunch monta en el sitio, y si necesita cocina, la del edificio es un adicional que se suma al alquiler. No hay catering obligatorio ni lista de proveedores preferidos; en un shower, donde la cuenta suele repartirse entre varias personas, esa partida pesa más que el precio del espacio. La otra pregunta de todo shower es la mesa de mimosas. El recinto tiene licencia de licor propia, con su propio número, y hay área donde montar barra; las condiciones bajo las que se sirve alcohol en un evento privado las revisa el equipo contigo antes de firmar.",
           en: "There's no kitchen outdoors: the brunch caterer sets up on site, and if they need a kitchen, the building's kitchen can be added to the rental. There's no required caterer and no preferred-vendor list; at a shower, where the bill is usually split among several people, that makes more difference to the total than the rental does. The other question at every shower is the mimosa bar. The venue holds its own liquor license, and there's an area to set up a bar; our team goes through the conditions for serving alcohol at a private event with you before you sign.",
@@ -1191,6 +1345,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Cuánto recinto hace falta, y qué se mide en la visita", en: "How much of the venue you need, and what gets measured at the visit" },
+        corto: {
+          es: "El Pabellón solo suele bastar. Si quieres las seis cabañas, suma el Jardín: están allí.",
+          en: "The Pavilion on its own is usually enough. If you want the six cabanas, add the Garden: that's where they are.",
+        },
         enlaces: ["pequenos", "bodas"],
         cuerpo: {
           es: "Para un shower el Pabellón suelto suele bastar; el jardín de ~18.000 ft² se suma solo si hace falta. Hace falta si quieres las cabañas: las seis cabañas amuebladas están en el jardín, no bajo el pabellón. Son fijas y van con el inmueble: forman parte del jardín. Un baby shower funciona igual a esta hora; si tu pregunta es si se puede alquilar solo una parte, o buscas sitio para un bautizo o un cumpleaños, esa respuesta está en Eventos pequeños, y el día grande de la boda, en Bodas. El número de baños y el aforo sentado y de pie con tu montaje no se publican porque no están medidos: se revisan en la visita técnica.",
@@ -1206,8 +1364,9 @@ export const PAGINAS: Pagina[] = [
    */
   {
     clave: "finDeSemanaBoda",
-    ojo: { es: "Uso · fin de semana de boda", en: "Use · wedding weekend" },
+    ojo: { es: "Cena de ensayo en Wynwood", en: "Rehearsal dinners in Wynwood" },
     h1: { es: "Cena de ensayo en Wynwood", en: "Rehearsal dinner venue in Wynwood" },
+    titular: { es: "El viernes, la cena. El sábado, la fiesta.", en: "Friday, the dinner. Saturday, the party." },
     respuesta: {
       es: "Club Wynwood alquila el recinto para la cena de ensayo y el fin de semana de boda en Wynwood, Miami. La cena de la víspera se monta bajo el pabellón techado, que es también el plan de lluvia, y el after-party en el jardín: dos espacios contiguos en una sola dirección. No vendemos comida: el catering lo eliges tú.",
       en: "You can rent Club Wynwood for the rehearsal dinner and the rest of your wedding weekend in Wynwood, Miami. Friday's dinner goes under the covered Pavilion, which is also your rain plan, and the after-party goes in the Garden: two spaces side by side at one address. We don't sell food: you hire your own caterer.",
@@ -1234,6 +1393,10 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "No vendemos comida", en: "We don't sell food" },
+        corto: {
+          es: "Tu catering, tu menú y tu número real de invitados, sin mínimo de consumo. La vajilla y el servicio llegan con él.",
+          en: "Your caterer, your menu and your real guest count, with no food-and-beverage minimum. Tableware and staff come with them.",
+        },
         cuerpo: {
           es: "La cena de ensayo suele terminar en el salón privado de un restaurante, y ahí las condiciones las pone el restaurante: su carta, su barra y un mínimo de consumo que hay que alcanzar aunque la lista se acorte. Aquí no vendemos comida, así que el catering lo eliges tú: tu menú, tu proveedor y tu número real de invitados. Lo que se contrata es el espacio, y eso tiene su reverso: el alquiler del exterior no incluye vajilla, ni mantelería, ni personal de servicio. Todo eso llega con el catering, que es quien mejor sabe qué necesita para una cena sentada. El sitio pone el suelo, la sombra y la dirección; la mesa la pone tu equipo.",
           en: "A rehearsal dinner usually ends up in a restaurant's private dining room, where the restaurant sets the terms: its menu, its bar and a food-and-beverage minimum you have to meet even if the guest list shrinks. We don't sell food, so you choose the caterer, the menu and the real guest count. What you book is the space, and that has a flip side: the outdoor rental includes no tableware, no linens and no service staff. All of that comes with your caterer, who knows best what a seated dinner needs. We provide the ground, the shade and the address; your team sets the table.",
@@ -1241,6 +1404,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Viernes bajo el pabellón, sábado en el jardín", en: "Friday under the Pavilion, Saturday in the garden" },
+        corto: {
+          es: "Dos noches en la misma dirección que no se sienten como el mismo evento, con una sola visita técnica.",
+          en: "Two nights at one address that don't feel like the same event, with a single site visit.",
+        },
         enlaces: ["tikiHut", "jardin"],
         cuerpo: {
           es: "Los dos espacios están uno al lado del otro, pero no se sienten igual. El Pabellón son ~4.000 ft² de paja a cuatro aguas: techo fijo, abierto por los cuatro costados. Para el sol y para la lluvia vertical basta solo; si la fecha es de viento, conviene presupuestar cierres laterales. Con la luz baja funciona como comedor. Una cena de ensayo el viernes bajo el pabellón y un after-party el sábado en los ~18.000 ft² del jardín ocurren en la misma dirección sin parecer el mismo evento, con una sola visita técnica para los dos montajes. Los dos montajes no ocupan el mismo suelo, aunque comparten el paseo de entrada: el orden y los tiempos entre una noche y otra se planifican en la visita.",
@@ -1249,6 +1416,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "La comitiva que llega el jueves", en: "For the family flying in on Thursday" },
+        corto: {
+          es: "MIA queda a unos 16 minutos y Wynwood Walls a 4 a pie: quien llega temprano tiene barrio que recorrer.",
+          en: "MIA is about 16 minutes away and Wynwood Walls a 4-minute walk, so early arrivals have a neighborhood to explore.",
+        },
         enlaces: ["barrio"],
         cuerpo: {
           es: "En una boda de destino la familia de fuera aterriza el jueves o el viernes, y la primera cita del calendario, la fiesta de bienvenida, es la que ordena a todo el mundo. MIA queda a unos 16 minutos; el resto de tiempos del barrio están en la página Por qué Wynwood. Wynwood Walls queda a unos 4 minutos a pie, así que quien llega temprano tiene barrio que recorrer en vez de un lobby de hotel. El estacionamiento es propio. La carga entra por NW 1st Ct y los invitados por NW 21st Ct: el camión del catering no se cruza con la gente que va llegando, que en una fiesta de bienvenida llega escalonada durante dos horas.",
@@ -1256,10 +1427,14 @@ export const PAGINAS: Pagina[] = [
         },
       },
       {
-        titulo: { es: "Cocina de apoyo, y la fiesta de compromiso", en: "A backup kitchen, and the engagement party" },
+        titulo: { es: "La cocina, y la fiesta de compromiso", en: "The kitchen, and the engagement party" },
+        corto: {
+          es: "Al aire libre no hay cocina: tu catering trae equipo móvil, o se suma la del edificio.",
+          en: "There's no kitchen outdoors: your caterer brings mobile equipment, or you add the building's kitchen.",
+        },
         cuerpo: {
-          es: "Al aire libre no hay cocina. El edificio, que se alquila aparte, tiene una cocina de apoyo —isla, nevera de dos puertas, microondas y alacenas—, no una cocina de producción. Si tu catering necesita cocinar en sitio, eso se resuelve con equipo móvil y se define en la visita. Club Wynwood tiene licencia de licor propia, con su propio número, y hay área donde montar la barra; el detalle del servicio de bebidas se cierra en la visita. La fiesta de compromiso es otro calendario: llega meses antes, sin ceremonia ni protocolo, y usa uno solo de los dos espacios y de pie. Si son 50 a 150 invitados (según el montaje; se confirma en la visita), la página de eventos pequeños explica cómo se contrata solo el Pabellón.",
-          en: "There's no kitchen outdoors. The building, rented separately, has a small kitchen (an island, a two-door fridge, a microwave and cabinets), not a commercial kitchen. If your caterer needs to cook on site, that's handled with mobile equipment and agreed at the site visit. Club Wynwood holds its own liquor license, and there's an area to set up a bar; bar service is agreed at the site visit. An engagement party follows a different calendar: it happens months earlier, has no ceremony or timeline, and uses only one of the two spaces, standing. For 50 to 150 guests (according to the layout; confirmed at the site visit), see Small events to book just the Pavilion.",
+          es: "Al aire libre no hay cocina. El edificio, que se alquila aparte, tiene cocina, y se puede sumar a la reserva si tu catering la necesita. Si no, cocina en sitio con equipo móvil; se define en la visita. Club Wynwood tiene licencia de licor propia, con su propio número, y hay área donde montar la barra; el detalle del servicio de bebidas se cierra en la visita. La fiesta de compromiso es otro calendario: llega meses antes, sin ceremonia ni protocolo, y usa uno solo de los dos espacios y de pie. Si son 50 a 150 invitados (según el montaje; se confirma en la visita), la página de eventos pequeños explica cómo se contrata solo el Pabellón.",
+          en: "There's no kitchen outdoors. The building, rented separately, has a kitchen you can add to your booking if your caterer needs it. If not, they cook on site with mobile equipment; it's agreed at the site visit. Club Wynwood holds its own liquor license, and there's an area to set up a bar; bar service is agreed at the site visit. An engagement party follows a different calendar: it happens months earlier, has no ceremony or timeline, and uses only one of the two spaces, standing. For 50 to 150 guests (depending on the layout; confirmed at the site visit), see Small events to book just the Pavilion.",
         },
       },
     ],
@@ -1271,8 +1446,9 @@ export const PAGINAS: Pagina[] = [
    */
   {
     clave: "salonVsJardin",
-    ojo: { es: "Comparación · salón o jardín", en: "Comparison · banquet hall vs. garden" },
+    ojo: { es: "Salón de fiestas o jardín, en Miami", en: "Party hall or garden, in Miami" },
     h1: { es: "En vez de un salón", en: "Instead of a banquet hall" },
+    titular: { es: "Buscabas un salón. Mira este jardín.", en: "You wanted a hall. Look at this garden." },
     respuesta: {
       es: "Club Wynwood es un recinto de fiestas al aire libre en Wynwood, Miami: ~22.000 ft² con ~4.000 ft² techados bajo el pabellón, y no un salón cerrado. Frente a un salón cambian tres cosas: la carga entra por una calle distinta de la de los invitados, el catering lo eliges tú y el recinto tiene licencia de licor propia.",
       en: "Club Wynwood is a ~22,000 sq ft open-air party venue in Wynwood, Miami, with ~4,000 sq ft under the Pavilion — not an enclosed banquet hall. Compared with a hall, three things change: vendors come in on a different street from your guests, you choose your own caterer, and the venue holds its own liquor license.",
@@ -1289,7 +1465,7 @@ export const PAGINAS: Pagina[] = [
       { etiqueta: { es: "Techado", en: "Covered" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
       { etiqueta: { es: "Entradas separadas", en: "Separate entrances" }, valor: { es: "2", en: "2" } },
       { etiqueta: { es: "Licencia de licor", en: "Liquor license" }, valor: { es: "Propia", en: "Its own" } },
-      { etiqueta: { es: "Exterior disponible desde", en: "Available from" }, valor: { es: "1 oct 2026", en: "Oct 1, 2026" } },
+      { etiqueta: { es: "Sentados", en: "Seated" }, valor: "~300" },
     ],
     foto: {
       src: "/assets/flyer-palapa-lounge.jpg",
@@ -1299,13 +1475,21 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "Dos calles: la carga por una, los invitados por otra", en: "Two streets: vendors on one, guests on the other" },
+        corto: {
+          es: "El decorador sigue trabajando mientras llega la gente, y el desmontaje sale por donde entró.",
+          en: "The decorator can keep working while guests arrive, and everything leaves the way it came in.",
+        },
         cuerpo: {
-          es: "En un salón de banquetes el camión del decorador, el catering y los invitados suelen entrar por la misma puerta, y el montaje queda a la vista. Aquí hay dos entradas en dos calles distintas: la carga entra por NW 1st Ct y los invitados por NW 21st Ct. Eso cambia el día de la fiesta: el decorador puede seguir trabajando mientras llega la gente, la carga del catering no cruza el paseo por donde entran los invitados, y el desmontaje sale por la misma puerta por la que entró. Hay además estacionamiento propio en el predio, que en Wynwood pesa más que en cualquier otro barrio de Miami.",
-          en: "At a banquet hall, the decorator's truck, the caterer and the guests usually use the same door, and the setup happens in plain sight. Here there are two entrances on two different streets: vendors come in on NW 1st Ct and guests arrive on NW 21st Ct. That changes the whole day: the decorator can keep working while people arrive, the catering load-in never crosses the guests' path, and everything leaves the way it came in. There's also on-site parking, which matters more in Wynwood than in any other Miami neighborhood.",
+          es: "En un salón de banquetes el camión del decorador, el catering y los invitados suelen entrar por la misma puerta, y el montaje queda a la vista. Aquí hay dos entradas en dos calles distintas: la carga entra por NW 1st Ct y los invitados por NW 21st Ct. Eso cambia el día de la fiesta: el decorador puede seguir trabajando mientras llega la gente, la carga del catering no cruza el paseo por donde entran los invitados, y el desmontaje sale por la misma puerta por la que entró. Hay además estacionamiento propio en el predio, que en Wynwood, con la calle llena los fines de semana, pesa mucho.",
+          en: "At a banquet hall, the decorator's truck, the caterer and the guests usually use the same door, and the setup happens in plain sight. Here there are two entrances on two different streets: vendors come in on NW 1st Ct and guests arrive on NW 21st Ct. That changes the whole day: the decorator can keep working while people arrive, the catering load-in never crosses the guests' path, and everything leaves the way it came in. There's also on-site parking, which matters in Wynwood, where street parking fills up on weekends.",
         },
       },
       {
         titulo: { es: "Licencia de licor propia, con número propio", en: "Its own liquor license" },
+        corto: {
+          es: "Pregúntalo antes de reservar cualquier salón: ¿la licencia es propia o depende de un tercero? Aquí es propia.",
+          en: "Ask it before you book any hall: is the liquor license the venue's own, or a third party's? Here it's our own.",
+        },
         cuerpo: {
           es: "Es la pregunta que más presupuestos rompe al comparar salones, y conviene hacerla antes de reservar: ¿el sitio tiene licencia de licor propia o depende de un tercero? Club Wynwood tiene licencia de licor de Miami propia, con su propio número, y no todos los venues de la zona la tienen. El número no se publica; las condiciones de la barra las revisa el equipo contigo. Hay área donde montar barra; dónde va se define en la visita. Con la comida pasa lo mismo que con la barra: no hay proveedor impuesto. Al aire libre no hay cocina, así que el catering monta en el sitio; si necesita cocina, la del edificio se suma al alquiler como adicional.",
           en: "This is the question that breaks the most budgets when you compare halls, so ask it before you book: does the venue hold its own liquor license, or does it depend on a third party? Club Wynwood holds its own Miami liquor license, which not every venue in the area can say. The license number isn't published; our team goes through the bar terms with you. There's room to set up a bar; where it goes is decided at the site visit. Food works the same way: there's no exclusive caterer and no preferred-vendor list. There's no kitchen outdoors, so the caterer sets up on site; if they need a kitchen, the building's kitchen can be added to the rental.",
@@ -1313,14 +1497,22 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Para qué fiesta es esta página, y para cuál no", en: "Who this page is for, and who it isn't" },
+        corto: {
+          es: "Para una fiesta sentada de 150 a 300 personas, con el Jardín y el Pabellón juntos. Con menos, basta el Pabellón.",
+          en: "For a seated party of 150 to 300, using the Garden and the Pavilion together. With fewer guests, the Pavilion is enough.",
+        },
         enlaces: ["aforos", "pequenos", "quinces", "sweet16", "corporativo", "finDeAno"],
         cuerpo: {
           es: "Quien busca un salón de fiestas suele pensar en una fiesta sentada de entre 150 y 300 personas: un cumpleaños redondo, un aniversario, un bautizo grande, una celebración familiar. Esa es la medida de esta página, y aquí se hace con el jardín y el pabellón juntos; cuánta gente cabe con tu montaje —mesas, pista, barra— está en la página de aforo. Si la fiesta es de 50 a 150 invitados (según el montaje; se confirma en la visita) no hace falta contratar el recinto entero: se alquila solo el Pabellón, y eso tiene su propia página, Eventos pequeños. Una quinceañera tiene la suya. Y una activación de marca o una cena de empresa están en corporativo y en fin de año.",
-          en: "If you're searching for a banquet hall, you probably have a seated party of 150 to 300 people in mind: a milestone birthday, an anniversary, a large christening, a family celebration. That's the size this page is about, and here it takes the Garden and the Pavilion together; how many people fit with your layout — tables, dance floor, bar — is on the Capacity page. For 50 to 150 guests (according to the layout; confirmed at the site visit) you don't need the whole venue: the Pavilion can be booked on its own (see Small events). Quinceañeras and Sweet 16s have their own pages, and brand activations and company dinners are under Corporate and Holiday party.",
+          en: "If you're searching for a banquet hall, you probably have a seated party of 150 to 300 people in mind: a milestone birthday, an anniversary, a large christening, a family celebration. That's the size this page is about, and here it takes the Garden and the Pavilion together; how many people fit with your layout — tables, dance floor, bar — is on the Capacity page. For 50 to 150 guests (depending on the layout; confirmed at the site visit) you don't need the whole venue: the Pavilion can be booked on its own (see Small events). Quinceañeras and Sweet 16s have their own pages, and brand activations and company dinners are under Corporate and Holiday party.",
         },
       },
       {
         titulo: { es: "Cuándo un salón te sirve más", en: "When a banquet hall is the better choice" },
+        corto: {
+          es: "Si necesitas aire acondicionado, comida incluida y un precio cerrado por persona, un salón te sirve más.",
+          en: "If you need air conditioning, food included and a flat price per person, a banquet hall will suit you better.",
+        },
         cuerpo: {
           es: "Si lo que necesitas es aire acondicionado, comida incluida y un precio cerrado por persona, un salón te va a servir mejor que esto. Aquí no hay paredes: el pabellón resuelve el sol y la lluvia que cae recta, pero con viento el agua entra de lado, así que conviene presupuestar cierres laterales como plan de lluvia; en invierno, con más razón. Tampoco hay mobiliario de banquete: lo fijo son las palmeras, los setos, las seis cabañas amuebladas y las mesas de picnic; el resto lo traes tú, y no hay moqueta ni lámparas que discutan con tu decoración. Potencia, baños, plazas de estacionamiento, load-in, curfew y límite de decibelios no se publican: se revisan contigo en la visita.",
           en: "If you need air conditioning, food included and a flat price per person, a banquet hall will suit you better. There are no walls here: the Pavilion handles sun and straight-down rain, but wind can blow rain in, so budget for tent side walls as part of your rain plan — especially in winter. There's no banquet furniture either: the fixed pieces are the palms, the hedges, the six furnished cabanas and the picnic tables. Everything else you bring, and there's no carpet or chandeliers competing with your decor. Power, restrooms, parking spaces, load-in, curfew and the decibel limit aren't published: they're reviewed with you at the site visit.",
@@ -1335,11 +1527,12 @@ export const PAGINAS: Pagina[] = [
    */
   {
     clave: "sweet16",
-    ojo: { es: "Uso · Sweet 16", en: "Use · Sweet 16" },
+    ojo: { es: "Sweet 16 en Wynwood, Miami", en: "Sweet 16 in Wynwood, Miami" },
     h1: { es: "Sweet 16", en: "Sweet 16" },
+    titular: { es: "Dieciséis, con DJ y palmeras.", en: "Sixteen, with a DJ and palm trees." },
     respuesta: {
       es: "Club Wynwood es un venue al aire libre para un Sweet 16 en Wynwood, Miami. Hasta ~150 invitados (según el montaje; se confirma en la visita), se contrata solo el Pabellón: ~4.000 ft² bajo un pabellón abierto por los cuatro costados. Con más invitados, el recinto completo de ~22.000 ft², hasta ~600 de pie. El espacio llega vacío; DJ, catering y decoración los pones tú.",
-      en: "Club Wynwood is an outdoor Sweet 16 venue in Wynwood, Miami. For up to ~150 guests (according to the layout; confirmed at the site visit), book just the Pavilion: ~4,000 sq ft under a thatched roof, open on all four sides. Bigger parties take the whole ~22,000 sq ft venue, up to ~600 standing. The space comes empty: the DJ, catering and decor come from your own vendors.",
+      en: "Club Wynwood is an outdoor Sweet 16 venue in Wynwood, Miami. For up to ~150 guests (depending on the layout; confirmed at the site visit), book just the Pavilion: ~4,000 sq ft under a thatched roof, open on all four sides. Bigger parties take the whole ~22,000 sq ft venue, up to ~600 standing. The space comes empty: the DJ, catering and decor come from your own vendors.",
     },
     title: {
       es: "Sweet 16 al aire libre en Wynwood, Miami | Club Wynwood",
@@ -1363,6 +1556,10 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "Lo que preguntan los padres", en: "What the parents ask" },
+        corto: {
+          es: "Es un lote privado cerrado por setos, con estacionamiento propio. Los camiones no usan la entrada de los invitados.",
+          en: "It's a private lot enclosed by hedges, with its own parking. Vendor trucks don't use the guest entrance.",
+        },
         cuerpo: {
           es: "Los padres traen otra lista. El predio es un lote privado con setos perimetrales, no un parque ni una calle. Tiene estacionamiento propio, y las dos entradas están separadas: los invitados llegan por NW 21st Ct y la carga entra por NW 1st Ct, así que los camiones del montaje no pasan por la entrada de la fiesta. Cómo se controla el acceso el día del evento —y si hace falta personal de seguridad— se define contigo en la visita técnica. Cuatro datos no se publican porque todavía no están medidos: cuántas plazas tiene el estacionamiento, cuántos baños hay, el límite de dB y la hora de cierre. Los cuatro se revisan contigo en la visita técnica.",
           en: "Parents come with a different list of questions. The venue is a private lot enclosed by hedges — not a park, not a street. It has its own parking, and the two entrances are separate: guests come in on NW 21st Ct and vendors on NW 1st Ct, so vendor trucks don't use the guest entrance. How access is controlled on the day, and whether you need security staff, is agreed with you at the site visit. Four things we don't publish because they haven't been measured yet: the number of parking spaces, the number of restrooms, the decibel limit and the curfew. All four are reviewed with you at the site visit.",
@@ -1370,6 +1567,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "El número de invitados decide qué parte contratas", en: "The guest count decides what you book" },
+        corto: {
+          es: "Hasta ~150, solo el Pabellón: la fiesta queda reunida. Con más, el recinto completo, hasta ~600 de pie.",
+          en: "Up to ~150, just the Pavilion: the party stays together. Beyond that, the whole venue, up to ~600 standing.",
+        },
         enlaces: ["tikiHut"],
         cuerpo: {
           es: "Un Sweet 16 rara vez son 300 personas, y la lista de invitados es el primer número que decide qué parte del recinto contratas. Hasta unos 150 invitados, solo el Pabellón: ~4.000 ft² que se contratan sin el jardín y mantienen la fiesta reunida en vez de repartida por un lote que no puede llenar. Con más, el recinto completo: ~18.000 ft² de jardín más el Pabellón, ~22.000 ft² en total, hasta ~600 de pie o ~300 sentados. El Pabellón es además el plan de lluvia —techo de paja, abierto por los cuatro costados, cierres laterales para una fecha de invierno con viento— y tiene su propia página. Cuánta gente cabe bajo el pabellón con tu montaje concreto se confirma en la visita técnica.",
@@ -1378,6 +1579,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "De pie y con DJ, no un banquete sentado", en: "Standing, with a DJ — not a seated banquet" },
+        corto: {
+          es: "DJ, pista y photobooth, casi toda la noche de pie. El paseo entre palmeras ya es la entrada.",
+          en: "DJ, dance floor and photo booth, on your feet most of the night. The walkway between the palms is the entrance.",
+        },
         enlaces: ["quinces"],
         cuerpo: {
           es: "Una quinceañera va sentada —corte de honor, vals, cena— y el sitio tiene una página para eso. Un Sweet 16 va al revés: DJ, pista de baile, photobooth y casi toda la noche de pie. Por eso la cifra que importa aquí es la de pie, no la de sentados. Si quieres colgar sonido o luces de los postes y cabios de madera del Pabellón, cada carga, y la potencia que pide el DJ, se revisan en la visita técnica. El paseo pavimentado entre dos hileras de palmeras es la entrada, y ya está hecha. Todo lo demás —catering, DJ, iluminación, mesas y sillas— lo traen tus proveedores: al aire libre no hay cocina y el espacio llega vacío.",
@@ -1386,6 +1591,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "La licencia de licor en una fiesta de menores", en: "The liquor license at a party for minors" },
+        corto: {
+          es: "Si hay barra para los adultos y en qué condiciones, se acuerda con la familia en la visita, antes de confirmar la fecha.",
+          en: "Whether there's a bar for the adults, and on what terms, is agreed with the family at the site visit, before the date is confirmed.",
+        },
         cuerpo: {
           es: "El recinto tiene licencia de licor propia y un área donde montar barra. En un Sweet 16 eso plantea la pregunta antes de que nadie la haga: la homenajeada tiene dieciséis y la mayoría de los invitados es menor de 21. Cómo funciona una barra en una fiesta de menores —si la hay para los adultos, quién sirve y en qué condiciones, o si el evento va sin alcohol— no se publica aquí como política: se revisa con la familia en la visita técnica, igual que la hora de cierre. Mientras tanto, dos hechos se sostienen: la licencia existe, y el sitio para la barra también. Lo que ninguna página puede decidir por ti se resuelve en persona, antes de confirmar la fecha.",
           en: "The venue has its own liquor license and an area where a bar can be set up. At a Sweet 16, that raises a question before anyone asks it: the guest of honor is sixteen, and most guests are under 21. How a bar works at a party for minors — whether there's one for the adults, who serves and under what conditions, or whether the event is alcohol-free — isn't published here as a policy: it's reviewed with the family at the site visit, just like the curfew. Two things are certain: the license exists, and so does the space for a bar. Anything a web page can't decide for you is settled in person, before the date is confirmed.",
@@ -1400,8 +1609,9 @@ export const PAGINAS: Pagina[] = [
    */
   {
     clave: "swimWeek",
-    ojo: { es: "Uso · desfiles y pasarela", en: "Use · runway and fashion shows" },
+    ojo: { es: "Desfiles y Miami Swim Week", en: "Runway shows and Miami Swim Week" },
     h1: { es: "Desfiles de moda", en: "Runway shows" },
+    titular: { es: "La pasarela ya está construida.", en: "The runway is already built." },
     respuesta: {
       es: "Club Wynwood alquila un lote al aire libre en Wynwood, Miami, donde un desfile se monta sobre un paseo pavimentado de unos 15 × 108 ft, con el pabellón techado de ~4.000 ft² al costado como backstage y carga por puerta propia. No es sede oficial de Miami Swim Week: es donde se produce el show satélite.",
       en: "Club Wynwood rents an open-air lot in Wynwood, Miami, where a runway show can be set up on a paved walkway of about 15 × 108 ft, with the ~4,000 sq ft covered Pavilion next to it as backstage and its own load-in gate. It isn't an official Miami Swim Week venue: it's where you produce a satellite show.",
@@ -1418,7 +1628,7 @@ export const PAGINAS: Pagina[] = [
       { etiqueta: { es: "Traza de pasarela (según plano)", en: "Runway (per site plan)" }, valor: { es: "~15 × ~108 ft", en: "~15 × ~108 ft" } },
       { etiqueta: { es: "Superficie techada, con aleros", en: "Covered area, incl. eaves" }, valor: { es: "~4.000 ft²", en: "~4,000 sq ft" } },
       { etiqueta: { es: "Cabañas fijas, lado este", en: "Cabanas (east side)" }, valor: { es: "6", en: "6" } },
-      { etiqueta: { es: "Exterior reservable desde", en: "Available from" }, valor: { es: "1 oct 2026", en: "Oct 1, 2026" } },
+      { etiqueta: { es: "De pie", en: "Standing" }, valor: "~600" },
     ],
     foto: {
       src: "/assets/flyer-paseo-puerta.jpg",
@@ -1428,6 +1638,10 @@ export const PAGINAS: Pagina[] = [
     bloques: [
       {
         titulo: { es: "La traza de la pasarela ya está", en: "The runway is already there" },
+        corto: {
+          es: "Un paseo recto de losas, unos 15 × 108 ft, plano y sin escalones. Encima montas la superficie que pida el show.",
+          en: "A straight slab walkway, about 15 × 108 ft, flat and step-free. Build whatever surface the show needs on top.",
+        },
         cuerpo: {
           es: "El paseo pavimentado que cruza el recinto mide unos 15 ft de ancho por unos 108 de largo según el plano del sitio, de la puerta del edificio al estacionamiento sur. Son losas grandes con juntas de césped, planas y sin escalones: la traza de la pasarela ya existe, no hay que replantearla ni nivelar terreno. Si el desfile pide superficie continua —tacón fino, dolly, ruedas de cámara— o pasarela elevada, tu producción lo monta encima y el paseo le da la base plana. Las dos hileras de palmeras están plantadas a pie y medio del borde de las losas: dejan los 15 ft libres y entre troncos quedan unos 18 ft. La medida es aproximada hasta contrastarla con el levantamiento del predio.",
           en: "The paved walkway that crosses the property is about 15 ft wide and 108 ft long according to the site plan, from the building door to the south parking lot. It's made of large slabs with turf joints, flat and step-free: the runway already exists, with nothing to mark out and no ground to level. If the show needs a continuous surface — for thin heels, a camera dolly or wheels — or a raised runway, your production builds it on top, and the walkway gives it a flat base. The two rows of palms stand about a foot and a half from the edge of the slabs, so the full 15 ft stays clear, with about 18 ft between trunks. These figures are approximate until they're checked against the survey.",
@@ -1435,6 +1649,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Los dos costados no son iguales", en: "The two sides aren't the same" },
+        corto: {
+          es: "Al oeste, piso firme para filas de sillas. Al este, arena y seis cabañas: primera fila con sofá. Al fondo, el mural.",
+          en: "To the west, firm ground for rows of chairs. To the east, sand and six cabanas: a front row with sofas. At the end, the mural.",
+        },
         cuerpo: {
           es: "Conviene saberlo antes de dibujar el montaje. Al oeste del paseo hay césped y el apron pavimentado de la fachada, con el pabellón detrás: es el costado que admite filas de silla sobre firme. Al este todo es arena, y sobre ella la hilera de seis cabañas amuebladas, que son fijas y cuentan en el plano: sirven de primera fila con sofá, y lo que se siente delante de ellas pide entablado. Cuántas filas admite cada costado se define en la visita. El público entra por el sur, donde desemboca el paseo, así que el remate visual de la pasarela es la fachada del edificio con su puerta y su mural, y las fotos del final del recorrido salen con eso detrás.",
           en: "Worth knowing before you draw the layout. West of the walkway there's turf and the paved area along the building, with the covered Pavilion behind: that's the side with firm ground for rows of chairs. East of the walkway it's all sand, with the row of six furnished cabanas. They're fixed, so they're part of the plan: they work as a sofa front row, and any seating in front of them needs flooring. How many rows fit on each side is decided at the site visit. Guests come in from the south, at the far end of the walkway, so the view at the top of the runway is the building's façade with its door and mural — and that's the backdrop in the photos.",
@@ -1442,6 +1660,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Backstage a pie de pasarela, carga por otra puerta", en: "Backstage next to the runway, load-in through its own gate" },
+        corto: {
+          es: "El Pabellón queda a pie de pasarela: maquillaje, vestuario o prensa sin alquilar carpa. Los cierres los trae tu producción.",
+          en: "The Pavilion sits right by the runway: makeup, wardrobe or press without renting a tent. Your production brings the screens.",
+        },
         cuerpo: {
           es: "El pabellón está al costado del tramo sur de la pasarela, en la esquina suroeste, con la cumbrera paralela al paseo: unos 54 × 60 ft, ~4.000 ft² techados contando aleros, abierta por los cuatro costados. Queda a pie de pasarela, así que sirve de backstage, maquillaje o sala de prensa sin alquilar carpa; el cierre visual para el cambio de vestuario lo trae tu producción, porque no hay paredes. Los accesos son dos y no se cruzan: la carga entra por NW 1st Ct, al oeste, a la franja pavimentada junto a la fachada, a un paso del pabellón; los invitados por NW 21st Ct, al sur. El ancho del portón y la carga admisible de los cabios se miden en la visita.",
           en: "The Pavilion sits alongside the southern part of the runway, in the southwest corner, with its ridge parallel to the walkway: about 54 × 60 ft, ~4,000 sq ft covered including the eaves, open on all four sides. Because it's right at the edge of the runway, it works as backstage, hair and makeup or a press area without renting a tent; privacy screens for changing are up to your production, since there are no walls. The two entrances never cross: vendors load in from NW 1st Ct, on the west side, onto the paved strip along the building, a few steps from the Pavilion; guests come in from NW 21st Ct, on the south side. Gate width and how much weight the rafters can take are measured at the site visit.",
@@ -1449,6 +1671,10 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: { es: "Luz, lluvia y temporada", en: "Light, rain and timing" },
+        corto: {
+          es: "Un show aquí se hace al anochecer y la luz la trae tu equipo. Ya se puede reservar la Swim Week de 2027.",
+          en: "A show here runs at dusk, and your team brings the lighting. Swim Week 2027 is open for booking.",
+        },
         cuerpo: {
           es: "Un desfile aquí se hace al anochecer, y el recinto no tiene iluminación de casa: la luz de pasarela la trae tu producción, y la potencia disponible se confirma en la visita. El techo de paja aguanta la lluvia vertical; con viento el agua entra de lado, así que el plan de lluvia debe presupuestar lonas laterales para el pabellón. Aforo sentado y de pie del montaje concreto, curfew, límite de decibelios y número de baños se revisan en la misma visita. Sobre el calendario: ya se puede reservar la Swim Week de 2027; si el show necesita permiso de evento especial de la City of Miami, la conversación útil empieza meses antes.",
           en: "A show here runs at dusk, and the venue has no house lighting: runway lighting is up to your production, and the available power, with its amperage, is confirmed at the site visit. The thatched roof handles straight-down rain, but wind can blow rain in, so your rain plan should include side walls for the Pavilion. Seated and standing capacity for your layout, curfew, decibel limit and number of restrooms are reviewed at the same visit. On timing: the outdoor venue is taking bookings for Swim Week 2027. If your show needs a City of Miami special-event permit, start the conversation months ahead.",

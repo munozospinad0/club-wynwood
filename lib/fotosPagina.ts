@@ -6,8 +6,7 @@ import type { ClaveRuta, Idioma } from "./i18n";
  *
  * Daniel, viendo /en/corporate-events: «páginas como estas no me gustan, porque no tienen nada visual,
  * son solo texto vacío». Cada interior tenía UNA foto y después tres columnas de párrafos. Ahora el
- * texto va acompañado de lo que describe, y la foto se elige por lo que dice cada bloque: si habla de
- * lluvia, el pabellón; de carga, el portón de la calle; de cabañas, las cabañas.
+ * texto va acompañado de lo que describe: si habla de lluvia, el pabellón; de cabañas, las cabañas.
  *
  * Solo fotos que se pueden enseñar, comprobadas una a una en la hoja de contactos:
  *  · FUERA `aerea-predio.jpg` y `venue-exterior.webp`: llevan el parche borroso del `delogo` sobre la
@@ -26,54 +25,50 @@ import type { ClaveRuta, Idioma } from "./i18n";
  * alquila el espacio, no el mobiliario ni el sonido, y una foto también es una promesa.
  */
 
-const USABLES = [
-  "puerta", "palmeras", "cenital", "aerea-palapa", "bajo-palapa", "lounge", "montaje",
-  "cabanas-fila", "noche", "contexto", "edificio-salon",
-  "entrada-jardin", "paseo-pabellon", "patio-mural", "pabellon-frente", "bajo-pabellon", "estacionamiento",
-  "fachada", "fachada-diagonal", "mural-lateral", "salon-blanco", "cocina", "pabellon-dron", "lote", "skyline",
-] as const;
-type Uso = (typeof USABLES)[number];
-
-/** La foto principal de cada página, cuando la de contenido.ts no sirve o se repetía demasiado. */
-const HEROE: Partial<Record<ClaveRuta, Uso>> = {
-  jardin: "entrada-jardin", // la del paseo (42) tiene el piso mojado
-  tikiHut: "pabellon-frente",
-  bodas: "aerea-palapa",
-  corporativo: "montaje",
-  produccion: "patio-mural",
-  guia: "lote",
-  quinces: "noche",
-  aforos: "pabellon-dron",
-  popups: "puerta",
-  graduaciones: "lounge",
-  barrio: "skyline",
-  bodasIntimas: "bajo-palapa",
-  showers: "cabanas-fila",
-  salonVsJardin: "fachada",
-  sweet16: "montaje",
-};
+type Uso =
+  | "puerta" | "palmeras" | "cenital" | "aerea-palapa" | "bajo-palapa" | "lounge" | "montaje" | "cabanas-fila" | "noche"
+  | "entrada-jardin" | "patio-mural" | "pabellon-frente" | "fachada" | "fachada-diagonal" | "mural-lateral" | "cocina"
+  | "pabellon-dron" | "lote" | "skyline";
 
 /**
- * De qué habla un bloque → qué foto lo enseña. Se lee el texto en español (el mismo contenido que el
- * inglés) y gana el primer tema que aparece en el título; si el título no dice nada, el cuerpo.
+ * LAS FOTOS DE CADA PÁGINA, ELEGIDAS A MANO (24-dic-2026). La primera abre la página; las otras acompañan a los primeros
+ * bloques, en orden. Antes las escogía una búsqueda de palabras en el texto y casi todas las páginas acababan con las mismas
+ * tres. La segunda se ve a lo ancho: que tenga al menos 1.500 px. No entran `paseo-pabellon` ni `portada-dron` (losas
+ * manchadas), `contexto` (rótulos de una inmobiliaria encima) ni `bajo-pabellon` (hojas en el piso).
  */
-const TEMAS: Array<[RegExp, Uso[]]> = [
-  [/lluvi|techad|cubierta|pabell|paja|sombra/i, ["pabellon-frente", "bajo-pabellon", "aerea-palapa", "montaje"]],
-  [/cabañ/i, ["cabanas-fila"]],
-  [/carga|load-in|portón|camion|camión|nw 1st|montaje y desmontaje|rodaje|filma|set\b/i, ["patio-mural", "estacionamiento", "puerta"]],
-  [/barrio|wynwood walls|mural|mana|i-95|galer|entorno|ubicaci|dónde/i, ["skyline", "mural-lateral", "contexto"]],
-  [/sonido|dj|escenario|truss|luces|iluminaci|rigging|colgar|producci/i, ["montaje"]],
-  [/barra|licor|cóctel|coctel|lounge|mobiliario|catering|proveedor/i, ["lounge", "bajo-palapa"]],
-  [/cocina/i, ["cocina", "salon-blanco"]],
-  [/edificio|baños|oficina|interior/i, ["salon-blanco", "fachada", "cocina"]],
-  [/estacionamiento|parking|aparcamiento|valet/i, ["estacionamiento"]],
-  [/noche|fiesta|baile|celebra|cumplea|quince|graduaci/i, ["noche", "montaje"]],
-  [/aforo|invitados|mesas|sentad|de pie|capacidad|plano|cabe/i, ["lote", "cenital", "pabellon-dron"]],
-  [/suelo|paseo|césped|arena|superficie|palmeras|pasarela|desfile/i, ["paseo-pabellon", "puerta", "palmeras"]],
-  [/ceremonia|boda|novi|ensayo|shower/i, ["pabellon-frente", "aerea-palapa", "lounge", "cabanas-fila"]],
-];
-/** Si ningún tema encaja, se rellena en este orden (lo que mejor explica el lugar primero). */
-const RELLENO: Uso[] = ["pabellon-dron", "paseo-pabellon", "cenital", "cabanas-fila", "pabellon-frente", "puerta", "bajo-pabellon", "noche"];
+const FOTOS_DE: Partial<Record<ClaveRuta, [Uso, ...Uso[]]>> = {
+  jardin: ["entrada-jardin", "fachada", "lounge", "pabellon-frente"],
+  tikiHut: ["pabellon-frente", "pabellon-dron", "lounge", "montaje"],
+  bodas: ["aerea-palapa", "pabellon-frente", "lounge", "patio-mural"],
+  corporativo: ["patio-mural", "noche", "mural-lateral", "montaje"],
+  produccion: ["fachada-diagonal", "entrada-jardin", "pabellon-frente", "puerta"],
+  guia: ["pabellon-dron"],
+  quinces: ["noche", "entrada-jardin", "bajo-palapa", "lounge"],
+  aforos: ["cenital", "lote", "lounge", "cabanas-fila"],
+  popups: ["fachada", "noche", "mural-lateral", "montaje"],
+  graduaciones: ["bajo-palapa", "pabellon-frente", "noche", "lounge"],
+  pequenos: ["lounge", "pabellon-dron", "bajo-palapa", "cabanas-fila"],
+  artbasel: ["mural-lateral", "skyline", "puerta", "pabellon-dron"],
+  finDeAno: ["montaje", "noche", "palmeras", "lounge"],
+  barrio: ["skyline", "mural-lateral", "lote", "patio-mural"],
+  offsite: ["cenital", "pabellon-dron", "cabanas-fila", "lounge"],
+  cumpleanosAdultos: ["noche", "montaje", "cenital", "lounge"],
+  bodasIntimas: ["pabellon-dron", "pabellon-frente", "puerta", "lounge"],
+  showers: ["cabanas-fila", "pabellon-frente", "lounge", "cocina"],
+  finDeSemanaBoda: ["lounge", "pabellon-frente", "palmeras", "skyline"],
+  salonVsJardin: ["pabellon-frente", "patio-mural", "lounge", "noche"],
+  sweet16: ["montaje", "entrada-jardin", "pabellon-dron", "bajo-palapa"],
+  swimWeek: ["puerta", "noche", "cenital", "pabellon-frente"],
+};
+
+/** La maqueta 3D que se asoma en cada página, camino del recorrido: la escena que más se parece a lo que cuenta. */
+export type Escena = "jardin" | "pabellon" | "lluvia" | "montaje" | "noche";
+export const ESCENA_DE: Partial<Record<ClaveRuta, Escena>> = {
+  tikiHut: "pabellon", bodas: "pabellon", bodasIntimas: "pabellon", pequenos: "pabellon", aforos: "pabellon", salonVsJardin: "pabellon",
+  graduaciones: "lluvia", showers: "lluvia", guia: "lluvia",
+  corporativo: "montaje", produccion: "montaje", offsite: "montaje",
+  cumpleanosAdultos: "noche", sweet16: "noche", quinces: "noche", finDeAno: "noche", swimWeek: "noche", finDeSemanaBoda: "noche",
+};
 
 export interface FotoPagina {
   id: string;
@@ -106,67 +101,29 @@ export function heroeDe(
   foto: { src: string; alt: Record<Idioma, string>; pie: Record<Idioma, string> },
   lang: Idioma,
 ): FotoPagina | null {
-  if (HEROE[clave]) return aFoto(porId.get(HEROE[clave]!)!, lang);
+  const id = FOTOS_DE[clave]?.[0];
+  if (id) return aFoto(porId.get(id)!, lang);
   const f = fotoPorSrc(foto.src);
   return f ? aFoto(f, lang, { alt: foto.alt[lang], pie: foto.pie[lang] }) : null;
 }
 
-/**
- * Una foto por bloque para los primeros `max` bloques, sin repetir ninguna ni la principal.
- * Devuelve tantas como bloques reciben foto (puede ser menos si se acaban las fotos).
- */
-export function fotosDeBloques(
-  bloques: Array<{ titulo: Record<Idioma, string>; cuerpo: Record<Idioma, string> }>,
-  heroeId: string | undefined,
-  lang: Idioma,
-  max = 3,
-): FotoPagina[] {
-  const usadas = new Set<string>(heroeId ? [heroeId] : []);
-  const out: FotoPagina[] = [];
-  for (const b of bloques.slice(0, max)) {
-    const candidatas = [
-      ...TEMAS.filter(([re]) => re.test(b.titulo.es)).flatMap(([, ids]) => ids),
-      ...TEMAS.filter(([re]) => re.test(b.cuerpo.es)).flatMap(([, ids]) => ids),
-      ...RELLENO,
-    ];
-    const id = candidatas.find((c) => !usadas.has(c) && porId.has(c));
-    if (!id) break;
-    usadas.add(id);
-    out.push(aFoto(porId.get(id)!, lang));
-  }
-  return out;
+/** Las fotos que acompañan a los primeros bloques de la página, sin la principal. */
+export function fotosDeBloques(clave: ClaveRuta, lang: Idioma): FotoPagina[] {
+  return (FOTOS_DE[clave] ?? []).slice(1).map((id) => aFoto(porId.get(id)!, lang));
 }
 
-/**
- * PREGUNTAS FRECUENTES: una foto al lado de las respuestas que se entienden mejor viéndolas. Solo fotos del
- * lugar vacío o de su arquitectura —ningún montaje de otra producción—: junto a «¿qué incluye?» una foto de
- * un lounge montado prometería el lounge. Precio, horario, licencia y fechas van sin foto: no hay nada que
- * enseñar y forzarla sería decoración.
- */
-const PREGUNTAS: Array<[RegExp, Uso]> = [
-  [/cuánta gente/i, "lote"],
-  [/llueve/i, "bajo-pabellon"],
-  [/qué incluye/i, "cabanas-fila"],
-  [/catering/i, "cocina"],
-  [/por separado/i, "paseo-pabellon"],
-  [/potencia|parking|baños/i, "estacionamiento"],
-  [/oficina/i, "salon-blanco"],
-  [/dónde queda/i, "skyline"],
-];
-export const HEROE_FAQ: Uso = "pabellon-frente";
-
-export function fotoDePregunta(preguntaEs: string, lang: Idioma): FotoPagina | null {
-  const id = PREGUNTAS.find(([re]) => re.test(preguntaEs))?.[1];
-  return id ? aFoto(porId.get(id)!, lang) : null;
-}
+/** Preguntas frecuentes: la foto que abre y una por grupo. Solo del lugar sin montar: un lounge al lado de «¿qué incluye?» lo prometería. */
 export function fotoFaq(lang: Idioma): FotoPagina {
-  return aFoto(porId.get(HEROE_FAQ)!, lang);
+  return aFoto(porId.get("pabellon-frente")!, lang);
+}
+export function fotoGrupoFaq(grupo: "reservar" | "lugar" | "evento", lang: Idioma): FotoPagina {
+  return aFoto(porId.get({ reservar: "entrada-jardin", lugar: "pabellon-dron", evento: "patio-mural" }[grupo])!, lang);
 }
 
 /** La foto que acompaña al entorno en cifras: el predio sobre la manzana, o la primera que no salga ya en la página. */
 export function fotoEntorno(usadas: Iterable<string | undefined>, lang: Idioma): FotoPagina {
   const ya = new Set(usadas);
-  const id = (["skyline", "contexto", "lote", "palmeras"] as const).find((x) => !ya.has(x)) ?? "skyline";
+  const id = (["skyline", "lote", "palmeras"] as const).find((x) => !ya.has(x)) ?? "skyline";
   return aFoto(porId.get(id)!, lang);
 }
 
@@ -175,12 +132,12 @@ export function fotoEntorno(usadas: Iterable<string | undefined>, lang: Idioma):
  * su primer bloque. Dos tarjetas con la misma foto se leen como la misma página.
  */
 export function miniaturaDe(
-  pagina: { clave: ClaveRuta; foto: { src: string; alt: Record<Idioma, string>; pie: Record<Idioma, string> }; bloques: Parameters<typeof fotosDeBloques>[0] },
+  pagina: { clave: ClaveRuta; foto: { src: string; alt: Record<Idioma, string>; pie: Record<Idioma, string> } },
   lang: Idioma,
   usadas: Set<string>,
 ): FotoPagina | null {
   const h = heroeDe(pagina.clave, pagina.foto, lang);
-  const f = h && !usadas.has(h.id) ? h : fotosDeBloques(pagina.bloques, h?.id, lang, 3).find((x) => !usadas.has(x.id)) ?? h;
+  const f = h && !usadas.has(h.id) ? h : fotosDeBloques(pagina.clave, lang).find((x) => !usadas.has(x.id)) ?? h;
   if (f) usadas.add(f.id);
   return f;
 }

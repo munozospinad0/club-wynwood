@@ -7,12 +7,13 @@ import {
   BCP47, IDIOMAS, RUTAS, alternativas, asIdioma, href, url,
   type ClaveRuta, type Idioma,
 } from "@/lib/i18n";
-import { PAGINAS, FAQ, pagina } from "@/lib/contenido";
+import { PAGINAS, FAQ, pagina, type Bloque, type Pagina } from "@/lib/contenido";
 import { ENTORNO } from "@/lib/venue";
 import { grafo, breadcrumb, faqPage, localBusiness, eventVenue, webPage } from "@/lib/schema";
 import Calculadora from "@/components/Calculadora";
 import Residencia from "@/components/Residencia";
-import { heroeDe, fotosDeBloques, fotoEntorno, miniaturaDe, fotoDePregunta, fotoFaq, type FotoPagina } from "@/lib/fotosPagina";
+import { ESCENA_DE, fotoEntorno, fotoFaq, fotoGrupoFaq, fotosDeBloques, heroeDe, miniaturaDe, type Escena, type FotoPagina } from "@/lib/fotosPagina";
+import "@/app/portada.css";
 import "@/app/interior.css";
 
 /**
@@ -125,65 +126,37 @@ export default async function PaginaInterior(
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-        <div className="reja" style={{ paddingBlock: "56px 0" }}>
-          <Migas lang={lang} nombre={es ? "Preguntas frecuentes" : "FAQ"} />
-        </div>
-        {/* 29-sep: era la única página del sitio sin una sola imagen. Misma cabecera que las interiores,
-            y al lado de cada respuesta que se entiende mejor viéndola, la foto de eso (lib/fotosPagina.ts). */}
-        <div className="reja int-cabeza faq-cabeza">
-          <div>
-            <h1>{es ? "Preguntas frecuentes" : "Frequently asked questions"}</h1>
-            <p className="respuesta" style={{ fontSize: 18 }}>
-              {es
-                ? "Lo que más se pregunta sobre el lugar, respondido con lo que sabemos hoy. Lo que todavía no está medido lo dice así, y se revisa contigo en la visita."
-                : "The questions we hear most, answered with what we know today. Anything not yet measured says so, and is reviewed with you at the site visit."}
-            </p>
-            <a href="#disponibilidad" className="boton" style={{ marginTop: 8 }}>
-              {es ? "Consultar mi fecha" : "Check my date"}<Flecha />
-            </a>
-          </div>
-          <figure className="int-heroe">
-            <div className="int-marco">
-              <Image
-                src={heroeFaq.src}
-                alt={heroeFaq.alt}
-                fill
-                quality={70}
-                loading="eager"
-                sizes="(min-width: 1280px) 670px, (min-width: 900px) 52vw, 100vw"
-                style={{ objectFit: "cover", objectPosition: heroeFaq.encuadre }}
-              />
-            </div>
-            <figcaption className="int-pie">{heroeFaq.pie}</figcaption>
-          </figure>
-        </div>
-        <section style={{ borderTop: "1px solid var(--regla)" }}>
-          <div className="reja faq-lista">
-            {FAQ.map((f, i) => {
-              const foto = fotoDePregunta(f.q.es, lang);
-              return (
-                <div key={i} className="faq-fila">
-                  <h2>{f.q[lang]}</h2>
-                  <p>{f.a[lang]}</p>
-                  {foto && (
-                    <figure className="faq-foto">
-                      <div className="int-marco int-marco--tarjeta">
-                        <Image
-                          src={foto.src}
-                          alt={foto.alt}
-                          fill
-                          quality={70}
-                          sizes="220px"
-                          style={{ objectFit: "cover", objectPosition: foto.encuadre }}
-                        />
-                      </div>
-                    </figure>
-                  )}
+        <Portada
+          lang={lang}
+          miga={es ? "Preguntas frecuentes" : "FAQ"}
+          ojo={es ? "Preguntas frecuentes" : "Frequently asked questions"}
+          titular={es ? "Lo que casi todos preguntan." : "The questions everyone asks."}
+          foto={heroeFaq}
+          texto={es
+            ? "Lo que todavía no está medido lo dice así, y se revisa contigo en la visita."
+            : "Anything not yet measured says so, and we go over it with you at the site visit."}
+        />
+        {GRUPOS_FAQ.map((g) => {
+          const foto = fotoGrupoFaq(g.clave, lang);
+          return (
+            <section key={g.clave} className="faq-grupo">
+              <div className="reja faq-rejilla">
+                <div className="faq-lado">
+                  <h2>{g[lang]}</h2>
+                  <Marco foto={foto} sizes="(min-width: 900px) 34vw, 1px" />
                 </div>
-              );
-            })}
-          </div>
-        </section>
+                <div className="du-lista">
+                  {FAQ.filter((f) => g.preguntas.test(f.q.es)).map((f, i) => (
+                    <details key={f.q.es} className="du plegado" open={i === 0}>
+                      <summary><h3>{f.q[lang]}</h3></summary>
+                      <p>{f.a[lang]}</p>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        })}
         {/* El cierre también aquí. Preguntas frecuentes está en el feed de
             páginas de Google Ads, así que es una de las que puede recibir un
             clic pagado, y hasta hoy terminaba en trece enlaces y nada más: sin
@@ -225,130 +198,78 @@ export default async function PaginaInterior(
     webPage(lang, clave, p.title[lang].split(" | ")[0], { descripcion: p.description[lang], imagen: heroe }),
     breadcrumb(lang, p.h1[lang], url(clave, lang))
   );
-  const fotos = fotosDeBloques(p.bloques, heroe?.id, lang);
+  const fotos = fotosDeBloques(clave, lang);
   const conFoto = p.bloques.slice(0, fotos.length);
-  const resto = p.bloques.slice(fotos.length);
+  const preguntas = p.bloques.filter((b) => b.aqui);
+  const resto = p.bloques.slice(fotos.length).filter((b) => !b.aqui);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
 
-      <div className="reja" style={{ paddingBlock: "56px 0" }}>
-        <Migas lang={lang} nombre={p.h1[lang]} />
-      </div>
+      {/* ─── EL ORDEN DE UNA INTERIOR (24-dic-2026) ─────────────────────────
+          portada (de qué va, por qué, cifras, pedir) → la respuesta → herramienta, si hay → tres bloques con foto →
+          la maqueta 3D → resto → entorno → pedir → relacionado
 
-      {/* ─── EL ORDEN DE UNA INTERIOR (29-sep-2026) ─────────────────────────
-          titular + foto → filas foto/texto → resto → cifras → entorno → pedir → relacionado
+          Antes las 24 eran la misma plantilla: titular de una palabra, tres filas foto/texto iguales y las cifras al
+          final. Ahora el primer pantallazo ya responde, y los párrafos largos van plegados debajo de su idea. */}
+      <Portada lang={lang} miga={p.h1[lang]} ojo={p.ojo[lang]} titular={p.titular[lang]} foto={heroe} cifras={p.cifras} />
 
-          Daniel, viendo /en/corporate-events: «no tienen nada visual, son solo texto vacío». La foto
-          ya no espera debajo del titular: va a su lado (en el teléfono, justo después del botón), y
-          los primeros bloques llevan cada uno la foto de lo que cuentan, elegida por su texto en
-          lib/fotosPagina.ts. Las cifras siguen después del texto, cuando ya hay dónde colgarlas: un
-          número sin marco no informa. */}
-      <div className="reja int-cabeza">
-        <div>
-          <div className="ojo" style={{ paddingBottom: 20 }}>{p.ojo[lang]}</div>
-          <h1>{p.h1[lang]}</h1>
-          {/* Bloque de respuesta citable: 40-60 palabras, conclusión primero. */}
-          <p className="respuesta" style={{ fontSize: 18 }}>{p.respuesta[lang]}</p>
-          {/* 24-sep: la primera solicitud real entró por una página así
-              (/en/company-holiday-party) y tuvo que bajar cuatro pantallas para
-              encontrar dónde pedir fecha. El botón va donde ya decidió leer. */}
-          <a href="#disponibilidad" className="boton" style={{ marginTop: 8 }}>
-            {es ? "Consultar mi fecha" : "Check my date"}<Flecha />
-          </a>
-        </div>
-        {heroe && (
-          <figure className="int-heroe">
-            <div className="int-marco">
-              {/* «eager» para que no espere al scroll, pero sin prioridad alta: en el teléfono lo que
-                  manda es el texto y la foto no debe quitarle ancho de banda a su fuente. */}
-              <Image
-                src={heroe.src}
-                alt={heroe.alt}
-                fill
-                quality={70}
-                loading="eager"
-                sizes="(min-width: 1280px) 670px, (min-width: 900px) 52vw, 100vw"
-                style={{ objectFit: "cover", objectPosition: heroe.encuadre }}
-              />
-            </div>
-            <figcaption className="int-pie">{heroe.pie}</figcaption>
-          </figure>
-        )}
-      </div>
+      {/* Bloque de respuesta citable: 40-60 palabras, conclusión primero. */}
+      <div className="reja int-lede"><p className="respuesta">{p.respuesta[lang]}</p></div>
 
-      <section className="int-bloques">
-        <div className="reja">
-          {conFoto.map((b, i) => (
-            <article key={b.titulo.es} className="int-fila">
-              <figure className="int-fila-foto">
-                <div className="int-marco">
-                  <Image
-                    src={fotos[i].src}
-                    alt={fotos[i].alt}
-                    fill
-                    quality={70}
-                    sizes="(min-width: 1280px) 700px, (min-width: 900px) 56vw, 100vw"
-                    style={{ objectFit: "cover", objectPosition: fotos[i].encuadre }}
-                  />
+      {/* La calculadora solo en /aforo-y-montajes/, y lo primero: es a lo que se viene. */}
+      {clave === "aforos" && (
+        <section className="reja int-herramienta">
+          <h2>{es ? "Calcula tu espacio" : "Calculate your space"}</h2>
+          <Calculadora lang={lang} />
+          <p className="int-nota">
+            {es
+              ? "Los ratios son estándares de planificación de eventos, y el resultado nunca supera el aforo declarado del inmueble: si la aritmética da más de lo que el venue admite, la calculadora lo dice."
+              : "The ratios are standard event-planning figures, and the result never goes above the venue's stated capacity: if the math allows more guests than the venue holds, the calculator tells you."}
+          </p>
+        </section>
+      )}
+
+      {clave === "salonVsJardin" && <Comparacion lang={lang} />}
+
+      {preguntas.length > 0 && (
+        <section className="reja">
+          <ol className="int-preguntas">
+            {preguntas.map((b) => (
+              <li key={b.titulo.es}>
+                <div>
+                  <h2>{b.titulo[lang]}</h2>
+                  <p>{b.cuerpo[lang]}</p>
                 </div>
-                <figcaption className="int-pie">{fotos[i].pie}</figcaption>
-              </figure>
-              <div className="int-fila-texto">
-                <h2>{b.titulo[lang]}</h2>
-                <p>{b.cuerpo[lang]}</p>
-                <Enlaces lang={lang} claves={b.enlaces} />
-              </div>
+                <p className="int-aqui"><b>{es ? "En Club Wynwood" : "At Club Wynwood"}</b>{b.aqui![lang]}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {conFoto.length > 0 && (
+        <section className="reja int-bloques">
+          {conFoto.map((b, i) => (
+            <article key={b.titulo.es} className={i === 0 ? "int-ancho" : "int-mitad"}>
+              <Marco foto={fotos[i]} sizes={i === 0 ? "(min-width: 1280px) 1216px, 100vw" : "(min-width: 1280px) 590px, (min-width: 900px) 48vw, 100vw"} />
+              <Texto b={b} lang={lang} />
             </article>
           ))}
-          {resto.length > 0 && (
-            <div className="int-resto">
-              {resto.map((b) => (
-                <div key={b.titulo.es}>
-                  <h3>{b.titulo[lang]}</h3>
-                  <p>{b.cuerpo[lang]}</p>
-                  <Enlaces lang={lang} claves={b.enlaces} />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section style={{ background: "var(--papel-2)", borderBlock: "1px solid var(--regla)" }}>
-        <div className="reja" style={{ display: "flex", flexWrap: "wrap", padding: 0 }}>
-          {p.cifras.map((c) => (
-            <div key={c.etiqueta.es} style={{ flex: "1 1 200px", padding: "26px 24px", borderRight: "1px solid var(--regla)" }}>
-              <div className="ojo" style={{ paddingBottom: 12 }}>{c.etiqueta[lang]}</div>
-              <div className="int-cifra" style={{ fontWeight: 600, fontSize: 38, lineHeight: 1, letterSpacing: "-.035em" }}>
-                {typeof c.valor === "string" ? c.valor : c.valor[lang]}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Recorrido lang={lang} escena={ESCENA_DE[clave] ?? "jardin"} />
+
+      {resto.length > 0 && (
+        <section className="reja int-resto">
+          {resto.map((b) => <article key={b.titulo.es}><Texto b={b} lang={lang} /></article>)}
+        </section>
+      )}
 
       {/* El entorno en cifras, solo donde alguien lo está buscando. Ver ENTORNO. */}
       {CON_ENTORNO.has(clave) && <Entorno lang={lang} foto={fotoEntorno([heroe?.id, ...fotos.map((f) => f.id)], lang)} />}
-
-      {/* La calculadora solo en /aforo-y-montajes/: es su sitio natural y
-          repetirla por todo el sitio la convertiria en decoracion. */}
-      {clave === "aforos" && (
-        <section style={{ borderBottom: "1px solid var(--regla)" }}>
-          <div className="reja" style={{ paddingBlock: "56px" }}>
-            <div className="ojo" style={{ paddingBottom: 16 }}>
-              {es ? "Calcula tu espacio" : "Calculate your space"}
-            </div>
-            <Calculadora lang={lang} />
-            <p style={{ margin: "16px 0 0", fontSize: 13, color: "var(--texto)", maxWidth: "62ch" }}>
-              {es
-                ? "Los ratios son estándares de planificación de eventos, y el resultado nunca supera el aforo declarado del inmueble: si la aritmética da más de lo que el venue admite, la calculadora lo dice."
-                : "The ratios are standard event-planning figures, and the result never goes above the venue's stated capacity: if the math allows more guests than the venue holds, the calculator tells you."}
-            </p>
-          </div>
-        </section>
-      )}
 
       {/* El cierre va ANTES de «Relacionado». Quien acaba de leer la página
           está en su punto de más intención: ofrecerle primero más lectura y
@@ -357,6 +278,140 @@ export default async function PaginaInterior(
 
       <Seguir lang={lang} actual={clave} />
     </>
+  );
+}
+
+/** Las preguntas, repartidas por lo que preocupa: se busca una, no se leen dieciséis. */
+const GRUPOS_FAQ: Array<{ clave: "reservar" | "lugar" | "evento"; es: string; en: string; preguntas: RegExp }> = [
+  { clave: "reservar", es: "Reservar", en: "Booking", preguntas: /cuesta|incluye|reservar|oficina/i },
+  { clave: "lugar", es: "El lugar", en: "The venue", preguntas: /gente cabe|separado|tipos de evento|cerrado|dónde queda/i },
+  { clave: "evento", es: "El día del evento", en: "On the day", preguntas: /llueve|catering|qué hora|potencia|proveedores|licor/i },
+];
+
+/** Una foto en su marco, con el pie que dice qué se ve (y si el montaje era de otra producción). */
+function Marco({ foto, sizes }: { foto: FotoPagina; sizes: string }) {
+  return (
+    <figure className="int-foto">
+      <div className="int-marco">
+        <Image src={foto.src} alt={foto.alt} fill quality={70} sizes={sizes} style={{ objectFit: "cover", objectPosition: foto.encuadre }} />
+      </div>
+      <figcaption className="int-pie">{foto.pie}</figcaption>
+    </figure>
+  );
+}
+
+/** Título, idea y, plegado, el detalle completo. Sin `corto` el cuerpo ya es breve y se ve entero. */
+function Texto({ b, lang }: { b: Bloque; lang: Idioma }) {
+  return (
+    <div className="int-texto">
+      <h2>{b.titulo[lang]}</h2>
+      <p>{(b.corto ?? b.cuerpo)[lang]}</p>
+      {b.corto && (
+        <details className="plegado int-mas">
+          <summary>{lang === "es" ? "El detalle completo" : "The full detail"}</summary>
+          <p>{b.cuerpo[lang]}</p>
+        </details>
+      )}
+      <Enlaces lang={lang} claves={b.enlaces} />
+    </div>
+  );
+}
+
+/**
+ * EL PRIMER PANTALLAZO: de qué va, por qué aquí, cuánto cabe y los dos caminos (pedir fecha o verlo en 3D).
+ * El `h1` lleva las dos cosas, el tema que se busca y el titular.
+ */
+function Portada({ lang, miga, ojo, titular, foto, cifras, texto }: {
+  lang: Idioma; miga: string; ojo: string; titular: string; foto: FotoPagina | null; cifras?: Pagina["cifras"]; texto?: string;
+}) {
+  const es = lang === "es";
+  return (
+    <header className="noche int-portada">
+      <div className="reja int-portada-in">
+        <Migas lang={lang} nombre={miga} />
+        <h1><small>{ojo}</small> {titular}</h1>
+        {texto && <p className="int-portada-p">{texto}</p>}
+        {/* 24-sep: la primera solicitud real entró por una página así (/en/company-holiday-party) y tuvo que bajar
+            cuatro pantallas para encontrar dónde pedir fecha. El botón va donde ya decidió leer. */}
+        <div className="int-acciones">
+          <a href="#disponibilidad" className="boton boton-claro">{es ? "Consultar mi fecha" : "Check my date"}<Flecha /></a>
+          <a href={`/${lang}/tour`} className="boton boton-hueco">{es ? "Verlo en 3D" : "See it in 3D"}</a>
+        </div>
+      </div>
+      {foto && (
+        <figure className="int-heroe">
+          <Image
+            src={foto.src}
+            alt={foto.alt}
+            fill
+            quality={70}
+            priority
+            sizes="(min-width: 900px) 58vw, 100vw"
+            style={{ objectFit: "cover", objectPosition: foto.encuadre }}
+          />
+          <figcaption>{foto.pie}</figcaption>
+        </figure>
+      )}
+      {cifras && (
+        <dl className="reja int-cifras">
+          {cifras.map((c) => (
+            <div key={c.etiqueta.es}>
+              <dt>{c.etiqueta[lang]}</dt>
+              <dd>{typeof c.valor === "string" ? c.valor : c.valor[lang]}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </header>
+  );
+}
+
+/** La puerta al recorrido 3D, con la escena de la maqueta que contesta la duda de esa página. */
+const ESCENAS: Record<Escena, { es: string; en: string }> = {
+  jardin: { es: "Camina el jardín sin salir de casa.", en: "Walk the garden from home." },
+  pabellon: { es: "Levanta el techo y mira las mesas.", en: "Lift the roof and see the tables." },
+  lluvia: { es: "Haz que llueva y mira qué pasa.", en: "Make it rain and see what happens." },
+  montaje: { es: "Mira por dónde entra tu camión.", en: "See where your truck pulls in." },
+  noche: { es: "Míralo de noche, con escenario y gente.", en: "See it at night, with a stage and a crowd." },
+};
+
+function Recorrido({ lang, escena }: { lang: Idioma; escena: Escena }) {
+  const es = lang === "es";
+  return (
+    <section className={`noche int-3d int-3d--${escena}`}>
+      <Image src={`/maqueta/fijas/${escena}.webp`} alt="" fill quality={70} sizes="100vw" style={{ objectFit: "cover" }} />
+      <div className="reja">
+        <h2>{ESCENAS[escena][lang]}</h2>
+        <p>{es ? "Una maqueta 3D del predio en siete escenas, con las fotos reales al lado." : "A 3D model of the property in seven scenes, with the real photos alongside."}</p>
+        <a href={`/${lang}/tour`} className="boton boton-claro">{es ? "Abrir el recorrido 3D" : "Open the 3D tour"}<Flecha /></a>
+      </div>
+    </section>
+  );
+}
+
+/** Salón o jardín, punto por punto. Todo sale de los textos de la página; el salón se describe como lo habitual, no como una regla. */
+const COMPARACION: Array<Record<Idioma, [string, string, string]>> = [
+  { es: ["Clima", "Paredes y aire acondicionado", "Al aire libre, con ~4.000 ft² techados"], en: ["Climate", "Walls and air conditioning", "Open air, with ~4,000 sq ft covered"] },
+  { es: ["Comida", "Suele venir de la casa", "Tu catering, el que elijas"], en: ["Food", "Usually comes from the house", "Your own caterer"] },
+  { es: ["Entradas", "Suelen compartirse con la carga", "Dos calles: invitados y carga"], en: ["Entrances", "Often shared with load-in", "Two streets: guests and freight"] },
+  { es: ["Barra", "Pregunta de quién es la licencia", "Licencia de licor propia"], en: ["Bar", "Ask who holds the license", "The venue's own liquor license"] },
+  { es: ["Decoración", "Convive con la del salón", "Llega vacío: la pones tú"], en: ["Decor", "Has to live with the hall's own", "Comes empty: it's all yours"] },
+  { es: ["Precio", "Suele ser cerrado por persona", "Según espacio, horas y día"], en: ["Price", "Usually a flat rate per person", "Based on space, hours and date"] },
+];
+
+function Comparacion({ lang }: { lang: Idioma }) {
+  const es = lang === "es";
+  return (
+    <section className="reja">
+      <table className="int-tabla">
+        <thead><tr><td /><th scope="col">{es ? "Un salón" : "A banquet hall"}</th><th scope="col">Club Wynwood</th></tr></thead>
+        <tbody>
+          {COMPARACION.map((f) => { const [tema, salon, aqui] = f[lang]; return (
+            <tr key={tema}><th scope="row">{tema}</th><td>{salon}</td><td>{aqui}</td></tr>
+          ); })}
+        </tbody>
+      </table>
+    </section>
   );
 }
 
@@ -383,52 +438,26 @@ const CON_ENTORNO = new Set<ClaveRuta>(["corporativo", "swimWeek", "offsite", "p
 function Entorno({ lang, foto }: { lang: Idioma; foto: FotoPagina }) {
   const es = lang === "es";
   return (
-    <section style={{ borderBottom: "1px solid var(--regla)" }}>
-      <div className="reja int-entorno">
-        {/* El predio señalado sobre su manzana: las cifras dicen quién hay alrededor, la foto dónde. */}
-        <figure className="int-entorno-foto">
-          <div className="int-marco int-marco--cuadro">
-            <Image
-              src={foto.src}
-              alt={foto.alt}
-              fill
-              quality={70}
-              sizes="(min-width: 1280px) 440px, (min-width: 900px) 34vw, 100vw"
-              style={{ objectFit: "cover", objectPosition: foto.encuadre }}
-            />
-          </div>
-          <figcaption className="int-pie">{foto.pie}</figcaption>
-        </figure>
-        <div>
-          <div className="ojo" style={{ paddingBottom: 16 }}>
-            {es ? "El entorno · " : "The surroundings · "}
-            {es ? ENTORNO.radio.es : ENTORNO.radio.en}
-          </div>
-          <h2 style={{ fontSize: 19, fontFamily: "var(--cuerpo)", fontWeight: 600, letterSpacing: "-.01em", marginBottom: 8, maxWidth: "34ch" }}>
-            {es
-              ? "Quién vive y quién gasta alrededor del predio."
-              : "Who lives and spends money around the venue."}
-          </h2>
-          <p style={{ margin: "0 0 28px", fontSize: 15, lineHeight: 1.68, color: "var(--texto)", maxWidth: "62ch" }}>
-            {/* «área inmediata» decía más de lo que dice la fuente: el flyer da un radio de 2 millas. */}
-            {es
-              ? "Wynwood no es solo un barrio de murales: es un distrito de bares, galerías y tiendas con público propio todo el año. Estas son las cifras de un radio de 2 millas alrededor del predio, las mismas con las que se comercializa el inmueble."
-              : "Wynwood isn't just a mural district: it's a neighborhood of bars, galleries and shops with its own year-round crowd. These figures cover a 2-mile radius around the venue, the same ones used to market the property."}
-          </p>
-          <div className="int-entorno-cifras">
-            {ENTORNO.datos.map((d) => (
-              <div key={d.clave}>
-                <div style={{ fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: "-.035em" }}>
-                  {es ? d.valorEs : d.valorEn}
-                </div>
-                <div className="ojo" style={{ paddingTop: 8 }}>{es ? d.es : d.en}</div>
-              </div>
-            ))}
-          </div>
-          <p style={{ margin: "28px 0 0", fontSize: 13, color: "var(--texto)" }}>
-            {es ? "Fuente: " : "Source: "}{es ? ENTORNO.fuente : ENTORNO.fuenteEn}.
-          </p>
-        </div>
+    <section className="reja int-entorno">
+      {/* El predio señalado sobre su manzana: las cifras dicen quién hay alrededor, la foto dónde. */}
+      <Marco foto={foto} sizes="(min-width: 1280px) 440px, (min-width: 900px) 34vw, 100vw" />
+      <div>
+        <h2>{es ? "Quién vive y gasta alrededor." : "Who lives and spends nearby."}</h2>
+        <p>
+          {/* «área inmediata» decía más de lo que dice la fuente: el flyer da un radio de 2 millas. */}
+          {es
+            ? "Las cifras de un radio de 2 millas alrededor del predio, las mismas con las que se comercializa el inmueble."
+            : "Figures for a 2-mile radius around the venue, the same ones used to market the property."}
+        </p>
+        <dl className="int-entorno-cifras">
+          {ENTORNO.datos.map((d) => (
+            <div key={d.clave}>
+              <dt>{es ? d.es : d.en}</dt>
+              <dd>{es ? d.valorEs : d.valorEn}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="int-nota">{es ? "Fuente: " : "Source: "}{es ? ENTORNO.fuente : ENTORNO.fuenteEn}.</p>
       </div>
     </section>
   );
@@ -454,11 +483,11 @@ function Enlaces({ lang, claves }: { lang: Idioma; claves?: ClaveRuta[] }) {
 
 function Migas({ lang, nombre }: { lang: Idioma; nombre: string }) {
   return (
-    <nav aria-label={lang === "es" ? "Migas de pan" : "Breadcrumb"} className="ojo">
-      <a href={href("home", lang)} style={{ color: "var(--texto)", textDecoration: "none" }}>
+    <nav aria-label={lang === "es" ? "Migas de pan" : "Breadcrumb"} className="ojo int-migas">
+      <a href={href("home", lang)}>
         Club Wynwood
       </a>{" "}
-      <span aria-hidden>/</span> <span style={{ color: "var(--tinta-2)" }}>{nombre}</span>
+      <span aria-hidden>/</span> <span>{nombre}</span>
     </nav>
   );
 }
@@ -542,9 +571,9 @@ const FAMILIA: Record<string, "espacio" | "ocasion" | "referencia"> = {
  * navegación, es un vertedero: no ayuda a quien lee y reparte el peso de enlace
  * entre trece destinos en vez de concentrarlo donde importa.
  *
- * Ahora enseña como mucho cinco, y elegidos: primero las de su misma familia
+ * Ahora enseña cuatro, y elegidos: primero las de su misma familia
  * —si estás mirando bodas, lo que se parece son quinceañeras y graduaciones—,
- * después los dos espacios, que valen desde cualquier página porque son lo que
+ * después un espacio, que vale desde cualquier página porque es lo que
  * de verdad se alquila, y al final las preguntas.
  */
 function Seguir({ lang, actual }: { lang: Idioma; actual: ClaveRuta }) {
@@ -579,20 +608,20 @@ function Seguir({ lang, actual }: { lang: Idioma; actual: ClaveRuta }) {
       .filter((p) => p.clave !== actual)
     : [];
 
-  // Sin repetidos y con tope: tres de su familia en rueda y los espacios para rellenar.
+  // Sin repetidos y con tope: tres de su familia en rueda, un espacio y, si faltan (los dos espacios solo se tienen el uno al otro),
+  // las que más se piden. Cuatro siempre: con cinco quedaba un hueco al final de la reja.
+  const pedidas = PAGINAS.filter((p) => p.clave !== actual && ["aforos", "bodas", "corporativo"].includes(p.clave));
   const vistos = new Set<string>();
-  const elegidas = [...enRueda, ...espacios]
+  const elegidas = [...enRueda, ...espacios, ...pedidas]
     .filter((p) => !vistos.has(p.clave) && vistos.add(p.clave))
-    .slice(0, 5);
+    .slice(0, 4);
   /** Fotos ya enseñadas en las tarjetas: ninguna se repite. */
   const miniaturas = new Set<string>();
 
   return (
-    <section style={{ borderBottom: "1px solid var(--regla)" }}>
-      <div className="reja" style={{ paddingBlock: 66 }}>
-        <div className="ojo" style={{ marginBottom: 24 }}>
-          {es ? "Relacionado" : "Related"}
-        </div>
+    <section>
+      <div className="reja" style={{ paddingBlock: 88 }}>
+        <h2 className="int-seguir-t">{es ? "Sigue mirando" : "Keep looking"}</h2>
         {/* Con la foto de cada página: se elige mirando, no leyendo trece títulos seguidos. */}
         <div className="int-seguir">
           {elegidas.map((o) => {
@@ -606,7 +635,7 @@ function Seguir({ lang, actual }: { lang: Idioma; actual: ClaveRuta }) {
                       alt=""
                       fill
                       quality={70}
-                      sizes="(min-width: 1280px) 400px, (min-width: 900px) 30vw, 50vw"
+                      sizes="(min-width: 1280px) 290px, (min-width: 900px) 23vw, 50vw"
                       style={{ objectFit: "cover", objectPosition: f.encuadre }}
                     />
                   )}

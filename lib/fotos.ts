@@ -114,6 +114,10 @@ export const FOTOS: Foto[] = [
     punto: { x: 72, y: 128, rumbo: 225 },
     alt: { es: "El paseo de losas con juntas de césped, las palmeras reales y el Pabellón al fondo",
            en: "The slab walkway with turf joints, the royal palms and the Pavilion behind" } },
+  // Encuadre cuadrado de la 42, a la altura de las copas: deja fuera el piso mojado. Solo para la tarjeta de la portada.
+  { id: "palmeras-pabellon", src: "/fotos/cw-42-palmeras-pabellon.webp", w: 1500, h: 1500, zona: "jardin", tipo: "real", fuente: SESION, galeria: false,
+    alt: { es: "Las palmeras reales del Jardín junto al techo de paja del Pabellón",
+           en: "The Garden's royal palms next to the Pavilion's thatched roof" } },
   { id: "patio-mural", src: "/fotos/cw-44-patio-seco.webp", w: 1920, h: 1440, zona: "jardin", tipo: "real", fuente: SESION_PISO,
     punto: { x: 8, y: 114, rumbo: 90 },
     alt: { es: "El apron pavimentado junto a la fachada, con el mural de punta a punta",
@@ -227,7 +231,7 @@ export const FOTOS: Foto[] = [
            en: "Inside the building: an open double-height floor, polished concrete and glass-walled offices at the back" } },
 
   // ─────────────────────────────────────────────── desde el aire
-  { id: "pabellon-dron", src: "/fotos/cw-50-pabellon-dron.webp", w: 1920, h: 1439, zona: "aereas", tipo: "real", fuente: SESION,
+  { id: "pabellon-dron", src: "/fotos/cw-50-pabellon-seco.webp", w: 1920, h: 1275, zona: "aereas", tipo: "real", fuente: SESION_PISO,
     punto: { x: 74, y: 104, rumbo: 225 }, encuadre: "48% 55%",
     alt: { es: "El Pabellón desde el dron: la pirámide de paja entre palmeras reales, en la esquina de dos calles de Wynwood",
            en: "The Pavilion from the drone: the thatch pyramid among royal palms, on a Wynwood street corner" } },

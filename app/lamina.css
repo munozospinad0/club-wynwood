@@ -1716,6 +1716,8 @@
 /* La cifra puede ser larga («sin cocina · sin cerramiento · sin clima»): que
    parta en lineas antes de salirse del papel. */
 .lam-guia-rotulo { white-space: normal; max-width: 290px; width: max-content; }
+/* En el teléfono el dibujo del cine mide ~340 px: con 290 la cifra se salía por el borde. */
+@media (max-width: 620px) { .lam-guia-rotulo { max-width: 128px; } .lam.cine .lam-guia-cifra { font-size: 15.5px; } }
 .lam-guia-punto.izq .lam-guia-rotulo { left: auto; right: 18px; text-align: right; align-items: flex-end; }
 .lam-guia-cifra { font-size: 15px; line-height: 1.1; }
 .lam.cine .lam-guia-cifra { font-size: 18px; }

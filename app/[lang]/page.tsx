@@ -22,8 +22,8 @@ import "@/app/portada.css";
  * recorrido -> para qué -> dónde -> documentación plegada -> dudas -> pedir la fecha.
  */
 const ESPACIOS_PORTADA = [
-  { clave: "jardin", foto: "noche", encuadre: "52% 50%",
-    dato: { es: "~18.000 ft² al aire libre · en la foto, una producción anterior", en: "~18,000 sq ft, open-air · shown during a past production" } },
+  { clave: "jardin", foto: "palmeras-pabellon", encuadre: "60% 50%",
+    dato: { es: "~18.000 ft² al aire libre", en: "~18,000 sq ft, open-air" } },
   { clave: "tikiHut", foto: "pabellon-frente", encuadre: "46% 50%",
     dato: { es: "~4.000 ft² bajo techo de paja", en: "~4,000 sq ft under a thatched roof" } },
 ] as const;

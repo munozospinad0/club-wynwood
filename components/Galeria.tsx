@@ -22,12 +22,14 @@ import { Cerrar, FlechaDer, FlechaIzq } from "./Iconos";
  * Las visualizaciones (interior pintado de blanco con IA) llevan el rótulo en la miniatura y en el
  * visor. No es opcional: ver `lib/fotos.ts`.
  *
+ * Desde el 23-dic las miniaturas van en una TIRA que se desliza, con la proporción de cada foto. En retícula, nueve
+ * fotos y sus pies eran pantalla y media de teléfono, y al final quedaba una suelta en su fila.
+ *
  * Mide: abrir una foto manda `view_plate` con `plate_name: "galeria"`, el id y la zona.
  */
 
 const T = {
   es: {
-    ojo: "Fotografías · el lugar tal cual",
     titulo: "Recorre el lugar por zonas.",
     intro: "Fotos de noviembre de 2026, vacío y de día, más algunos montajes de producciones anteriores. Toca una para verla a pantalla completa.",
     aria: "Galería de fotografías del recinto",
@@ -40,9 +42,9 @@ const T = {
     fuente: "Fuente",
     montaje: "Montaje de una producción anterior",
     verTodas: (n: number) => `Ver las ${n} fotos`,
+    mas: "fotos más",
   },
   en: {
-    ojo: "Photos · the venue as it is",
     titulo: "Walk the venue, area by area.",
     intro: "Photos from November 2026, empty and in daylight, plus a few setups from previous productions. Tap any photo to see it full screen.",
     aria: "Photo gallery of the venue",
@@ -55,11 +57,12 @@ const T = {
     fuente: "Source",
     montaje: "Set up by a previous production",
     verTodas: (n: number) => `See all ${n} photos`,
+    mas: "more photos",
   },
 } as const;
 
 /** En «Todas», cuántas se ven antes del botón. Las demás siguen en el HTML (`hidden`) para buscadores. */
-const VISIBLES = 9;
+const VISIBLES = 12;
 
 export default function Galeria({ lang }: { lang: Idioma }) {
   const t = T[lang];
@@ -68,6 +71,8 @@ export default function Galeria({ lang }: { lang: Idioma }) {
   const [todas, setTodas] = useState(false);
   const dialogo = useRef<HTMLDialogElement>(null);
   const toque = useRef<{ x: number; y: number } | null>(null);
+  const tira = useRef<HTMLUListElement>(null);
+  const [tope, setTope] = useState({ inicio: true, fin: false });
 
   const zonas = useMemo(() => ZONAS.filter((z) => GALERIA.some((f) => f.zona === z.clave)), []);
   const lista = useMemo(() => (zona ? GALERIA.filter((f) => f.zona === zona) : GALERIA), [zona]);
@@ -102,6 +107,20 @@ export default function Galeria({ lang }: { lang: Idioma }) {
     }
   }, [abierta, lista]);
 
+  /** Las flechas se apagan en los extremos. `onScroll` solo escribe estado cuando cambia de verdad. */
+  const medir = useCallback(() => {
+    const el = tira.current;
+    if (!el) return;
+    const inicio = el.scrollLeft < 8, fin = el.scrollLeft + el.clientWidth > el.scrollWidth - 8;
+    setTope((a) => (a.inicio === inicio && a.fin === fin ? a : { inicio, fin }));
+  }, []);
+  const correr = (d: number) => tira.current?.scrollBy({ left: d * tira.current.clientWidth * 0.72, behavior: "smooth" });
+  function elegirZona(z: Zona | null) {
+    setZona(z);
+    tira.current?.scrollTo({ left: 0 });
+    requestAnimationFrame(medir);
+  }
+
   const foto = abierta !== null ? lista[abierta] : null;
   const nombreZona = (z: Zona) => {
     const x = ZONAS.find((y) => y.clave === z)!;
@@ -110,44 +129,50 @@ export default function Galeria({ lang }: { lang: Idioma }) {
 
   return (
     <section id="fotos" aria-label={t.aria} style={{ borderBottom: "1px solid var(--regla)", background: "var(--papel-2)" }}>
-      <div className="reja" style={{ paddingBlock: "56px 64px" }}>
-        <div className="ojo" style={{ paddingBottom: 16 }}>{t.ojo}</div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: "12px 44px", alignItems: "end", paddingBottom: 22 }}>
-          <h2 style={{ maxWidth: "20ch", margin: 0 }}>{t.titulo}</h2>
-          <p className="respuesta" style={{ margin: 0, color: "var(--texto)", maxWidth: "48ch" }}>{t.intro}</p>
+      <div className="reja" style={{ paddingBlock: "76px 0" }}>
+        <div className="gal-cab">
+          <h2>{t.titulo}</h2>
+          <div className="gal-flechas">
+            <button type="button" onClick={() => correr(-1)} disabled={tope.inicio} aria-label={t.anterior}><FlechaIzq /></button>
+            <button type="button" onClick={() => correr(1)} disabled={tope.fin} aria-label={t.siguiente}><FlechaDer /></button>
+          </div>
         </div>
 
         <div className="gal-zonas" role="group" aria-label={t.filtro}>
-          <button type="button" aria-pressed={zona === null} onClick={() => setZona(null)}>
+          <button type="button" aria-pressed={zona === null} onClick={() => elegirZona(null)}>
             {t.todas} <span>{GALERIA.length}</span>
           </button>
           {zonas.map((z) => (
-            <button key={z.clave} type="button" aria-pressed={zona === z.clave} onClick={() => setZona(z.clave)}>
+            <button key={z.clave} type="button" aria-pressed={zona === z.clave} onClick={() => elegirZona(z.clave)}>
               {lang === "es" ? z.es : z.en} <span>{GALERIA.filter((f) => f.zona === z.clave).length}</span>
             </button>
           ))}
         </div>
+      </div>
 
-        <ul className="gal">
-          {lista.map((f, i) => (
-            <li key={f.id} className="gal-item" hidden={recortar && i >= VISIBLES}>
-              <button type="button" className="gal-boton" onClick={() => abrir(i)} aria-label={`${t.abrir}: ${f.alt[lang]}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={optimizada(f.src, ANCHO.miniatura)} width={f.w} height={f.h} alt={f.alt[lang]} loading="lazy" decoding="async" style={{ objectPosition: f.encuadre ?? "50% 50%" }} />
-                {f.tipo === "visualizacion" && <span className="gal-viz">{ROTULO_VISUALIZACION[lang]}</span>}
-              </button>
-              <div className="gal-pie">
-                <span className="gal-n">{String(i + 1).padStart(2, "0")}</span>
-                <span>{f.alt[lang]}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
+      <ul className="gal-tira" ref={tira} onScroll={medir}>
+        {lista.map((f, i) => (
+          <li key={f.id} className="gal-item" hidden={recortar && i >= VISIBLES}>
+            <button type="button" className="gal-boton" onClick={() => abrir(i)} aria-label={`${t.abrir}: ${f.alt[lang]}`}
+                    style={{ "--ar": Math.min(1.6, Math.max(0.72, f.w / f.h)).toFixed(3) } as React.CSSProperties}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={optimizada(f.src, ANCHO.miniatura)} width={f.w} height={f.h} alt={f.alt[lang]} loading="lazy" decoding="async" style={{ objectPosition: f.encuadre ?? "50% 50%" }} />
+              {f.tipo === "visualizacion" && <span className="gal-viz">{ROTULO_VISUALIZACION[lang]}</span>}
+            </button>
+            <div className="gal-pie">{f.alt[lang]}{f.montaje ? ` · ${t.montaje}` : ""}</div>
+          </li>
+        ))}
         {recortar && lista.length > VISIBLES && (
-          <button type="button" className="rec-boton rec-boton-plano" style={{ marginTop: 22 }} onClick={() => setTodas(true)}>
-            {t.verTodas(lista.length)}
-          </button>
+          <li className="gal-item">
+            <button type="button" className="gal-mas" onClick={() => setTodas(true)} aria-label={t.verTodas(lista.length)}>
+              <b>+{lista.length - VISIBLES}</b>{t.mas}
+            </button>
+          </li>
         )}
+      </ul>
+
+      <div className="reja" style={{ paddingBlock: "18px 76px" }}>
+        <p style={{ margin: 0, maxWidth: "60ch", fontSize: 15, color: "var(--texto)" }}>{t.intro}</p>
 
         <dialog
           ref={dialogo}

@@ -87,7 +87,7 @@ export const NO_INCLUIDO = [
  */
 export const USOS = [
   { clave: "evento", es: "Eventos", en: "Events", detalleEs: "El jardín, el pabellón, o todo junto; el edificio como salón, camerinos o plan B.", detalleEn: "The Garden, the Pavilion or both; the building as an indoor hall, green rooms or a backup plan." },
-  { clave: "oficina", es: "Oficina", en: "Office", detalleEs: "El edificio de dos niveles, desde el 1 de noviembre, como sede o espacio de trabajo.", detalleEn: "The two-level building, available from November 1 as an office or workspace." },
+  { clave: "oficina", es: "Oficina", en: "Office", detalleEs: "El edificio de dos niveles, disponible ya, como sede o espacio de trabajo.", detalleEn: "The two-level building, available now as an office or workspace." },
   { clave: "cocina", es: "Cocina (adicional)", en: "Kitchen (add-on)", detalleEs: "La cocina del edificio se suma al alquiler cuando el catering la necesita.", detalleEn: "The building's kitchen can be added to your rental if your caterer needs it." },
 ] as const;
 /** Para quién es (Daniel, 7-sep-2026). Manda en la pauta y en el copy. */

@@ -115,12 +115,9 @@ export default function BarraFija({ lang }: { lang: Idioma }) {
           if (!d) return; // que lo resuelva el navegador
           e.preventDefault();
           d.scrollIntoView({ behavior: "smooth", block: "start" });
-          // Enfocar el primer campo después de que termine el desplazamiento
-          // suave: hacerlo antes lo cancela y la página se queda a medio camino.
-          window.setTimeout(() => {
-            const primero = d.querySelector<HTMLInputElement>('input[name="nombre"]');
-            primero?.focus({ preventScroll: true });
-          }, 700);
+          // El foco pasa a la sección cuando termina el desplazamiento. Ya no a «Nombre»: desde el 23-dic el
+          // formulario empieza por el evento, y abrir el teclado de una taparía las opciones.
+          window.setTimeout(() => { d.tabIndex = -1; d.focus({ preventScroll: true }); }, 700);
         }}
       >
         {es ? "Consultar mi fecha" : "Check my date"}

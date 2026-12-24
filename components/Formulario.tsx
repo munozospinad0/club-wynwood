@@ -260,6 +260,23 @@ function Enviado({ es, pedido }: { es: boolean; pedido: Pedido | null }) {
   );
 }
 
+/**
+ * Opciones para tocar. Es un radio de verdad: teclado, lector de pantalla y `required` funcionan solos.
+ * Vive FUERA de `Formulario` a propósito: definido dentro, cada cambio de paso lo volvía a montar y se perdía lo elegido.
+ */
+function Opciones({ nombre, lista, valor }: { nombre: string; lista: Array<{ valor: string; texto: string }>; valor?: string }) {
+  return (
+    <div className="fm-opciones">
+      {lista.map((o) => (
+        <label key={o.valor} className="fm-opcion">
+          <input type="radio" name={nombre} value={o.valor} required defaultChecked={o.valor === valor} />
+          <span>{o.texto}</span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
 /** Tres intentos con espera creciente. Un 4xx no se reintenta: no mejora. */
 async function entregar(cuerpo: Record<string, unknown>): Promise<Respuesta | null> {
   for (let intento = 1; intento <= 3; intento++) {
@@ -304,19 +321,18 @@ export default function Formulario({ lang, idPrefijo, invitadosInicial, tipoInic
   /** Lo que pidió, para escribirlo en el WhatsApp que se abre al terminar. */
   const [pedido, setPedido] = useState<Pedido | null>(null);
   /**
-   * LOS CUATRO CAMPOS QUE FILTRAN, PLEGADOS.
+   * TRES PASOS, LOS MISMOS DATOS (23-dic-2026).
    *
-   * Empresa, ciudad, quién produce y presupuesto son los que sirven para
-   * cualificar, y son también los que un desconocido no quiere contestar antes
-   * de que nadie le haya dicho si la fecha está libre. Doce cajas idénticas en
-   * un móvil son un muro; siete no. Los cuatro siguen ahí, un botón más allá y
-   * con una razón escrita para abrirlos: quien los rellena recibe números en
-   * vez de un «sí, está libre».
+   * El 23-sep se probó a plegar campos y el 28-sep volvieron todos: Daniel, «que se llene con los datos como el primer
+   * lead». Eso no cambia: los obligatorios siguen siendo los mismos y viajan con los mismos nombres. Cambia cómo se
+   * piden: once cajas seguidas en un teléfono eran dos pantallas y media de formulario. Ahora va el evento primero
+   * (tocar, no escribir), después cómo se monta y al final los datos de contacto, con el avance a la vista.
    *
-   * No se pierde cualificación de los que no abren: invitados, fecha y tipo
-   * —tres de las cuatro señales— siguen a la vista, porque además son las
-   * preguntas que la persona esperaba que le hicieran.
+   * Los tres pasos están siempre en el HTML; los que no tocan van con `hidden`. «Siguiente» valida solo su paso, así
+   * que al enviar no queda ningún campo inválido escondido que el navegador no pueda enfocar.
    */
+  const [paso, setPaso] = useState(1);
+  const formRef = useRef<HTMLFormElement>(null);
   const empezado = useRef(false);
   const pintado = useRef(Date.now());
   const invitadosRef = useRef<HTMLInputElement>(null);
@@ -361,6 +377,23 @@ export default function Formulario({ lang, idPrefijo, invitadosInicial, tipoInic
     if (empezado.current) return;
     empezado.current = true;
     ev("form_start");
+  }
+
+  function irA(n: number) {
+    const form = formRef.current;
+    if (!form) return;
+    if (n > paso) {
+      for (const el of form.querySelectorAll<HTMLInputElement>(`[data-paso="${paso}"] :is(input, select, textarea)`)) {
+        if (!el.checkValidity()) { el.reportValidity(); return; }
+      }
+      ev("form_step", { step: n });
+    }
+    setPaso(n);
+    requestAnimationFrame(() => {
+      const arriba = form.getBoundingClientRect().top;
+      if (arriba < 70) form.scrollIntoView({ behavior: "smooth", block: "start" });
+      form.querySelector<HTMLElement>(`[data-paso="${n}"]`)?.focus({ preventScroll: true });
+    });
   }
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
@@ -448,49 +481,17 @@ export default function Formulario({ lang, idPrefijo, invitadosInicial, tipoInic
     setEstado("error");
   }
 
-  /**
-   * 16 px de tipo en los campos, no 15. Por debajo de 16, Safari en iPhone hace
-   * zoom solo al enfocar un campo y ya no vuelve: la persona se queda con la
-   * página ampliada y el botón de enviar fuera de la pantalla. Y 48 px de alto
-   * mínimo, que es el objetivo táctil que piden Apple y Google.
-   */
-  const campo: React.CSSProperties = {
-    width: "100%", minHeight: 48, padding: "12px 14px", border: "1px solid var(--regla)",
-    background: "var(--papel)", font: "inherit", fontSize: 16, color: "var(--tinta-2)",
-  };
-  const etiqueta: React.CSSProperties = {
-    display: "block", fontFamily: "var(--mono)", fontSize: 10,
-    letterSpacing: ".2em", textTransform: "uppercase", color: "var(--texto)",
-    paddingBottom: 8,
-  };
-  /** La frase en minúsculas bajo un campo: es donde cabe hablar como persona. */
-  const pista: React.CSSProperties = {
-    margin: "6px 0 0", fontSize: 13, lineHeight: 1.45, color: "var(--texto)",
-  };
-  const rejilla: React.CSSProperties = {
-    display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 18,
-  };
-  /** Encabezado de bloque. Tres bloques cortos se leen; doce cajas seguidas, no. */
-  const Bloque = ({ titulo, nota }: { titulo: string; nota?: string }) => (
-    <div style={{ display: "grid", gap: 4, borderTop: "1px solid var(--regla)", paddingTop: 14 }}>
-      <h3 style={{ margin: 0, fontFamily: "var(--mono)", fontSize: 10, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--tinta-2)" }}>{titulo}</h3>
-      {nota && <p style={{ margin: 0, fontSize: 13, lineHeight: 1.45, color: "var(--texto)" }}>{nota}</p>}
-    </div>
-  );
-  /** El punto ocre que marca lo que sí hace falta. Va con texto para el lector de pantalla. */
-  const Falta = () => (
-    <span style={{ color: "var(--ocre)" }} aria-hidden="true"> ·</span>
-  );
-
   if (estado === "ok") {
     return <Enviado es={es} pedido={pedido} />;
   }
 
+  const titulos = es ? ["Tu evento", "Cómo lo montas", "Tus datos"] : ["Your event", "How you'll set it up", "Your details"];
   return (
     // form_start al primer dato ESCRITO o elegido, no al primer foco. 24-sep: con
     // el foco contaba 217 inicios en 251 visitas del recorrido, porque la barra
     // fija pone el cursor en «Nombre» al llevarte al formulario: medía clics.
-    <form onSubmit={enviar} onInputCapture={alEmpezar} style={{ display: "grid", gap: 18, maxWidth: 620 }}>
+    <form ref={formRef} className="fm" onSubmit={enviar} onInputCapture={alEmpezar}
+          onKeyDown={(e) => { if (e.key === "Enter" && paso < 3 && (e.target as HTMLElement).tagName === "INPUT") { e.preventDefault(); irA(paso + 1); } }}>
       {/* LA TRAMPA. Invisible para una persona, irresistible para un robot que
           rellena todo lo que encuentra. No lleva `display:none` —algunos robots
           ya lo detectan— sino posición fuera de pantalla, y queda excluida de
@@ -500,136 +501,128 @@ export default function Formulario({ lang, idPrefijo, invitadosInicial, tipoInic
         <input id={ide("cw-web")} name="trampa" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {/* ── TODO A LA VISTA OTRA VEZ (28-sep) ────────────────────────────────
-          Del 23 al 28-sep el formulario enseñó cinco campos y plegó el resto
-          («haz el form más fácil»). La primera solicitud de Google Ads entró
-          así: sin tipo de evento, sin producción, sin presupuesto, y el CRM la
-          puntuó «no encaja» a ciegas. Daniel: «mejor no, que se llene con los
-          datos como el primer lead». Vuelven todos, y los que alimentan la
-          cualificación pasan a obligatorios; cada desplegable tiene su «todavía
-          no lo sé», así que nadie se queda sin poder enviar. */}
-      <Bloque
-        titulo={es ? "Cómo te contestamos" : "How we reach you"}
-        nota={es ? "Los del punto naranja son obligatorios." : "Fields with an orange dot are required."}
-      />
-      <div style={rejilla}>
-        <div>
-          <label style={etiqueta} htmlFor={ide("nombre")}>{es ? "Nombre" : "Name"}<Falta /></label>
-          <input style={campo} id={ide("nombre")} name="nombre" required autoComplete="name"
-                 placeholder={es ? "Cómo te llamamos" : "What we should call you"} />
+      <div className="fm-avance" role="group" aria-label={es ? `Paso ${paso} de 3` : `Step ${paso} of 3`}>
+        {titulos.map((x, i) => (
+          <button key={x} type="button" className={i + 1 <= paso ? "hecho" : undefined} disabled={i + 1 >= paso}
+                  aria-current={i + 1 === paso ? "step" : undefined} onClick={() => irA(i + 1)}>
+            {x}
+          </button>
+        ))}
+      </div>
+
+      {/* ── 1 · el evento ─────────────────────────────────────────────────── */}
+      <div data-paso="1" className="fm-paso" hidden={paso !== 1} tabIndex={-1}>
+        <fieldset>
+          <legend>{es ? "¿Qué vas a hacer?" : "What are you planning?"}</legend>
+          <Opciones nombre="tipo" valor={tipoInicial} lista={TIPOS.map((t) => ({ valor: t.valor, texto: es ? t.es : t.en }))} />
+        </fieldset>
+        <div className="fm-dos">
+          <div>
+            <label htmlFor={ide("invitados")}>{es ? "¿Cuántas personas?" : "How many guests?"}</label>
+            <input ref={invitadosRef} id={ide("invitados")} name="invitados" required inputMode="numeric" autoComplete="off"
+                   placeholder={es ? "Aprox. 120" : "About 120"} />
+          </div>
+          <div>
+            <label htmlFor={ide("fecha")}>{es ? "Fecha" : "Date"} <small>{es ? "si ya la tienes" : "if you have one"}</small></label>
+            <input id={ide("fecha")} name="fecha" type="date" />
+          </div>
+        </div>
+      </div>
+
+      {/* ── 2 · el montaje ────────────────────────────────────────────────── */}
+      <div data-paso="2" className="fm-paso" hidden={paso !== 2} tabIndex={-1}>
+        <fieldset>
+          <legend>{es ? "¿Quién lo monta?" : "Who's producing it?"}</legend>
+          <Opciones nombre="produccion" lista={es
+            ? [{ valor: "productora", texto: "Trabajo con una productora" }, { valor: "equipo", texto: "Lo produce mi equipo" }, { valor: "sin-resolver", texto: "Todavía no lo tengo resuelto" }]
+            : [{ valor: "productora", texto: "A production company" }, { valor: "equipo", texto: "My own team" }, { valor: "sin-resolver", texto: "Not decided yet" }]} />
+          <p className="fm-pista">
+            {es
+              ? "Aquí se alquila el espacio: la producción la traes tú. Si aún no la tienes, el equipo lo revisa contigo."
+              : "You rent the space and bring your own production. If you don't have a team yet, we'll talk it through."}
+          </p>
+        </fieldset>
+        <fieldset>
+          <legend>{es ? "¿Qué presupuesto tienes en mente?" : "What budget do you have in mind?"}</legend>
+          <Opciones nombre="presupuesto" lista={es
+            ? [{ valor: "bajo", texto: "Menos de 6.000 USD" }, { valor: "medio", texto: "6.000 a 15.000 USD" }, { valor: "alto", texto: "Más de 15.000 USD" }, { valor: "sin-definir", texto: "Todavía no lo sé" }]
+            : [{ valor: "bajo", texto: "Under $6,000" }, { valor: "medio", texto: "$6,000 to $15,000" }, { valor: "alto", texto: "Over $15,000" }, { valor: "sin-definir", texto: "I don't know yet" }]} />
+          <p className="fm-pista">
+            {es
+              ? "Es solo para saber qué proponerte. No publicamos tarifas porque cada montaje es distinto."
+              : "Just so we know what to suggest. We don't publish rates because every setup is different."}
+          </p>
+        </fieldset>
+      </div>
+
+      {/* ── 3 · cómo te contestamos ───────────────────────────────────────── */}
+      <div data-paso="3" className="fm-paso" hidden={paso !== 3} tabIndex={-1}>
+        <div className="fm-dos">
+          <div>
+            <label htmlFor={ide("nombre")}>{es ? "Nombre" : "Name"}</label>
+            <input id={ide("nombre")} name="nombre" required autoComplete="name" />
+          </div>
+          <div>
+            <label htmlFor={ide("email")}>{es ? "Correo" : "Email"}</label>
+            <input id={ide("email")} name="email" type="email" required autoComplete="email" />
+          </div>
         </div>
         <div>
-          <label style={etiqueta} htmlFor={ide("email")}>Email<Falta /></label>
-          <input style={campo} id={ide("email")} name="email" type="email" required autoComplete="email"
-                 placeholder="tu@correo.com" />
-        </div>
-        <div style={{ gridColumn: "1 / -1" }}>
-          <label style={etiqueta} htmlFor={ide("telefono")}>{es ? "Teléfono (WhatsApp)" : "Phone (WhatsApp)"}<Falta /></label>
-          <div style={{ display: "flex", gap: 8 }}>
-            <select
-              style={{ ...campo, width: "auto", flex: "0 0 auto" }}
-              id={ide("prefijo")} name="prefijo" defaultValue="1"
-              aria-label={es ? "Prefijo de país" : "Country code"}
-            >
+          <label htmlFor={ide("telefono")}>{es ? "Teléfono con WhatsApp" : "Phone (WhatsApp if you have it)"}</label>
+          <div className="fm-tel">
+            <select id={ide("prefijo")} name="prefijo" defaultValue="1" aria-label={es ? "Prefijo de país" : "Country code"}>
               {PREFIJOS.map((p) => (
                 <option key={p.cc + p.iso} value={p.cc}>{es ? p.es : p.en}</option>
               ))}
             </select>
-            <input style={campo} id={ide("telefono")} name="telefono" type="tel" inputMode="tel" required
+            <input id={ide("telefono")} name="telefono" type="tel" inputMode="tel" required
                    minLength={7} autoComplete="tel-national" placeholder="305 555 0123" />
           </div>
-          <p style={pista}>
-            {/* Obligatorio desde el 28-sep: la confirmación y la respuesta van por
-                WhatsApp (plantilla del CRM). Sin número, la solicitud solo llega por correo. */}
+          {/* Obligatorio desde el 28-sep: la confirmación y la respuesta van por
+              WhatsApp (plantilla del CRM). Sin número, la solicitud solo llega por correo. */}
+          <p className="fm-pista">
             {es
               ? "Lo usamos para contestarte sobre tu solicitud. No lo usamos para nada más."
               : "We use it to reply about your request. We don't use it for anything else."}
           </p>
         </div>
-      </div>
-
-      {/* ── el evento ─────────────────────────────────────────────────────── */}
-      <Bloque
-        titulo={es ? "Tu evento" : "Your event"}
-        nota={es
-          ? "Con esto el equipo revisa tu evento con más detalle. Nada de esto descarta a nadie."
-          : "This helps our team look at your event in more detail. None of it rules you out."}
-      />
-      <div style={rejilla}>
         <div>
-          <label style={etiqueta} htmlFor={ide("tipo")}>{es ? "Qué vas a hacer" : "Type of event"}<Falta /></label>
-          <select style={campo} id={ide("tipo")} name="tipo" defaultValue={TIPOS.some((t) => t.valor === tipoInicial) ? tipoInicial : ""} required>
-            <option value="">{es ? "Elige una opción" : "Pick one"}</option>
-            {TIPOS.map((t) => (
-              <option key={t.valor} value={t.valor}>{es ? t.es : t.en}</option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label style={etiqueta} htmlFor={ide("invitados")}>{es ? "Cuánta gente" : "Number of guests"}<Falta /></label>
-          <input ref={invitadosRef} style={campo} id={ide("invitados")} name="invitados" required
-                 inputMode="numeric" placeholder={es ? "Aprox. 120" : "About 120"} />
-          <p style={pista}>{es ? "Un número aproximado sirve." : "A rough number is enough."}</p>
-        </div>
-        <div>
-          <label style={etiqueta} htmlFor={ide("fecha")}>{es ? "Fecha" : "Event date"}</label>
-          <input style={campo} id={ide("fecha")} name="fecha" type="date" />
-          <p style={pista}>
-            {es ? "Si todavía no la tienes, déjala en blanco." : "Leave it blank if you don't have one yet."}
-          </p>
-        </div>
-        <div>
-          <label style={etiqueta} htmlFor={ide("produccion")}>{es ? "Quién lo monta" : "Who's producing it"}<Falta /></label>
-          <select style={campo} id={ide("produccion")} name="produccion" defaultValue="" required>
-            <option value="">{es ? "Elige una opción" : "Pick one"}</option>
-            <option value="productora">{es ? "Trabajo con una productora" : "A production company"}</option>
-            <option value="equipo">{es ? "Lo produce mi equipo" : "My own team"}</option>
-            <option value="sin-resolver">{es ? "Todavía no lo tengo resuelto" : "Not decided yet"}</option>
-          </select>
-          <p style={pista}>
-            {es
-              ? "Aquí se alquila el espacio: la producción la traes tú. Si aún no la tienes, dilo y el equipo lo revisa contigo."
-              : "You rent the space and bring your own production. If you don't have a team yet, let us know and we'll talk it through."}
-          </p>
-        </div>
-        <div>
-          <label style={etiqueta} htmlFor={ide("presupuesto")}>{es ? "Presupuesto en mente" : "Budget"}<Falta /></label>
-          <select style={campo} id={ide("presupuesto")} name="presupuesto" defaultValue="" required>
-            <option value="">{es ? "Elige una opción" : "Pick one"}</option>
-            <option value="sin-definir">{es ? "Todavía no lo sé" : "I don't know yet"}</option>
-            <option value="bajo">{es ? "Menos de 6 000 USD" : "Under 6,000 USD"}</option>
-            <option value="medio">{es ? "6 000 – 15 000 USD" : "6,000 – 15,000 USD"}</option>
-            <option value="alto">{es ? "Más de 15 000 USD" : "Over 15,000 USD"}</option>
-          </select>
-          <p style={pista}>
-            {es
-              ? "Es solo para saber qué proponerte. No publicamos tarifas porque cada montaje es distinto."
-              : "Just so we know what to suggest. We don't publish rates because every setup is different."}
-          </p>
-        </div>
-        <div>
-          <label style={etiqueta} htmlFor={ide("empresa")}>{es ? "Empresa o productora" : "Company"}</label>
-          <input style={campo} id={ide("empresa")} name="empresa" autoComplete="organization" />
-        </div>
-        <div>
-          <label style={etiqueta} htmlFor={ide("ciudad")}>{es ? "Desde dónde escribes" : "Where you're based"}</label>
-          <input style={campo} id={ide("ciudad")} name="ciudad" autoComplete="address-level2" placeholder="Miami" />
-        </div>
-        <div style={{ gridColumn: "1 / -1" }}>
-          <label style={etiqueta} htmlFor={ide("mensaje")}>{es ? "Algo que debamos saber" : "Anything we should know"}</label>
-          <textarea style={{ ...campo, minHeight: 92, resize: "vertical" }} id={ide("mensaje")} name="mensaje"
+          <label htmlFor={ide("mensaje")}>{es ? "¿Algo que debamos saber?" : "Anything we should know?"} <small>{es ? "opcional" : "optional"}</small></label>
+          <textarea id={ide("mensaje")} name="mensaje" rows={3}
                     placeholder={es ? "Cena sentada, música hasta tarde, hace falta carpa…" : "Seated dinner, late music, we'd need a tent…"} />
         </div>
+        <div className="fm-dos">
+          <div>
+            <label htmlFor={ide("empresa")}>{es ? "Empresa" : "Company"} <small>{es ? "opcional" : "optional"}</small></label>
+            <input id={ide("empresa")} name="empresa" autoComplete="organization" />
+          </div>
+          <div>
+            <label htmlFor={ide("ciudad")}>{es ? "Ciudad" : "City"} <small>{es ? "opcional" : "optional"}</small></label>
+            <input id={ide("ciudad")} name="ciudad" autoComplete="address-level2" />
+          </div>
+        </div>
       </div>
 
-      <button className="boton" type="submit" disabled={estado === "enviando"}>
-        {estado === "enviando"
-          ? (es ? "Enviando…" : "Sending…")
-          : (es ? "Consultar mi fecha" : "Check my date")}
-      </button>
+      <div className="fm-mandos">
+        {paso > 1 && (
+          <button type="button" className="fm-atras" onClick={() => irA(paso - 1)}>{es ? "Atrás" : "Back"}</button>
+        )}
+        {/* Con `key`, React no recicla el botón: si «Siguiente» se volviera «enviar» en el mismo clic, saldría solo. */}
+        {paso < 3 ? (
+          <button key="sigue" type="button" className="boton" onClick={() => irA(paso + 1)}>
+            {es ? "Siguiente" : "Next"} <span aria-hidden>→</span>
+          </button>
+        ) : (
+          <button key="envia" className="boton" type="submit" disabled={estado === "enviando"}>
+            {estado === "enviando"
+              ? (es ? "Enviando…" : "Sending…")
+              : (es ? "Consultar mi fecha" : "Check my date")}
+          </button>
+        )}
+      </div>
 
       {estado === "error" && (
-        <p role="alert" style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--ocre)" }}>
+        <p role="alert" className="fm-error">
           {es
             ? "No se pudo enviar ahora mismo. Si vuelves a abrir la página lo reintentamos; si prefieres no esperar: "
             : "We couldn't send it right now. We'll retry the next time you open the site; if you'd rather not wait: "}
@@ -652,7 +645,7 @@ export default function Formulario({ lang, idPrefijo, invitadosInicial, tipoInic
 
       {/* Lo que la persona necesita saber justo antes de pulsar es qué recibe y
           a qué se compromete: nada. */}
-      <p style={{ margin: 0, fontSize: 13, color: "var(--texto)" }}>
+      <p className="fm-pista" style={{ margin: 0 }}>
         {es
           ? "El equipo revisa tu solicitud y te escribe con disponibilidad y presupuesto. Sin compromiso."
           : "Our team reviews your request and gets back to you with availability and a quote. No commitment."}

@@ -53,6 +53,11 @@ html[data-lang="en"] [data-l="en"] { display: inline; }
 html[data-lang="en"] [data-l="es"] { display: none; }
 
 html { scroll-behavior: smooth; }
+/* La barra de arriba es fija: sin esto, cada ancla dejaba el título debajo de ella. */
+[id] { scroll-margin-top: 76px; }
+#disponibilidad:focus, #pedir:focus { outline: none; box-shadow: none; }
+/* Pasar de una página a otra funde en lugar de parpadear en blanco. Donde no se admite, no pasa nada. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -63,18 +68,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Grano de papel. Un crema perfectamente plano se lee digital; la textura es lo
-   que lo hace parecer papel de dibujo. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.038;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+/* El grano de papel vivía en una capa fija con mezcla (`mix-blend-mode`) encima de TODO: el navegador volvía a
+   mezclar la pantalla entera en cada cuadro al bajar. A un 3,8 % casi no se veía. Fuera el 23-dic. */
 
 /* Accesibilidad: el sitio anterior no tenía NINGÚN indicador de foco. */
 a:focus-visible, button:focus-visible, input:focus-visible,
@@ -157,7 +152,7 @@ p { line-height: 1.66; text-wrap: pretty; }
 .cine-cierre .enviado-sigue, .cine-cierre .enviado-cuenta, .cine-cierre .enviado-cuenta button { color: var(--papel); }
 
 /* Revelado al scroll. La clase la añade el JS, así que sin JS se ve todo. */
-.rv { opacity: 0; transform: translateY(18px); }
+.rv { opacity: 0; transform: translateY(14px); }
 .rv.dentro {
   opacity: 1;
   transform: none;
@@ -219,14 +214,6 @@ p { line-height: 1.66; text-wrap: pretty; }
   outline: 2px solid var(--ocre);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--tinta);
-}
-
-/* Los campos del formulario no tenian limite perceptible: el borde daba 1.35:1
-   contra su propio fondo. Un campo que no se distingue del fondo es un campo
-   que la gente no ve que puede rellenar. */
-.rec input, .rec select, .rec textarea,
-#disponibilidad input, #disponibilidad select, #disponibilidad textarea {
-  border-color: var(--texto) !important;
 }
 
 /* El capitulo activo del recorrido se marcaba SOLO con color, y en ocre a

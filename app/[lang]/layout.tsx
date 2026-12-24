@@ -3,6 +3,7 @@ import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import "../responsive.css";
 import "../lamina.css";
+import "../formulario.css";
 import { BASE, BCP47, IDIOMAS, INDEXABLE, alternativas, asIdioma, href } from "@/lib/i18n";
 const asIdioma_ = (p: { lang: string }) => ({ lang: asIdioma(p.lang) });
 import { VENUE } from "@/lib/venue";
@@ -281,6 +282,13 @@ export default async function Layout(
         </nav>
 
         <main id="contenido">{children}</main>
+
+        {/* PRECARGA AL ACERCARSE (23-dic): el navegador baja la página cuando el cursor se queda sobre el enlace, y
+            al tocarlo abre casi de inmediato. Es `prefetch` y no `prerender` a propósito: no ejecuta JavaScript, así
+            que no cuenta visitas que nadie hizo. Donde no se admite, el enlace funciona como siempre. */}
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/*#*" } }] }, eagerness: "moderate" }],
+        }) }} />
 
         <footer style={{ background: "var(--tinta)", color: "var(--texto-3)", marginTop: 0 }}>
           <div className="reja" style={{ paddingBlock: "52px 22px" }}>

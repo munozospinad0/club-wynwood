@@ -17,24 +17,6 @@
  * dibujo escala con la anchura y los rótulos pasan a números.
  */
 
-/* ---------- PORTADA ---------- */
-@media (max-width: 900px) {
-  header#top,
-  main > header {
-    grid-template-columns: 1fr !important;
-  }
-  /* La foto va PRIMERO en móvil: en una pantalla estrecha el visitante decide
-     en el primer scroll, y el venue convence antes que el titular. */
-  main > header > figure {
-    order: -1;
-    min-height: clamp(240px, 42vh, 380px) !important;
-  }
-  main > header > div {
-    padding: 40px 24px 44px !important;
-    min-height: 0 !important;
-  }
-}
-
 /* ---------- NAV ---------- */
 @media (max-width: 1080px) {
   nav .reja { height: auto !important; padding-block: 12px; flex-wrap: wrap; }

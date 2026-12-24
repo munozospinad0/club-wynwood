@@ -8,6 +8,25 @@ y se archiva cuando el dominio se mueva.
 
 ---
 
+## 24 de diciembre de 2026: el recorrido en 3D y el sistema visual nuevo
+
+- **La portada y `/tour` abren con una maqueta 3D** (`components/maqueta/`, `lib/maqueta.ts`, `app/maqueta.css`): siete slides, un tema por
+  pantalla. Reemplaza el dibujo narrado, su voz, su lámina, el video de portada y las cifras; se borraron del repo (están en git, `c841971`).
+- **Dónde se cambia cada cosa.** Textos, cámaras y qué se mueve en cada slide: `lib/maqueta.ts`. Colores de día, lluvia, tarde y noche:
+  `components/maqueta/luz.ts`. Sombreadores: `materiales.ts`. Motor, sin React: `motor.ts`.
+- **De dónde sale el modelo.** Blender por script, en la carpeta del cliente (`maqueta-3d/`, con LEEME). Aquí solo llega el resultado:
+  `public/maqueta/`. La luz viene horneada; por eso no hay sombras en vivo y corre en teléfonos.
+- **Si cambia un slide o la geometría, volver a sacar las imágenes fijas:** `node herramientas/maqueta-fijas.mjs`. Son la primera imagen del
+  sitio y lo que ve quien no tiene WebGL o pidió ahorrar datos.
+- **Sistema visual** (cabecera de `app/globals.css`): el de los anuncios. Noche, blanco de galería y colores del mural; Fraunces solo en
+  cursiva y solo en titulares; botones en píldora; el logo real en ficha blanca (`components/Marca.tsx`). Fuera crema y ocre.
+- **Formulario en un boleto** (`components/Boleto.tsx`): el talón se llena con lo que se contesta. `Formulario.tsx` no cambió lo que envía.
+- **Medición:** `view_plate` con `plate_name: "maqueta"`, `select_zone` al saltar a un slide, `toggle_layer` al abrir la foto real y los
+  `video_*` de GA4 para saber hasta qué slide llega la gente. `?recorrido=auto` sigue sirviendo: la maqueta corre sola.
+- **`/llms.txt`** todavía decía «available from October first»: corregido (`lib/recorrido.ts`, que ahora es solo ese texto).
+
+---
+
 ## 23 de diciembre de 2026: portada fluida y formulario en tres pasos
 
 - **Por qué se trababa:** las animaciones de reposo del dibujo (`components/LaminaRecinto.tsx`) corrían siempre, también fuera de

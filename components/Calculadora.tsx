@@ -106,7 +106,7 @@ export default function Calculadora({ lang }: { lang: Idioma }) {
         </div>
         <div style={{ fontWeight: 600, fontSize: 44,
                       lineHeight: 1, letterSpacing: "-.02em", paddingBottom: 6 }}>
-          {necesita.toLocaleString(es ? "es-ES" : "en-US")} {es ? "ft²" : "sq ft"}
+          {necesita.toLocaleString(es ? "es-ES" : "en-US", { useGrouping: true })} {es ? "ft²" : "sq ft"}
         </div>
         <p style={{ margin: "0 0 22px", fontSize: 13.5, color: "var(--texto)" }}>
           {es
@@ -133,7 +133,7 @@ export default function Calculadora({ lang }: { lang: Idioma }) {
                                  color: o.cabe ? "var(--tinta)" : "var(--texto)" }}>
                     {o.cabe && <Visto />}{es ? e.es : e.en}
                     <span style={{ color: "var(--texto)", fontSize: 13 }}>
-                      {" "}— {e.sqft.toLocaleString(es ? "es-ES" : "en-US")} {es ? "ft²" : "sq ft"}
+                      {" "}— {e.sqft.toLocaleString(es ? "es-ES" : "en-US", { useGrouping: true })} {es ? "ft²" : "sq ft"}
                     </span>
                   </span>
                   <span style={{ fontSize: 13, color: "var(--texto)", whiteSpace: "nowrap" }}>

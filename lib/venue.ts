@@ -253,12 +253,12 @@ export const ENTORNO = {
   fuenteEn: "the property's marketing flyer (Newmark, 2026)",
   radio: { es: "2 millas a la redonda", en: "within a 2-mile radius" },
   datos: [
-    { clave: "poblacion", es: "Residentes", en: "Residents", valorEs: "143 912", valorEn: "143,912" },
-    { clave: "hogares", es: "Hogares", en: "Households", valorEs: "64 695 · +3,3 % al año", valorEn: "64,695 · +3.3% a year" },
-    { clave: "ingreso", es: "Ingreso medio del hogar", en: "Average household income", valorEs: "78 792 USD", valorEn: "USD 78,792" },
+    { clave: "poblacion", es: "Residentes", en: "Residents", valorEs: "143.912", valorEn: "143,912" },
+    { clave: "hogares", es: "Hogares, +3,3 % al año", en: "Households, +3.3% a year", valorEs: "64.695", valorEn: "64,695" },
+    { clave: "ingreso", es: "Ingreso medio del hogar", en: "Average household income", valorEs: "78.792 USD", valorEn: "USD 78,792" },
     { clave: "gasto", es: "Gasto anual en comida y bebida", en: "Annual food & beverage spend", valorEs: "465 millones USD", valorEn: "USD 465 million" },
     { clave: "edad", es: "Edad media", en: "Average age", valorEs: "38,1 años", valorEn: "38.1 years" },
-    { clave: "trafico", es: "Tráfico frente al predio", en: "Traffic past the venue", valorEs: "18 000 vehículos al día", valorEn: "18,000 vehicles a day" },
+    { clave: "trafico", es: "Vehículos al día frente al predio", en: "Vehicles a day past the venue", valorEs: "18.000", valorEn: "18,000" },
   ],
 } as const;
 

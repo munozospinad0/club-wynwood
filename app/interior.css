@@ -53,6 +53,12 @@
   .int-cifras:has(div:nth-child(3):last-child) dd { font-size: 21px; }
 }
 
+/* Los dos botones caben en una fila desde 375 px. Sin fijarlo, con la letra provisional pasaban a dos y la página saltaba 60 px. */
+@media (min-width: 375px) and (max-width: 899px) {
+  .int-acciones { flex-wrap: nowrap; }
+  .int-acciones .boton { flex-shrink: 0; white-space: nowrap; }
+}
+
 /* ── la respuesta: el párrafo que citan los buscadores, con cuerpo de entrada ── */
 .int-lede { padding-block: 96px 88px; }
 .int-lede .respuesta { margin: 0; max-width: 38em; font-size: clamp(20px, 2vw, 27px); line-height: 1.45; letter-spacing: -.012em; color: var(--tinta); }

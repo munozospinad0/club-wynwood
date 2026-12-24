@@ -32,10 +32,11 @@ const nextConfig: NextConfig = {
     /**
      * Desde Next 15.4 hay que declarar las calidades que se van a pedir: las que
      * no estén en esta lista se rechazan. Son las tres que usa `lib/imagen.ts`
-     * —70 para fotografía, 78 para el visor a pantalla completa— más la 75 por
+     * —70 para fotografía, 78 para el visor a pantalla completa, 45 para la foto de la portada, que va bajo un
+     * velo oscuro y la tapa el video a los tres segundos— más la 75 por
      * defecto de `next/image`, que usan las páginas que no pasan por el helper.
      */
-    qualities: [70, 75, 78],
+    qualities: [45, 70, 75, 78],
   },
   /**
    * La página del espacio techado se llamaba /tiki-hut. Daniel, 22-sep: fuera

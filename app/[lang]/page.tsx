@@ -90,8 +90,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                     : "The walkway between royal palms, with the Pavilion on the left and the mural on the façade at the end"}
             fill
             priority
-            quality={70}
-            sizes="(max-width: 860px) 100vw, 44vw"
+            quality={45}
+            /* 75vw y no 100vw: en el teléfono pide 640 px en lugar de 828. Con 97 KB la primera imagen tardaba 4 s
+               en una red de celular; así pesa menos de la mitad y va debajo del velo y del video. */
+            sizes="(max-width: 860px) 75vw, 44vw"
           />
         </VideoPortada>
       </header>

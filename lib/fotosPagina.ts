@@ -42,7 +42,7 @@ const FOTOS_DE: Partial<Record<ClaveRuta, [Uso, ...Uso[]]>> = {
   tikiHut: ["pabellon-frente", "pabellon-dron", "lounge", "montaje"],
   bodas: ["aerea-palapa", "pabellon-frente", "lounge", "patio-mural"],
   corporativo: ["patio-mural", "noche", "mural-lateral", "montaje"],
-  produccion: ["palmeras", "entrada-jardin", "pabellon-frente", "puerta"],
+  produccion: ["entrada-jardin", "pabellon-frente", "puerta", "palmeras"],
   guia: ["pabellon-dron"],
   quinces: ["noche", "entrada-jardin", "bajo-palapa", "lounge"],
   aforos: ["cenital", "lote", "lounge", "cabanas-fila"],

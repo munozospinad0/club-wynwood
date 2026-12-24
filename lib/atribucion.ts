@@ -165,7 +165,8 @@ export function capturar(): void {
     const gbraid = p("gbraid");
     const wbraid = p("wbraid");
     const fbclid = p("fbclid");
-    const hayClic = !!(gclid || gbraid || wbraid || fbclid);
+    const clicGoogle = !!(gclid || gbraid || wbraid);
+    const hayClic = clicGoogle || !!fbclid;
     const hayUtm = !!(p("utm_source") || p("utm_medium") || p("utm_campaign"));
 
     const deducido = origenDelReferente(document.referrer);
@@ -189,8 +190,10 @@ export function capturar(): void {
     if (!nuevo && previa) return;
 
     const toque: Toque = {
-      src: p("utm_source") || deducido.src || (previa ? "directo" : "directo"),
-      med: p("utm_medium") || deducido.med || "none",
+      // El etiquetado automático de Google Ads no trae `utm`: solo el identificador del clic. Sin esta línea, el
+      // referente (google.com, o ninguno) lo dejaba como «google / organic» o «directo» (visto el 23-dic en cinco leads).
+      src: p("utm_source") || (clicGoogle ? "google" : deducido.src) || "directo",
+      med: p("utm_medium") || (clicGoogle ? "cpc" : deducido.med) || "none",
       cmp: p("utm_campaign"),
       ter: p("utm_term"),
       con: p("utm_content"),

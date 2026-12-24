@@ -8,7 +8,7 @@
 @font-face { font-family: "Titular Linux"; src: local("DejaVu Serif"); font-style: italic; size-adjust: 82.5%; }
 
 /* ── primer pantallazo: noche con la foto entrando por la derecha hasta el borde ── */
-.int-portada { position: relative; isolation: isolate; overflow: clip; display: grid; }
+.int-portada { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); }
 .int-migas a { color: inherit; text-decoration: none; }
 .int-migas > span:last-child { color: var(--tinta-2); }
 .int-portada .int-migas > span:last-child { color: #fff; }
@@ -50,7 +50,7 @@
   /* Con tres, en una sola fila: dos y una suelta dejaba un hueco. */
   .int-cifras:has(div:nth-child(3):last-child) { grid-template-columns: repeat(3, auto); justify-content: space-between; }
   .int-cifras:has(div:nth-child(3):last-child) div { border-top: 0; }
-  .int-cifras:has(div:nth-child(3):last-child) dd { font-size: 21px; }
+  .int-cifras:has(div:nth-child(3):last-child) dd { font-size: clamp(17px, 5vw, 21px); }
 }
 
 /* Los dos botones caben en una fila desde 375 px. Sin fijarlo, con la letra provisional pasaban a dos y la página saltaba 60 px. */

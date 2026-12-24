@@ -2,9 +2,10 @@
    app/portada.css. Orden de la página y razones, en app/[lang]/[slug]/page.tsx. */
 
 /* Mientras llega Fraunces, el titular se pinta con la serif del equipo. La que ajusta next/font sale más ancha que nuestra
-   cursiva y el titular perdía una línea al cambiar (la página saltaba). Estas dos ocupan lo mismo: medido con los 44 titulares. */
+   cursiva y el titular perdía una línea al cambiar (la página saltaba). Estas ocupan lo mismo: medido con los 44 titulares. */
 @font-face { font-family: "Titular iPhone y PC"; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"); font-style: italic; size-adjust: 104.4%; }
 @font-face { font-family: "Titular Android"; src: local("Noto Serif Italic"), local("NotoSerif-Italic"); font-style: italic; size-adjust: 91.9%; }
+@font-face { font-family: "Titular Linux"; src: local("DejaVu Serif"); font-style: italic; size-adjust: 82.5%; }
 
 /* ── primer pantallazo: noche con la foto entrando por la derecha hasta el borde ── */
 .int-portada { position: relative; isolation: isolate; overflow: clip; display: grid; }
@@ -12,7 +13,7 @@
 .int-migas > span:last-child { color: var(--tinta-2); }
 .int-portada .int-migas > span:last-child { color: #fff; }
 .int-portada-in { width: 100%; padding-block: 30px 56px; display: flex; flex-direction: column; align-items: flex-start; }
-.int-portada h1 { font-family: "Fraunces", "Titular iPhone y PC", "Titular Android", var(--display); margin-top: auto; padding-top: 48px; color: #fff; }
+.int-portada h1 { font-family: "Fraunces", "Titular iPhone y PC", "Titular Android", "Titular Linux", var(--display); margin-top: auto; padding-top: 48px; color: #fff; }
 .int-portada h1 span { display: block; }
 .int-portada h1 small { display: block; padding-bottom: 18px; font: 500 19px/1.35 var(--cuerpo); letter-spacing: -.005em; color: var(--coral); }
 .int-portada-p { margin: 22px 0 0; max-width: 40ch; font-size: 18px; color: #cdd7e6; }
@@ -23,7 +24,7 @@
 .int-cifras div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 5px; padding: 22px 20px 26px 0; }
 .int-cifras div + div { padding-left: 24px; border-left: 1px solid var(--regla-osc); }
 .int-cifras dt { font-size: 15px; line-height: 1.35; color: #b4c0d2; }
-.int-cifras dd { margin: 0; font-size: clamp(25px, 2.5vw, 36px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: #fff; }
+.int-cifras dd { margin: 0; font-size: clamp(25px, 2.5vw, 36px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; color: #fff; }
 
 @media (min-width: 900px) {
   .int-portada-in { min-height: min(600px, calc(100svh - var(--barra) - 112px)); }

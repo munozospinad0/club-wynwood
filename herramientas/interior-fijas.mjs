@@ -1,20 +1,20 @@
 /**
- * EL INTERIOR: EMPAQUETAR Y REVISAR  ·  node herramientas/interior-fijas.mjs --caras=~/.cache/cw-interior/pano [--lado=1536] [--prueba=carpeta]
+ * EL INTERIOR: EMPAQUETAR Y REVISAR  ·  node herramientas/interior-fijas.mjs --caras=~/.cache/cw-interior/pano [--lado=2048] [--prueba=carpeta]
  *
- * 1. Pasa las caras renderizadas en Blender a WebP (escritorio 1536, teléfono 1024) en public/interior/.
+ * 1. Pasa las caras renderizadas en Blender a WebP (escritorio 2048, teléfono 1024) en public/interior/.
  * 2. Saca del propio motor las imágenes fijas (fija-{parada}-{montado|vacio}.webp), que ve quien no puede cargar el 3D.
  * Con --prueba no toca public/: deja las caras y las capturas en esa carpeta, con una caminata a medio camino y el cambio vacío/montado.
  * Igual que maqueta-fijas.mjs: no levanta ningún servidor y necesita Playwright (~/crossworld) y LD_LIBRARY_PATH en WSL.
  */
 import { createRequire } from "node:module"; import { execFileSync } from "node:child_process"; import { readFileSync, mkdirSync, existsSync, rmSync } from "node:fs"; import { dirname, join, extname } from "node:path"; import { fileURLToPath } from "node:url"; import { homedir, tmpdir } from "node:os";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), ".."); const { chromium } = createRequire(import.meta.url)(homedir() + "/crossworld/node_modules/playwright");
-const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1]; const prueba = arg("prueba"); const caras = arg("caras")?.replace(/^~/, homedir()); const lado = arg("lado") ?? "1536";
+const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1]; const prueba = arg("prueba"); const caras = arg("caras")?.replace(/^~/, homedir()); const lado = arg("lado") ?? "2048";
 const pub = join(RAIZ, "public/interior"); const dir = prueba ? join(prueba, "caras") : pub; mkdirSync(dir, { recursive: true });
 const EST = ["entrada", "galeria", "salon", "paso", "gran-salon", "sala"]; const listas = [];
 for (const e of EST) for (const m of ["montado", "vacio"]) {
   const six = ["px", "nx", "py", "ny", "pz", "nz"].map((c) => [c, caras && join(caras, `${e}-${m}-${c}-${lado}.png`)]);
   if (caras) { if (!six.every(([, f]) => existsSync(f))) { console.log("falta", e, m); continue; }
-    for (const [c, f] of six) for (const [suf, l, q] of prueba ? [["", lado, 85], ["-m", lado, 85]] : [["", 1536, 80], ["-m", 1024, 76]]) execFileSync("ffmpeg", ["-v", "error", "-y", "-i", f, "-vf", `scale=${l}:${l}:flags=lanczos`, "-c:v", "libwebp", "-quality", String(q), "-compression_level", "6", join(dir, `${e}-${m}-${c}${suf}.webp`)]); }
+    for (const [c, f] of six) for (const [suf, l, q] of prueba ? [["", lado, 85], ["-m", lado, 85]] : [["", +lado, 84], ["-m", 1024, 80]]) execFileSync("ffmpeg", ["-v", "error", "-y", "-i", f, "-vf", `scale=${l}:${l}:flags=lanczos`, "-c:v", "libwebp", "-quality", String(q), "-compression_level", "6", join(dir, `${e}-${m}-${c}${suf}.webp`)]); }
   listas.push([e, m]);
 }
 const paquete = join(tmpdir(), `cw-interior-${process.pid}.js`);

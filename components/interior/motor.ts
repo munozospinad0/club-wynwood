@@ -34,10 +34,14 @@ export class MotorInterior {
     this.mC = mat(false); this.mM = mat(true); this.mD = new ShaderMaterial({ side: DoubleSide, vertexShader: VERT, fragmentShader: `varying vec3 vP; uniform vec3 pA; void main() { gl_FragColor = vec4(distance(vP, pA), 0.0, 0.0, 1.0); }`, uniforms: { pA: { value: new Vector3() } } });
   }
   private e(id: EstacionId) { return ESTACIONES.find((x) => x.id === id)!; }
+  private url(k: string, c: string) { return `${this.o.base}${k}-${c}${this.o.liviano ? "-m" : ""}.webp`; }
+  private clave(id: EstacionId, montado: boolean) { return `${id}-${montado ? "montado" : "vacio"}`; }
+  /** En la memoria de video quedan las tres últimas; las demás vuelven de la caché del navegador. */
+  private soltarViejas() { for (const [k, p] of [...this.cubos].slice(0, -3)) { if (k === this.clave(this.est, this.montado)) continue; this.cubos.delete(k); void p.then((t) => t.dispose()).catch(() => {}); } }
   private cubo(id: EstacionId, montado: boolean) {
-    const k = `${id}-${montado ? "montado" : "vacio"}`; let p = this.cubos.get(k);
+    const k = this.clave(id, montado); let p = this.cubos.get(k); if (p) { this.cubos.delete(k); this.cubos.set(k, p); }
     if (!p) {
-      p = Promise.all(CARAS.map(async (c) => { const i = new Image(); i.src = `${this.o.base}${k}-${c}${this.o.liviano ? "-m" : ""}.webp`; await i.decode(); return i; })).then((im) => { const t = new CubeTexture(im); t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.needsUpdate = true; if (this.vivo) this.r.initTexture(t); return t; });
+      p = Promise.all(CARAS.map(async (c) => { const i = new Image(); i.src = this.url(k, c); await i.decode(); return i; })).then((im) => { const t = new CubeTexture(im); t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.needsUpdate = true; if (this.vivo) this.r.initTexture(t); return t; });
       p.catch(() => this.cubos.delete(k)); this.cubos.set(k, p);
     }
     return p;
@@ -51,8 +55,8 @@ export class MotorInterior {
     const t = await this.cubo(id, this.montado); if (!this.vivo) return; const e = this.e(id); this.est = id; this.cam.position.set(...e.ojo); this.yaw = e.rumbo; this.pitch = e.alza ?? 0; this.vy = this.vp = 0; this.fijar(t, e.ojo); this.precargar(id);
   }
   /** Una sola parada: las dos entradas del shader son la misma. */
-  private fijar(t: CubeTexture, p: readonly number[]) { for (const m of [this.mC, this.mM]) { const u = m.uniforms; u.tA.value = u.tB.value = t; u.pA.value.set(...p); u.pB.value.copy(u.pA.value); u.uK.value = 0; u.uVer.value = 0; } this.mM.uniforms.uAlfa.value = this.montado ? 1 : 0; this.montaje.visible = this.montado; this.pide = true; }
-  private precargar(id: EstacionId) { const i = ESTACIONES.findIndex((x) => x.id === id); const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection; if (c?.saveData) return; void (async () => { for (const v of [...new Set([ESTACIONES[i + 1]?.id, ...this.e(id).vecinas])]) if (v && this.vivo) await this.cubo(v, this.montado).catch(() => {}); })(); }
+  private fijar(t: CubeTexture, p: readonly number[]) { for (const m of [this.mC, this.mM]) { const u = m.uniforms; u.tA.value = u.tB.value = t; u.pA.value.set(...p); u.pB.value.copy(u.pA.value); u.uK.value = 0; u.uVer.value = 0; } this.mM.uniforms.uAlfa.value = this.montado ? 1 : 0; this.montaje.visible = this.montado; this.pide = true; this.soltarViejas(); }
+  private precargar(id: EstacionId) { const i = ESTACIONES.findIndex((x) => x.id === id); const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection; if (c?.saveData) return; void (async () => { for (const v of [...new Set([ESTACIONES[i + 1]?.id, ...this.e(id).vecinas])]) if (v && this.vivo) await Promise.all(CARAS.map((c) => fetch(this.url(this.clave(v, this.montado), c)).then((x) => x.blob()).catch(() => {}))); })(); }
   private distancias(d: WebGLCubeRenderTarget, p: readonly number[]) { const c = new CubeCamera(0.05, 400, d); c.position.set(p[0], p[1], p[2]); this.mD.uniforms.pA.value.set(...p); this.escena.overrideMaterial = this.mD; c.update(this.r, this.escena); this.escena.overrideMaterial = null; }
 
   /** Caminar a la parada de al lado; a las que no se ven desde aquí se llega con un fundido. */

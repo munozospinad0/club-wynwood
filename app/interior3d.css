@@ -1,0 +1,52 @@
+/* El edificio por dentro: pantalla completa sobre el render. El texto va sobre un velo, nunca directo sobre la foto. */
+.in3 { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--tinta); color: #fff; }
+.in3:focus { outline: none; }
+.in3::backdrop { background: var(--tinta); }
+.in3[open] { animation: in3-abre .5s var(--ease-out); }
+@keyframes in3-abre { from { opacity: 0; } }
+.in3 canvas, .in3-fija { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.in3 [hidden] { display: none; }
+.in3 canvas { opacity: 0; cursor: grab; touch-action: none; transition: opacity .6s; }
+.in3 canvas:active { cursor: grabbing; }
+.in3 canvas:focus-visible { outline: 3px solid var(--cian); outline-offset: -6px; }
+.in3-lista canvas { opacity: 1; }
+.in3-fija { filter: brightness(.82); }
+.in3-velo { position: absolute; inset: auto 0 0; height: 52%; background: linear-gradient(to top, rgba(14, 27, 46, .86), rgba(14, 27, 46, .5) 22%, transparent 58%), radial-gradient(78% 100% at 0 100%, rgba(14, 27, 46, .84), rgba(14, 27, 46, .62) 45%, transparent); pointer-events: none; }
+.in3 header { position: absolute; inset: 20px clamp(16px, 3vw, 40px) auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; pointer-events: none; }
+.in3 header > * { pointer-events: auto; }
+.in3 header .mq-pildora { min-height: 48px; padding: 0 20px 0 14px; gap: 8px; }
+.in3-modo { display: flex; padding: 4px; border-radius: 999px; background: rgba(14, 27, 46, .82); }
+.in3-modo button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; color: #fff; font: 500 16px/1 var(--cuerpo); cursor: pointer; transition: background .25s, color .25s; }
+.in3-modo button[aria-pressed="true"] { background: #fff; color: var(--tinta); }
+
+.in3-punto { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+.in3-punto i { position: absolute; left: -34px; top: -17px; width: 68px; height: 34px; border-radius: 50%; border: 3px solid #fff; background: rgba(224, 53, 47, .82); box-shadow: 0 4px 18px rgba(14, 27, 46, .45); transition: scale .3s var(--ease-out); }
+.in3-punto > span { position: absolute; left: 0; top: -58px; translate: -50% 0; padding: 8px 14px; border-radius: 999px; background: rgba(14, 27, 46, .88); font: 500 15px/1.1 var(--cuerpo); white-space: nowrap; }
+.in3-punto::before { content: ""; position: absolute; left: -44px; top: -62px; width: 88px; height: 86px; }
+.in3-punto:focus-visible { outline: none; }
+.in3-punto:focus-visible i { outline: 3px solid var(--cian); outline-offset: 3px; }
+
+.in3-carga, .in3-pista { position: absolute; left: 50%; top: 46%; margin: 0; translate: -50% -50%; padding: 12px 20px; border-radius: 999px; background: rgba(14, 27, 46, .86); font-size: 16px; text-align: center; pointer-events: none; }
+.in3-carga i { display: block; height: 2px; margin-top: 8px; border-radius: 2px; background: #fff; animation: in3-carga 1.5s ease-in-out infinite; }
+@keyframes in3-carga { 0% { transform: scaleX(0); transform-origin: left; } 50% { transform: scaleX(1); transform-origin: left; } 51% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+.in3-pista { top: 96px; animation: mq-pista 7s 1.2s both; }
+
+.in3 footer { position: absolute; inset: auto clamp(16px, 3vw, 40px) 18px; display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; align-items: end; pointer-events: none; }
+.in3 footer a, .in3 footer button { pointer-events: auto; }
+.in3-texto h2 { margin: 0; color: #fff; font: italic 400 clamp(36px, 4.4vw, 60px)/1 var(--display); }
+.in3-texto p { margin: 8px 0 0; max-width: 44ch; color: #fff; font-size: 17.5px; line-height: 1.4; }
+.in3 nav { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-width: 0; transition: opacity .3s; }
+.in3 nav[data-espera] { opacity: .6; }
+.in3 nav .mq-redondo { flex: none; }
+.in3 nav ol { display: flex; gap: 6px; margin: 0; padding: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; list-style: none; border-radius: 999px; pointer-events: auto; }
+.in3 nav ol::-webkit-scrollbar { display: none; }
+.in3 nav li button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(14, 27, 46, .62); color: #fff; font: 500 16px/1 var(--cuerpo); white-space: nowrap; cursor: pointer; transition: background .25s, color .25s; }
+.in3 nav li button[aria-current] { background: #fff; color: var(--tinta); }
+.in3-nota { grid-column: 1 / -1; margin: 0; color: #dfe5ee; font-size: 13.5px; line-height: 1.4; }
+@media (hover: hover) { .in3-punto:hover i { scale: 1.12; } .in3 nav li button:not([aria-current]):hover { background: rgba(14, 27, 46, .9); } }
+@media (max-width: 720px) {
+  .in3 header { inset: 14px 14px auto; } .in3-modo button { padding: 0 15px; } .in3 footer { inset: auto 14px 14px; grid-template-columns: 1fr; gap: 12px; } .in3 footer .boton { justify-content: center; order: 3; } .in3-nota { order: 4; }
+  .in3-velo { height: 58%; background: linear-gradient(to top, rgba(14, 27, 46, .92), rgba(14, 27, 46, .74) 52%, transparent); } .in3 nav .mq-redondo { display: none; } .in3-pista { width: calc(100% - 28px); top: 104px; border-radius: 16px; box-sizing: border-box; } .in3-texto p { font-size: 16.5px; }
+}
+@media (max-height: 520px) and (orientation: landscape) { .in3-texto p, .in3-nota { display: none; } .in3-velo { height: 60%; } }
+@media (prefers-reduced-motion: reduce) { .in3[open], .in3-pista, .in3-carga i { animation: none; } .in3 canvas, .in3-punto i { transition: none; } }

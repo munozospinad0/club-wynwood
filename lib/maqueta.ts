@@ -61,7 +61,7 @@ export const SLIDES: Slide[] = [
   },
   {
     id: "montaje", luz: "tarde", oscuro: true,
-    camara: { mira: [44, 4, 120], az: -40, el: 46, dist: 158, lado: 0.12 }, movil: { mira: [36, 4, 120], az: -46, el: 40, dist: 240, lado: 0, alto: 0.16 },
+    camara: { mira: [44, 4, 120], az: -40, el: 46, dist: 158, lado: 0.12 }, movil: { mira: [36, 4, 120], az: -34, el: 52, dist: 250, lado: 0, alto: 0.16 },
     escena: { camion: 1, barra: 1, coctel: 1, luces: 0.55 },
     titulo: { es: "Tú traes la producción.", en: "You bring the production." },
     linea: { es: "Tu catering, tu barra, tu DJ. La carga entra por su propio portón en NW 1st Ct.", en: "Your caterer, your bar, your DJ. Load-in has its own gate on NW 1st Ct." },

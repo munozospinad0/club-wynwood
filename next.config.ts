@@ -62,6 +62,10 @@ const nextConfig: NextConfig = {
         { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
       ],
+    }, {
+      // Las salas del recorrido interior: al volver a una se leen de la caché, sin preguntar al servidor.
+      source: "/interior/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
     }];
   },
   async redirects() {

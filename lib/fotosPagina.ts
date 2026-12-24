@@ -27,25 +27,25 @@ import type { ClaveRuta, Idioma } from "./i18n";
 
 type Uso =
   | "puerta" | "palmeras" | "cenital" | "aerea-palapa" | "bajo-palapa" | "lounge" | "montaje" | "cabanas-fila" | "noche"
-  | "entrada-jardin" | "patio-mural" | "pabellon-frente" | "fachada" | "fachada-diagonal" | "mural-lateral" | "cocina"
+  | "entrada-jardin" | "patio-mural" | "pabellon-frente" | "mural-lateral" | "cocina"
   | "pabellon-dron" | "lote" | "skyline";
 
 /**
  * LAS FOTOS DE CADA PÁGINA, ELEGIDAS A MANO (24-dic-2026). La primera abre la página; las otras acompañan a los primeros
  * bloques, en orden. Antes las escogía una búsqueda de palabras en el texto y casi todas las páginas acababan con las mismas
- * tres. La segunda se ve a lo ancho: que tenga al menos 1.500 px. No entran `paseo-pabellon` ni `portada-dron` (losas
- * manchadas), `contexto` (rótulos de una inmobiliaria encima) ni `bajo-pabellon` (hojas en el piso).
+ * tres. La segunda se ve a lo ancho: que tenga al menos 1.500 px. No entran `fachada` ni `fachada-diagonal` (piso
+ * mojado), `paseo-pabellon` ni `portada-dron` (losas manchadas), `contexto` (rótulos de una inmobiliaria encima) ni `bajo-pabellon` (hojas en el piso).
  */
 const FOTOS_DE: Partial<Record<ClaveRuta, [Uso, ...Uso[]]>> = {
-  jardin: ["entrada-jardin", "fachada", "lounge", "pabellon-frente"],
+  jardin: ["entrada-jardin", "patio-mural", "lounge", "pabellon-frente"],
   tikiHut: ["pabellon-frente", "pabellon-dron", "lounge", "montaje"],
   bodas: ["aerea-palapa", "pabellon-frente", "lounge", "patio-mural"],
   corporativo: ["patio-mural", "noche", "mural-lateral", "montaje"],
-  produccion: ["fachada-diagonal", "entrada-jardin", "pabellon-frente", "puerta"],
+  produccion: ["mural-lateral", "entrada-jardin", "pabellon-frente", "puerta"],
   guia: ["pabellon-dron"],
   quinces: ["noche", "entrada-jardin", "bajo-palapa", "lounge"],
   aforos: ["cenital", "lote", "lounge", "cabanas-fila"],
-  popups: ["fachada", "noche", "mural-lateral", "montaje"],
+  popups: ["patio-mural", "noche", "mural-lateral", "montaje"],
   graduaciones: ["bajo-palapa", "pabellon-frente", "noche", "lounge"],
   pequenos: ["lounge", "pabellon-dron", "bajo-palapa", "cabanas-fila"],
   artbasel: ["mural-lateral", "skyline", "puerta", "pabellon-dron"],

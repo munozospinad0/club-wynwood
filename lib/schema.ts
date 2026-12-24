@@ -41,7 +41,7 @@ const PERFILES = ["https://www.instagram.com/club.wynwood/", "https://www.facebo
  * pintado con IA) no se declara como foto del lugar ante un buscador. Las dos
  * con parche (`aerea-predio`, `venue-exterior`) estaban aquí y ya no existen.
  */
-const FOTOS = ["pabellon-dron", "pabellon-frente", "entrada-jardin", "patio-mural", "lote", "fachada", "estacionamiento", "skyline"]
+const FOTOS = ["pabellon-dron", "pabellon-frente", "entrada-jardin", "patio-mural", "lote", "mural-lateral", "estacionamiento", "skyline"]
   .map(foto)
   .filter((f) => f.tipo === "real")
   .map((f) => `${BASE}${f.src}`);

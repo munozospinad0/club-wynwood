@@ -1,12 +1,12 @@
 import {
   BufferAttribute, BufferGeometry, CanvasTexture, ClampToEdgeWrapping, Color, ConeGeometry, Group, InstancedBufferAttribute, InstancedBufferGeometry, InstancedMesh,
-  LinearFilter, LinearMipmapLinearFilter, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, NoColorSpace, Object3D, PerspectiveCamera, PlaneGeometry, Points, Scene, Texture,
+  LinearFilter, LinearMipmapLinearFilter, LineBasicMaterial, LineSegments, Mesh, NoColorSpace, Object3D, PerspectiveCamera, PlaneGeometry, Points, Scene, Texture,
   RepeatWrapping, TextureLoader, Vector2, Vector3, WebGLRenderer, type ShaderMaterial,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { LUCES, type Luz } from "./luz";
-import { bombillas, canto, fotoProfunda, haz, horneada, lluvia, objeto, palma, pantalla, salpicaduras, sombraContacto, uniformesComunes, vidriera } from "./materiales";
+import { bombillas, entorno, fotoProfunda, haz, horneada, lluvia, objeto, palma, pantalla, salpicaduras, sombraContacto, uniformesComunes, vidriera } from "./materiales";
 import type { Camara, Escena, FotoReal, Slide } from "@/lib/maqueta";
 
 /**
@@ -66,7 +66,7 @@ export class Motor {
     if (!this.vivo) return;
     const [ca, la, cb, lb, cc, lc] = tex as Texture[]; const g: Record<string, BufferGeometry> = {}; glb.scene.traverse((n) => { if ((n as Mesh).isMesh) g[n.name] = this.limpia(n as Mesh); });
     const poner = (n: string, m: ShaderMaterial, orden = 0) => { const q = new Mesh(g[n], m); q.frustumCulled = false; q.renderOrder = orden; this.escena.add(q); this.piezas[n] = q; this.mats[n] = m; return q; };
-    poner("placa", canto(this.u)); poner("suelo", horneada(this.u, ca, la, { tipo: "PISO" })); poner("vidrio", vidriera(this.u));
+    poner("suelo", horneada(this.u, ca, la, { tipo: "PISO" })); poner("vidrio", vidriera(this.u));
     poner("verde", horneada(this.u, cb, lb, { tipo: "HOJA", detalle: dHoja })); poner("cosas", horneada(this.u, cb, lb));
     for (const n of ["edificio", "interior", "altillo", "pabellon"]) poner(n, horneada(this.u, cc, lc)); poner("paja", horneada(this.u, cc, lc, { tipo: "PAJA", detalle: dPaja }));
     poner("techo", horneada(this.u, cb, lb), 5); this.piezas.interior.visible = false;
@@ -116,8 +116,8 @@ export class Motor {
 
   private poblar(g: Record<string, BufferGeometry>) {
     const mesasTecho = Array.from({ length: 16 }, (_, i): [number, number] => [10.6 + (i % 4) * 13.6, 160 + Math.floor(i / 4) * 14.2]);
-    const r = azar(2129); const paja = (x: number, z: number) => x > 2 && x < 60 && z > 149 && z < 213; const poste = (x: number, z: number) => [9, 22, 40, 53].some((a) => Math.abs(a - x) < 1.6) && [156, 172, 190, 206].some((a) => Math.abs(a - z) < 1.6);
-    const TELA = ["#f4f1ea", "#1b2a41", "#e0352f", "#f28c78", "#1466c0", "#12b5d4", "#2b2f38", "#d9cfc0", "#ffffff", "#5b3a78", "#c7d2dd", "#20242c"].map((h) => new Color(h));
+    const r = azar(2129); const paja = (x: number, z: number) => x > 2 && x < 60 && z > 143 && z < 212; const poste = (x: number, z: number) => [9, 22, 40, 53].some((a) => Math.abs(a - x) < 1.6) && [156, 172, 190, 206].some((a) => Math.abs(a - z) < 1.6);
+    const TELA = ["#ebe6dc", "#1b2233", "#2b2f38", "#c9b79d", "#7d8794", "#f1eee8", "#38465c", "#8c3b34", "#20242c", "#5f7060", "#b9c4cf", "#d3a08c", "#2a6f8f"].map((h) => new Color(h));
     const sembrar = (n: number, zonas: Array<[number, number, number, number, number]>, min: number, orden: (x: number, z: number) => number, mirar?: (x: number, z: number) => number) => {
       const puntos: Array<{ x: number; z: number }> = []; const total = zonas.reduce((a, z) => a + z[4], 0); let fallas = 0;
       while (puntos.length < n && fallas < 60000) {
@@ -168,13 +168,12 @@ export class Motor {
   private agua() {
     const r = azar(77); const n = this.o.liviano ? 1300 : 2600; const base = new PlaneGeometry(1, 1); const g = new InstancedBufferGeometry(); g.index = base.index; g.setAttribute("position", base.attributes.position); const d = new Float32Array(n * 4); for (let i = 0; i < n; i++) d.set([-30 + r() * 165, -4 + r() * 292, r(), r()], i * 4);
     g.setAttribute("aGota", new InstancedBufferAttribute(d, 4)); g.instanceCount = n; const m = lluvia(); const q = new Mesh(g, m); q.frustumCulled = false; q.renderOrder = 9; this.escena.add(q); this.piezas.lluvia = q; this.mats.lluvia = m;
-    const b2 = new PlaneGeometry(2, 2); b2.rotateX(-Math.PI / 2); const g2 = new InstancedBufferGeometry(); g2.index = b2.index; g2.setAttribute("position", b2.attributes.position); const s: number[] = []; while (s.length < 500 * 4) { const x = -30 + r() * 165, z = 105 + r() * 183; if (x > 0 && x < 62 && z > 147 && z < 215) continue; s.push(x, z, r(), r()); }
+    const b2 = new PlaneGeometry(2, 2); b2.rotateX(-Math.PI / 2); const g2 = new InstancedBufferGeometry(); g2.index = b2.index; g2.setAttribute("position", b2.attributes.position); const s: number[] = []; while (s.length < 500 * 4) { const x = -30 + r() * 165, z = 105 + r() * 183; if (x > 0 && x < 62 && z > 140 && z < 215) continue; s.push(x, z, r(), r()); }
     g2.setAttribute("aGota", new InstancedBufferAttribute(new Float32Array(s), 4)); g2.instanceCount = 500; const m2 = salpicaduras(); const q2 = new Mesh(g2, m2); q2.frustumCulled = false; q2.renderOrder = 2; this.escena.add(q2); this.piezas.salpica = q2; this.mats.salpica = m2;
   }
-  /** La sombra blanda debajo de la placa: sin ella la maqueta parece recortada. */
+  /** El barrio alrededor, que se desvanece: sin esto el terreno flota. */
   private suelo() {
-    const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d")!; const g = x.createRadialGradient(64, 64, 8, 64, 64, 64); g.addColorStop(0, "rgba(8,14,26,.55)"); g.addColorStop(0.55, "rgba(8,14,26,.26)"); g.addColorStop(1, "rgba(8,14,26,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
-    const m = new Mesh(new PlaneGeometry(330, 470), new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(56, -26, 152); m.renderOrder = -1; this.escena.add(m); this.piezas.sombra = m;
+    const m = new Mesh(new PlaneGeometry(540, 670), entorno(this.u)); m.rotation.x = -Math.PI / 2; m.position.set(52.5, -0.06, 142); m.renderOrder = -1; m.frustumCulled = false; this.escena.add(m); this.piezas.entorno = m;
   }
 
   // ── mandos ───────────────────────────────────────────────────────────────

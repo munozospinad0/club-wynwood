@@ -29,7 +29,7 @@ export function horneada(u: Comunes, color: Texture, luz: Texture, o: { detalle?
         vec3 c = texture2D(tColor, vUv).rgb; c = c * c * (c * 0.305306011 + 0.682171111) + c * 0.012522878;
         #ifdef PAJA
           vec3 n = abs(vN); vec2 q = n.x > n.z ? vec2(vP.z, vP.y * 1.45) : vec2(vP.x, vP.y * 1.45); float d = texture2D(tDet, q / vec2(9.0, 7.0)).r * 0.65 + texture2D(tDet, q / vec2(23.0, 15.0) + 0.37).r * 0.35;
-          c = mix(vec3(dot(c, vec3(0.3, 0.6, 0.1))), c, 1.25) * vec3(1.16, 1.03, 0.84) * (0.42 + 1.22 * d);
+          c = mix(vec3(dot(c, vec3(0.3, 0.6, 0.1))), c, 0.86) * 1.42 * (0.8 + 0.42 * d);
         #endif
         #ifdef HOJA
           vec3 n = abs(vN); vec2 q = n.y > max(n.x, n.z) ? vP.xz : (n.x > n.z ? vP.zy : vP.xy); float d = texture2D(tDet, q / 5.5).r; if (c.g > c.r * 1.12 && c.g > c.b * 1.3) c *= 0.34 + 1.35 * d;
@@ -48,13 +48,22 @@ export function horneada(u: Comunes, color: Texture, luz: Texture, o: { detalle?
   });
 }
 
-/** El canto de la placa: yeso de día, noche cuando anochece. */
-export function canto(u: Comunes) {
+/** Lo que sigue más allá del predio: la calle, la acera y los lotes vecinos, que se pierden en el fondo. Sin esto el terreno flota. */
+export function entorno(u: Comunes) {
   return new ShaderMaterial({
-    side: DoubleSide, uniforms: { ...u },
-    vertexShader: /* glsl */ `varying float vY; varying vec3 vN; void main() { vY = position.y; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: /* glsl */ `varying float vY; varying vec3 vN; uniform vec3 uBorde; ${SALIDA}
-      void main() { float k = 0.74 + 0.26 * abs(vN.x) - 0.3 * smoothstep(0.0, -7.0, vY); gl_FragColor = vec4(cwSrgb(cwTono(uBorde * k)), 1.0); }`,
+    transparent: true, depthWrite: false, premultipliedAlpha: true, uniforms: { ...u },
+    vertexShader: /* glsl */ `varying vec2 vP; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vP = w.xz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: /* glsl */ `varying vec2 vP; uniform vec3 uSol, uCielo, uBorde; ${SALIDA}
+      float az(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      float gr(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(az(i), az(i + vec2(1, 0)), f.x), mix(az(i + vec2(0, 1)), az(i + vec2(1, 1)), f.x), f.y); }
+      float franja(float x, float a, float b) { return smoothstep(a - 0.3, a + 0.3, x) * (1.0 - smoothstep(b - 0.3, b + 0.3, x)); }
+      void main() {
+        vec2 e = max(vec2(-31.0, -5.0) - vP, vP - vec2(136.0, 289.0)); float d = length(max(e, 0.0)); float a = 1.0 - smoothstep(12.0, 165.0, d); a *= a; if (a < 0.004) discard;
+        float n = 0.86 + 0.18 * gr(vP * 0.05) + 0.10 * gr(vP * 0.6) + 0.06 * gr(vP * 5.0);
+        float calle = max(franja(vP.x, -31.0, -6.0), franja(vP.y, 264.0, 290.0)); float acera = max(franja(vP.x, -37.0, 0.0), franja(vP.y, 258.0, 296.0));
+        vec3 c = mix(mix(vec3(0.33, 0.275, 0.215), vec3(0.287, 0.245, 0.21), acera), vec3(0.202, 0.200, 0.205), calle) * n;
+        gl_FragColor = vec4(cwSrgb(cwTono(mix(uBorde, c * (0.69 * uSol + uCielo), a))) * a, a);
+      }`,
   });
 }
 
@@ -72,14 +81,14 @@ export function vidriera(u: Comunes) {
 export function palma(u: Comunes) {
   return new ShaderMaterial({
     side: DoubleSide, uniforms: { ...u },
-    vertexShader: /* glsl */ `attribute vec3 color; attribute float aFase; varying vec3 vC; uniform vec3 uSol, uCielo, uLamp; uniform float uT, uViento;
+    vertexShader: /* glsl */ `attribute vec3 color; attribute float aFase; varying vec3 vC; varying vec2 vT; uniform vec3 uSol, uCielo, uLamp; uniform float uT, uViento;
       void main() {
         vec4 p = instanceMatrix * vec4(position, 1.0); float h = position.y / 30.0; float hoja = step(0.75, color.r);
         float t = uT * 0.9 + aFase; float am = uViento * (h * h * 0.55 + hoja * color.g * color.g * 1.05);
         p.x += am * (sin(t) * 0.55 + sin(t * 2.3 + position.x * 0.25) * 0.28 * hoja); p.z += am * (cos(t * 0.8) * 0.35 + sin(t * 1.9 + position.z * 0.3) * 0.22 * hoja);
         vec3 n = normalize(mat3(instanceMatrix) * normal); if (hoja > 0.5 && n.y < 0.0) n = -n;
         vec3 dir = normalize(vec3(-0.62, 0.80, 0.55)); float d = max(dot(n, dir), 0.0);
-        vec3 tronco = mix(vec3(0.36, 0.33, 0.29), vec3(0.47, 0.44, 0.39), fract(position.y * 0.7 + aFase)); vec3 cap = vec3(0.21, 0.30, 0.08);
+        vec3 tronco = vec3(0.36, 0.33, 0.285) * (0.86 + 0.28 * fract(aFase * 3.7)); vT = vec2(position.y, 1.0 - step(0.25, color.r)); vec3 cap = vec3(0.21, 0.30, 0.08);
         vec3 verde = mix(vec3(0.028, 0.072, 0.020), vec3(0.130, 0.190, 0.052), color.b * 0.75 + color.g * 0.25);
         float var = fract(aFase * 7.13); verde = mix(verde, verde * vec3(1.5, 1.12, 0.72), var * 0.55);
         vec3 base = color.r < 0.25 ? tronco : (color.r < 0.75 ? cap : verde);
@@ -89,7 +98,9 @@ export function palma(u: Comunes) {
         vC = base * (uSol * sol * 0.92 + uCielo * (0.45 + 0.55 * n.y * n.y) * oc * 1.15 + uLamp * lamp * 0.55);
         gl_Position = projectionMatrix * viewMatrix * modelMatrix * p;
       }`,
-    fragmentShader: /* glsl */ `varying vec3 vC; ${SALIDA} void main() { gl_FragColor = vec4(cwSrgb(cwTono(vC)), 1.0); }`,
+    fragmentShader: /* glsl */ `varying vec3 vC; varying vec2 vT; ${SALIDA} void main() {
+        float y = vT.x * 1.35 + 0.25 * sin(vT.x * 0.9); float f = fract(y); float aro = smoothstep(0.0, 0.10, f) * smoothstep(1.0, 0.86, f); float mota = fract(sin(floor(y) * 91.7) * 437.5);   // los anillos del tronco de la palma real
+        vec3 c = vC * mix(1.0, (0.66 + 0.34 * aro) * (0.86 + 0.26 * mota), vT.y); gl_FragColor = vec4(cwSrgb(cwTono(c)), 1.0); }`,
   });
 }
 
@@ -105,11 +116,11 @@ export function objeto(u: Comunes, o: { gente?: boolean; cae?: number; corte?: b
       varying vec3 vC; varying float vX; uniform vec3 uSol, uCielo, uLamp; uniform float uEntra, uT, uBaile, uCae;
       void main() {
         float e = clamp(uEntra * 1.6 - aTurno * 0.6, 0.0, 1.0); float m = e - 1.0; float k = e <= 0.0 ? 0.0 : 1.0 + 2.2 * m * m * m + 1.2 * m * m;   // sin pow(): con base negativa cada GPU da otra cosa
-        vec3 q = position; vec3 base = color;
+        vec3 q = position; vec3 base = color * 0.8;
         #ifdef GENTE
           float f = aTurno * 57.0; q.y *= 1.0 + 0.012 * sin(uT * 1.7 + f);
           float b = uBaile * (0.5 + 0.5 * fract(f * 3.7)); q.y += b * 0.55 * abs(sin(uT * 3.9 + f)); float g = b * 0.22 * sin(uT * 3.9 + f * 1.7); q.x += g * q.y * 0.22;
-          if (color.r > 0.95 && color.g > 0.95) base = aRopa;
+          if (color.r > 0.95 && color.g > 0.95) base = aRopa * 0.85;
         #endif
         vec4 p = instanceMatrix * vec4(q * vec3(k, k, k), 1.0); p.y += (1.0 - k) * uCae * step(0.0001, e);
         vec3 n = normalize(mat3(instanceMatrix) * normal);
@@ -173,7 +184,7 @@ export function lluvia() {
   return new ShaderMaterial({
     transparent: true, depthWrite: false, uniforms: { uT: { value: 0 }, uF: { value: 0 } },
     vertexShader: /* glsl */ `attribute vec4 aGota; varying float vA; uniform float uT, uF;
-      float techo(vec2 p) { vec2 d = min(p - vec2(0.8, 147.8), vec2(61.2, 214.2) - p); float k = min(d.x / 30.2, d.y / 24.7); if (k > 0.0) return 8.6 + 24.0 * min(1.0, k); if (p.x > 3.0 && p.x < 125.0 && p.y < 104.0) return 22.0; return 0.1; }
+      float techo(vec2 p) { vec2 d = min(p - vec2(1.3, 140.8), vec2(61.7, 214.2) - p); float k = min(d.x / 30.2, d.y / 20.7); if (k > 0.0) return 8.6 + 24.0 * min(1.0, k); if (p.x > 3.0 && p.x < 125.0 && p.y < 104.0) return 22.0; return 0.1; }
       void main() { float y0 = 78.0 - mod(aGota.z * 78.0 + uT * (62.0 + aGota.w * 22.0), 78.0); float s = techo(aGota.xy); vA = step(s, y0) * uF * step(aGota.w, uF);
         vec3 p = vec3(aGota.x, y0 + position.y * (3.2 + aGota.w * 2.2), aGota.y); vec4 m = viewMatrix * vec4(p, 1.0); m.x += position.x * 0.055; gl_Position = projectionMatrix * m; }`,
     fragmentShader: /* glsl */ `varying float vA; void main() { if (vA < 0.01) discard; float a = 0.42 * vA; gl_FragColor = vec4(vec3(0.80, 0.87, 0.95) * a, a); }`,

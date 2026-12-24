@@ -8,6 +8,22 @@ y se archiva cuando el dominio se mueva.
 
 ---
 
+## 23 de diciembre de 2026: portada fluida y formulario en tres pasos
+
+- **Por qué se trababa:** las animaciones de reposo del dibujo (`components/LaminaRecinto.tsx`) corrían siempre, también fuera de
+  pantalla. Ahora el SVG entra solo cuando alguien lo pide (modo, vista, zona, simulador o recorrido); en computador, al acercarse.
+  Mientras tanto se ve `public/plano/plano-sur.webp`, sacada del propio dibujo: **si cambia la geometría, hay que volver a sacarla**.
+  La clase `viva` pausa el reposo fuera de pantalla.
+- **Portada:** `components/VideoPortada.tsx` y `app/portada.css`. El video se pide después de cargar, no con ahorro de datos ni con
+  movimiento reducido, y lleva pausa. La foto (su primer cuadro) va a calidad 45 y `sizes` de 75vw: a 100vw la primera imagen
+  tardaba el doble.
+- **Formulario:** `app/formulario.css`. Mismos campos y nombres que recibe el CRM. `Opciones` vive fuera del componente a propósito:
+  dentro, cada paso borraba lo elegido. Evento nuevo: `form_step`.
+- **Galería:** tira con las doce de `PRIMERO` (`lib/fotos.ts`) por delante.
+- **No borrar** las fotos viejas de `public/`: el CRM y enlaces ya compartidos las usan.
+
+---
+
 ## 10 de noviembre de 2026: fotos de la sesión profesional, galería por zonas y recorrido a pie
 
 Rama `fotos-nuevas`, **publicada en `next-app` el 16-nov-2026** junto con la invitación nueva del 18-nov

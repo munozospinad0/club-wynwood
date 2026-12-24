@@ -29,7 +29,7 @@ export function horneada(u: Comunes, color: Texture, luz: Texture, o: { detalle?
         vec3 c = texture2D(tColor, vUv).rgb; c = c * c * (c * 0.305306011 + 0.682171111) + c * 0.012522878;
         #ifdef PAJA
           vec3 n = abs(vN); vec2 q = n.x > n.z ? vec2(vP.z, vP.y * 1.45) : vec2(vP.x, vP.y * 1.45); float d = texture2D(tDet, q / vec2(9.0, 7.0)).r * 0.65 + texture2D(tDet, q / vec2(23.0, 15.0) + 0.37).r * 0.35;
-          c = mix(vec3(dot(c, vec3(0.3, 0.6, 0.1))), c, 0.86) * 1.42 * (0.8 + 0.42 * d);
+          c = mix(vec3(0.152, 0.118, 0.088), c, 0.15) * 1.62 * (0.42 + 1.12 * d) * (0.86 + 0.28 * gr(vP.xz * 0.16));   // el color horneado llega estirado en dos vertientes: casi todo sale del detalle
         #endif
         #ifdef HOJA
           vec3 n = abs(vN); vec2 q = n.y > max(n.x, n.z) ? vP.xz : (n.x > n.z ? vP.zy : vP.xy); float d = texture2D(tDet, q / 5.5).r; if (c.g > c.r * 1.12 && c.g > c.b * 1.3) c *= 0.34 + 1.35 * d;

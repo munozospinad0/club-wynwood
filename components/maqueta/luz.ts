@@ -12,7 +12,7 @@ const c = (hex: string, f: number) => { const k = new Color(hex); return new Vec
 export const LUCES: Record<Luz, { sol: Vector3; cielo: Vector3; lamp: Vector3; borde: Vector3 }> = {
   dia: { sol: c("#fff0da", 1.62), cielo: c("#c6d9f2", 0.78), lamp: c("#ffc48a", 0), borde: c("#cfd8e4", 0.9) },
   lluvia: { sol: c("#dfe6ee", 0.2), cielo: c("#b9c8da", 1.55), lamp: c("#ffc184", 0.95), borde: c("#8fa0b5", 0.7) },
-  tarde: { sol: c("#ffa06a", 1.2), cielo: c("#a39cd4", 0.86), lamp: c("#ffbd7c", 1.2), borde: c("#3a3f66", 0.8) },
+  tarde: { sol: c("#ffbe94", 1.12), cielo: c("#a6a6d6", 0.92), lamp: c("#ffbd7c", 1.2), borde: c("#3a3f66", 0.8) },
   noche: { sol: c("#9fb2dd", 0.3), cielo: c("#8494c4", 0.5), lamp: c("#ffc48c", 1.05), borde: c("#1b2c4a", 1) },
 };
 

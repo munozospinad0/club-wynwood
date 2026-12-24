@@ -1,11 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Idioma } from "@/lib/i18n";
 import { SLIDES } from "@/lib/maqueta";
 import { ev } from "@/lib/medicion";
 import { Cerrar, Flecha, FlechaAbajo, FlechaArriba, Pausa, Reproducir } from "../Iconos";
 import type { Motor } from "./motor";
+
+/** El interior solo se descarga cuando alguien entra. */
+const Interior = dynamic(() => import("../interior/Interior"), { ssr: false });
 
 /**
  * EL RECORRIDO EN 3D: la portada del sitio y la página de los anuncios (24-dic-2026).
@@ -18,15 +22,15 @@ import type { Motor } from "./motor";
  * imagen fija de la misma cámara, sacada del propio motor: public/maqueta/fijas/.
  */
 const T = {
-  es: { aria: "Recorrido en 3D por Club Wynwood", fecha: "Consultar mi fecha", explora: "Recorrerlo en 3D", sigue: "Siguiente", antes: "Anterior", real: "Ver la foto real", cerrar: "Volver a la maqueta", gira: "Arrastra para girar", corre: "Ver solo", pausa: "Pausar", mas: { jardin: "Todo sobre el Jardín", pabellon: "Todo sobre el Pabellón" }, nota: "Maqueta a escala según el plano del predio; las medidas se confirman en la visita. Mesas, gente, luces y escenario son un ejemplo: los trae tu equipo.", paso: "Parada" },
-  en: { aria: "3D tour of Club Wynwood", fecha: "Check my date", explora: "Tour it in 3D", sigue: "Next", antes: "Previous", real: "See the real photo", cerrar: "Back to the model", gira: "Drag to look around", corre: "Play tour", pausa: "Pause", mas: { jardin: "More about the Garden", pabellon: "More about the Pavilion" }, nota: "Scale model based on the site plan; measurements are confirmed at the site visit. Tables, guests, lights and stage are an example: your team brings them.", paso: "Stop" },
+  es: { aria: "Recorrido en 3D por Club Wynwood", fecha: "Consultar mi fecha", explora: "Recorrerlo en 3D", sigue: "Siguiente", antes: "Anterior", real: "Ver la foto real", cerrar: "Volver a la maqueta", entrar: "Entrar al edificio", gira: "Arrastra para girar", corre: "Ver solo", pausa: "Pausar", mas: { jardin: "Todo sobre el Jardín", pabellon: "Todo sobre el Pabellón" }, nota: "Maqueta a escala según el plano del predio; las medidas se confirman en la visita. Mesas, gente, luces y escenario son un ejemplo: los trae tu equipo.", paso: "Parada" },
+  en: { aria: "3D tour of Club Wynwood", fecha: "Check my date", explora: "Tour it in 3D", sigue: "Next", antes: "Previous", real: "See the real photo", cerrar: "Back to the model", entrar: "Step inside", gira: "Drag to look around", corre: "Play tour", pausa: "Pause", mas: { jardin: "More about the Garden", pabellon: "More about the Pavilion" }, nota: "Scale model based on the site plan; measurements are confirmed at the site visit. Tables, guests, lights and stage are an example: your team brings them.", paso: "Stop" },
 } as const;
 const SEGUNDOS = 8;
 
 export default function Maqueta({ lang, enlaces, destino = "disponibilidad" }: { lang: Idioma; enlaces: { jardin: string; pabellon: string }; destino?: string }) {
   const t = T[lang]; const raiz = useRef<HTMLElement>(null); const lienzo = useRef<HTMLCanvasElement>(null); const motor = useRef<Motor | null>(null); const textos = useRef<Array<HTMLElement | null>>([]);
-  const [i, setI] = useState(0); const [listo, setListo] = useState(false); const [fijas, setFijas] = useState(false); const [foto, setFoto] = useState(false); const [solo, setSolo] = useState(false); const [giro, setGiro] = useState(false);
-  const actual = useRef(0); const s = SLIDES[i];
+  const [i, setI] = useState(0); const [listo, setListo] = useState(false); const [fijas, setFijas] = useState(false); const [foto, setFoto] = useState(false); const [solo, setSolo] = useState(false); const [giro, setGiro] = useState(false); const [dentro, setDentro] = useState(false);
+  const actual = useRef(0); const adentro = useRef(false); const s = SLIDES[i];
 
   const irA = useCallback((n: number, quien = "flecha") => {
     if (n >= SLIDES.length) { setSolo(false); document.getElementById(destino)?.scrollIntoView({ behavior: "smooth" }); return; }
@@ -59,12 +63,12 @@ export default function Maqueta({ lang, enlaces, destino = "disponibilidad" }: {
         const { Motor } = await import("./motor"); if (!vivo) return; const liviano = window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
         m = new Motor(c, SLIDES, { base: "/maqueta/", liviano, quieto: window.matchMedia("(prefers-reduced-motion: reduce)").matches, alListo: () => { if (vivo) setListo(true); } });
         motor.current = m; if (process.env.NODE_ENV !== "production" || location.search.includes("maqueta=qa")) (window as unknown as { __cw: Motor }).__cw = m;
-        m.ir(actual.current); ro = new ResizeObserver(() => m?.medir()); ro.observe(c); io = new IntersectionObserver((e) => m?.ver(e[e.length - 1].isIntersecting)); io.observe(r); await m.cargar();
+        m.ir(actual.current); ro = new ResizeObserver(() => m?.medir()); ro.observe(c); io = new IntersectionObserver((e) => m?.ver(e[e.length - 1].isIntersecting && !adentro.current)); io.observe(r); await m.cargar();
       } catch (e) { console.warn("maqueta", e); if (vivo) setFijas(true); }
     };
     const cuando = () => { if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(() => void entrar(), { timeout: 1500 }); else setTimeout(() => void entrar(), 300); };
     if (document.readyState === "complete") cuando(); else window.addEventListener("load", cuando, { once: true });
-    const oculto = () => m?.ver(!document.hidden); document.addEventListener("visibilitychange", oculto);
+    const oculto = () => m?.ver(!document.hidden && !adentro.current); document.addEventListener("visibilitychange", oculto);
     return () => { vivo = false; window.removeEventListener("load", cuando); document.removeEventListener("visibilitychange", oculto); ro?.disconnect(); io?.disconnect(); m?.destruir(); motor.current = null; };
   }, []);
 
@@ -78,9 +82,14 @@ export default function Maqueta({ lang, enlaces, destino = "disponibilidad" }: {
 
   // Correr solo: también con ?recorrido=auto, que es el enlace que ya está compartido.
   useEffect(() => { if (new URLSearchParams(location.search).get("recorrido") === "auto") { const x = setTimeout(() => { irA(1, "solo"); setSolo(true); }, 2200); return () => clearTimeout(x); } }, [irA]);
-  useEffect(() => { if (!solo || foto) return; const x = setTimeout(() => irA(i + 1, "solo"), SEGUNDOS * 1000); return () => clearTimeout(x); }, [solo, i, foto, irA]);
+  useEffect(() => { if (!solo || foto || dentro) return; const x = setTimeout(() => irA(i + 1, "solo"), SEGUNDOS * 1000); return () => clearTimeout(x); }, [solo, i, foto, dentro, irA]);
   useEffect(() => { const f = () => { irA(1, "solo"); setSolo(true); }; window.addEventListener("cw-recorrido", f); return () => window.removeEventListener("cw-recorrido", f); }, [irA]);
   useEffect(() => { if (!foto) return; const f = (e: KeyboardEvent) => { if (e.key === "Escape") cerrar(); }; window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f); });
+
+  // El interior: con el botón del último slide, o directo con ?interior=1 (enlace para compartir).
+  useEffect(() => { if (new URLSearchParams(location.search).has("interior")) setDentro(true); }, []);
+  const entrarAdentro = () => { setSolo(false); setDentro(true); ev("select_zone", { zone: "interior" }); };
+  useEffect(() => { adentro.current = dentro; motor.current?.ver(!dentro); }, [dentro, listo]);   // un solo motor dibujando a la vez
 
   const abrir = () => { if (!s.foto) return; setSolo(false); setFoto(true); void motor.current?.abrirFoto(s.foto); ev("toggle_layer", { layer: "foto_real", zone: s.id }); };
   const cerrar = () => { setFoto(false); motor.current?.cerrarFoto(); };
@@ -124,6 +133,8 @@ export default function Maqueta({ lang, enlaces, destino = "disponibilidad" }: {
         {listo && !giro && i > 0 && !foto && <p className="mq-pista" aria-hidden="true">{t.gira}</p>}
       </div>
 
+      {dentro && <Interior lang={lang} destino={destino} alCerrar={() => setDentro(false)} />}
+
       <div className="mq-slides">
         {SLIDES.map((x, n) => {
           const H = n === 0 ? "h1" : "h2"; const enlace = x.id === "jardin" ? enlaces.jardin : x.id === "pabellon" ? enlaces.pabellon : null;
@@ -137,6 +148,7 @@ export default function Maqueta({ lang, enlaces, destino = "disponibilidad" }: {
                 )}
                 <div className="mq-acciones">
                   {n === 0 && <><a className="boton boton-claro" href={`#${destino}`}>{t.fecha}<Flecha /></a><button type="button" className="boton boton-hueco" onClick={() => irA(1)}>{t.explora}</button></>}
+                  {x.id === "edificio" && <button type="button" className="boton boton-claro" onClick={entrarAdentro} tabIndex={n === i ? 0 : -1}>{t.entrar}<Flecha /></button>}
                   {x.foto && <button type="button" className="mq-pildora" onClick={abrir} tabIndex={n === i ? 0 : -1}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={x.foto.src.replace(".webp", "-mini.webp")} width={96} height={72} alt="" loading="lazy" decoding="async" />{t.real}</button>}

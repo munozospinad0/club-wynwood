@@ -56,11 +56,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const es = lang === "es";
   return {
     title: es
-      ? "Club Wynwood — Recorrido de 3 minutos y disponibilidad"
-      : "Club Wynwood — 3-minute tour and availability",
+      ? "Club Wynwood — Recorrido en 3D y disponibilidad"
+      : "Club Wynwood — 3D tour and availability",
     description: es
-      ? "Jardín al aire libre de ~22.000 ft² en Wynwood, Miami. Mira el recorrido narrado y pide disponibilidad real."
-      : "~22,000 sq ft open-air garden in Wynwood, Miami. Watch the narrated tour and request real availability.",
+      ? "Jardín al aire libre de ~22.000 ft² en Wynwood, Miami. Recórrelo en 3D y pide disponibilidad real."
+      : "~22,000 sq ft open-air garden in Wynwood, Miami. Tour it in 3D and request real availability.",
     // Ver el comentario de arriba: no compite con las páginas orgánicas.
     robots: { index: false, follow: true },
     alternates: { canonical: `${BASE}/${lang}/tour` },

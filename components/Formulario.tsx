@@ -211,6 +211,11 @@ function Enviado({ es, pedido }: { es: boolean; pedido: Pedido | null }) {
   const [segundos, setSegundos] = useState(4);
   const [quieto, setQuieto] = useState(false);
 
+  /* El formulario mide una pantalla y este mensaje, un tercio: al cambiar uno por otro la página se encoge y quien
+     acababa de enviar quedaba mirando el pie, sin saber si había llegado (visto el 23-dic). Se trae a la vista. */
+  const caja = useRef<HTMLDivElement>(null);
+  useEffect(() => { caja.current?.scrollIntoView({ block: "center" }); }, []);
+
   useEffect(() => {
     if (!enlace || quieto) return;
     if (segundos <= 0) {
@@ -223,7 +228,7 @@ function Enviado({ es, pedido }: { es: boolean; pedido: Pedido | null }) {
   }, [enlace, quieto, segundos]);
 
   return (
-    <div className="enviado" role="status">
+    <div className="enviado" role="status" ref={caja}>
       <p className="respuesta">
         {es
           ? "Recibido. El equipo revisa tu solicitud y te escribe con la disponibilidad y las condiciones."
@@ -572,7 +577,7 @@ export default function Formulario({ lang, idPrefijo, invitadosInicial, tipoInic
           <div className="fm-tel">
             <select id={ide("prefijo")} name="prefijo" defaultValue="1" aria-label={es ? "Prefijo de país" : "Country code"}>
               {PREFIJOS.map((p) => (
-                <option key={p.cc + p.iso} value={p.cc}>{es ? p.es : p.en}</option>
+                <option key={p.cc + p.iso} value={p.cc}>{(es ? p.es : p.en).replace(/^(.*) (\+\d+)$/, "$2 $1")}</option>
               ))}
             </select>
             <input id={ide("telefono")} name="telefono" type="tel" inputMode="tel" required

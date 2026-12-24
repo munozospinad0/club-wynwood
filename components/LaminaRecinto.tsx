@@ -1800,7 +1800,7 @@ export default function LaminaRecinto({
                 {conDibujo && <Dibujo lang={lang} zona={zona} aforo={aforo} vista={vista} alEntrar={alEntrar} alSalir={alSalir} alTocar={alTocar} />}
 
                 {dirigiendo && puntoDirigido && (
-                  <div className={`lam-guia-punto${fracCaja(p(puntoDirigido[0], puntoDirigido[1], 0))[0] > 0.66 ? " izq" : ""}`} style={pctCaja(p(puntoDirigido[0], puntoDirigido[1], 0))} aria-hidden="true">
+                  <div className={`lam-guia-punto${fracCaja(p(puntoDirigido[0], puntoDirigido[1], 0))[0] * zoom + tx > (altaEnVertical ? 0.42 : 0.66) ? " izq" : ""}`} style={pctCaja(p(puntoDirigido[0], puntoDirigido[1], 0))} aria-hidden="true">
                     <span className="lam-guia-halo" />
                     <span className="lam-guia-nucleo" />
                     {(rotuloPunto || cifraPunto) && (

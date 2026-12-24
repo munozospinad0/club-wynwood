@@ -35,7 +35,7 @@
 .fm legend, .fm label:not(.fm-opcion) { display: block; padding: 0 0 10px; font-size: 16px; font-weight: 500; color: var(--fm-tinta); }
 .fm label small { font-size: 14px; font-weight: 400; color: var(--fm-suave); }
 .fm-opciones { display: flex; flex-wrap: wrap; gap: 10px; }
-.fm-opcion { position: relative; cursor: pointer; }
+.fm-opcion { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .fm-opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .fm-opcion span {
   display: flex; align-items: center; min-height: 48px; padding: 10px 16px; border: 1px solid var(--fm-borde); background: var(--fm-fondo);
@@ -49,10 +49,12 @@
   width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--fm-borde); border-radius: 0; background: var(--fm-fondo);
   font: inherit; font-size: 16px; color: var(--fm-tinta);
 }
+.fm :is(input:not([type="radio"]), select, textarea):focus { outline: 2px solid var(--fm-tinta); outline-offset: -1px; box-shadow: none; }
 .fm textarea { resize: vertical; }
 .fm ::placeholder { color: var(--fm-suave); opacity: .85; }
 .fm-tel { display: flex; gap: 8px; }
-.fm-tel select { flex: 0 0 auto; width: auto !important; max-width: 46%; }
+/* El prefijo va primero en cada opción («+1 United States»): en 104 px se lee el número y no «United States +». */
+.fm-tel select { flex: 0 0 104px; width: 104px !important; text-overflow: ellipsis; }
 .fm-pista { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--fm-suave); max-width: 56ch; }
 .fm-error { margin: 0; font-size: 15px; line-height: 1.55; color: var(--fm-tinta); padding-left: 12px; border-left: 2px solid var(--ocre); }
 .fm-mandos { display: flex; gap: 10px; }

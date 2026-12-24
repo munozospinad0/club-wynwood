@@ -10,20 +10,40 @@ export function uniformesComunes() {
 }
 export type Comunes = ReturnType<typeof uniformesComunes>;
 
-/** Superficie con la luz ya horneada. uAlfa la desvanece (la cubierta del edificio al levantarse). */
-export function horneada(u: Comunes, color: Texture, luz: Texture, otros: Record<string, IUniform> = {}) {
+/**
+ * Superficie con la luz ya horneada. uAlfa la desvanece (la cubierta del edificio al levantarse).
+ * `detalle`: textura que se repite, sacada de las fotos (paja, hojas). La horneada da la luz y el tono; esta, la fibra que se ve
+ * al acercarse. En la paja sigue la caída del techo; en los setos se proyecta por los tres lados.
+ */
+export function horneada(u: Comunes, color: Texture, luz: Texture, o: { detalle?: Texture; tipo?: "PAJA" | "HOJA" | "PISO" } = {}) {
   return new ShaderMaterial({
-    side: DoubleSide,
-    uniforms: { ...u, tColor: { value: color }, tLuz: { value: luz }, uAlfa: { value: 1 }, uBrillo: { value: 0 }, ...otros },
-    vertexShader: /* glsl */ `varying vec2 vUv; varying vec3 vP;
-      void main() { vUv = uv; vec4 p = modelMatrix * vec4(position, 1.0); vP = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }`,
-    fragmentShader: /* glsl */ `varying vec2 vUv; varying vec3 vP; uniform sampler2D tColor, tLuz; uniform vec3 uSol, uCielo, uLamp, uK; uniform float uAlfa, uBrillo;
+    side: DoubleSide, premultipliedAlpha: true, defines: o.tipo ? { [o.tipo]: "" } : {},
+    uniforms: { ...u, tColor: { value: color }, tLuz: { value: luz }, uAlfa: { value: 1 }, uBrillo: { value: 0 }, tDet: { value: o.detalle ?? null } },
+    vertexShader: /* glsl */ `varying vec2 vUv; varying vec3 vP, vN;
+      void main() { vUv = uv; vP = position; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: /* glsl */ `varying vec2 vUv; varying vec3 vP, vN; uniform sampler2D tColor, tLuz, tDet; uniform vec3 uSol, uCielo, uLamp, uK; uniform float uAlfa, uBrillo;
       ${SALIDA}
+      float az(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      float gr(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(az(i), az(i + vec2(1, 0)), f.x), mix(az(i + vec2(0, 1)), az(i + vec2(1, 1)), f.x), f.y); }
       void main() {
         vec3 c = texture2D(tColor, vUv).rgb; c = c * c * (c * 0.305306011 + 0.682171111) + c * 0.012522878;
+        #ifdef PAJA
+          vec3 n = abs(vN); vec2 q = n.x > n.z ? vec2(vP.z, vP.y * 1.45) : vec2(vP.x, vP.y * 1.45); float d = texture2D(tDet, q / vec2(9.0, 7.0)).r * 0.65 + texture2D(tDet, q / vec2(23.0, 15.0) + 0.37).r * 0.35;
+          c = mix(vec3(dot(c, vec3(0.3, 0.6, 0.1))), c, 1.25) * vec3(1.16, 1.03, 0.84) * (0.42 + 1.22 * d);
+        #endif
+        #ifdef HOJA
+          vec3 n = abs(vN); vec2 q = n.y > max(n.x, n.z) ? vP.xz : (n.x > n.z ? vP.zy : vP.xy); float d = texture2D(tDet, q / 5.5).r; if (c.g > c.r * 1.12 && c.g > c.b * 1.3) c *= 0.34 + 1.35 * d;
+        #endif
+        #ifdef PISO
+          c *= 0.955 + 0.06 * gr(vP.xz * 2.2) + 0.05 * gr(vP.xz * 9.0);
+        #endif
         vec3 l = texture2D(tLuz, vUv).rgb; l = l * l * uK;
+        l.g = max(l.g, 0.0) + 0.055 * (1.0 - smoothstep(0.0, 0.35, l.g));
+        #ifdef PAJA
+          if (vN.y > 0.1) l.g = max(l.g, 0.34);   // entre hilada e hilada no queda un hueco negro
+        #endif
         vec3 s = c * (l.r * uSol + l.g * uCielo + l.b * uLamp) + c * uBrillo;
-        gl_FragColor = vec4(cwSrgb(cwTono(s)), uAlfa); #include <premultiplied_alpha_fragment>
+        gl_FragColor = vec4(cwSrgb(cwTono(s)) * uAlfa, uAlfa);
       }`,
   });
 }
@@ -60,7 +80,7 @@ export function palma(u: Comunes) {
         vec3 n = normalize(mat3(instanceMatrix) * normal); if (hoja > 0.5 && n.y < 0.0) n = -n;
         vec3 dir = normalize(vec3(-0.62, 0.80, 0.55)); float d = max(dot(n, dir), 0.0);
         vec3 tronco = mix(vec3(0.36, 0.33, 0.29), vec3(0.47, 0.44, 0.39), fract(position.y * 0.7 + aFase)); vec3 cap = vec3(0.21, 0.30, 0.08);
-        vec3 verde = mix(vec3(0.045, 0.125, 0.028), vec3(0.185, 0.285, 0.055), color.b * 0.75 + color.g * 0.25);
+        vec3 verde = mix(vec3(0.028, 0.072, 0.020), vec3(0.130, 0.190, 0.052), color.b * 0.75 + color.g * 0.25);
         float var = fract(aFase * 7.13); verde = mix(verde, verde * vec3(1.5, 1.12, 0.72), var * 0.55);
         vec3 base = color.r < 0.25 ? tronco : (color.r < 0.75 ? cap : verde);
         float oc = color.r < 0.25 ? 0.75 : 0.62 + 0.38 * color.g;
@@ -120,19 +140,19 @@ export function sombraContacto() {
 /** Bombillas: se encienden una detrás de otra siguiendo el cable. */
 export function bombillas(escala: IUniform<number>) {
   return new ShaderMaterial({
-    transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uLuces: { value: 0 }, uT: { value: 0 }, uEscala: escala },
+    transparent: true, depthWrite: false, blending: AdditiveBlending, premultipliedAlpha: true, uniforms: { uLuces: { value: 0 }, uT: { value: 0 }, uEscala: escala },
     vertexShader: /* glsl */ `attribute float aTurno; varying float vE; uniform float uLuces, uT, uEscala;
-      void main() { vE = smoothstep(aTurno * 0.8, aTurno * 0.8 + 0.2, uLuces) * (0.86 + 0.14 * sin(uT * 2.1 + aTurno * 91.0)); vec4 m = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * m; gl_PointSize = max(2.5, uEscala * 3.1 / -m.z); }`,
-    fragmentShader: /* glsl */ `varying float vE; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; float a = exp(-d * d * 9.0) * 1.0 + exp(-d * d * 2.6) * 0.20 * (1.0 - d); a = max(a, 0.0) * vE; gl_FragColor = vec4(vec3(1.0, 0.76, 0.44) * a + vec3(0.5) * exp(-d * d * 30.0) * vE, a * 0.6); }`,
+      void main() { vE = smoothstep(aTurno * 0.8, aTurno * 0.8 + 0.2, uLuces) * (0.86 + 0.14 * sin(uT * 2.1 + aTurno * 91.0)); vec4 m = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * m; gl_PointSize = clamp(uEscala * 4.6 / -m.z, uEscala * 0.0085, uEscala * 0.034); }`,
+    fragmentShader: /* glsl */ `varying float vE; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; float a = exp(-d * d * 9.0) * 1.0 + exp(-d * d * 2.6) * 0.20 * (1.0 - d); a = max(a, 0.0) * vE; gl_FragColor = vec4(vec3(1.0, 0.74, 0.42) * a + vec3(0.8, 0.7, 0.55) * exp(-d * d * 34.0) * vE, 0.0); }`,
   });
 }
 
 /** Haz de luz del escenario. */
 export function haz(color: Vector3) {
   return new ShaderMaterial({
-    transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending, uniforms: { uC: { value: color }, uF: { value: 0 } },
+    transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending, premultipliedAlpha: true, uniforms: { uC: { value: color }, uF: { value: 0 } },
     vertexShader: /* glsl */ `varying float vL; varying vec3 vN, vV; void main() { vL = uv.y; vec4 m = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-m.xyz); gl_Position = projectionMatrix * m; }`,
-    fragmentShader: /* glsl */ `varying float vL; varying vec3 vN, vV; uniform vec3 uC; uniform float uF; void main() { float a = pow(vL, 1.8) * pow(abs(dot(vN, vV)), 1.6) * uF; gl_FragColor = vec4(uC * a, a * 0.35); }`,
+    fragmentShader: /* glsl */ `varying float vL; varying vec3 vN, vV; uniform vec3 uC; uniform float uF; void main() { float a = pow(vL, 1.8) * pow(abs(dot(vN, vV)), 1.6) * uF; gl_FragColor = vec4(uC * a, 0.0); }`,
   });
 }
 

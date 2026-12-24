@@ -33,10 +33,20 @@ export default function Maqueta({ lang, enlaces, destino = "disponibilidad" }: {
     textos.current[Math.max(0, n)]?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); if (quien !== "solo") setSolo(false);
   }, [destino]);
 
+  /** Mismos nombres que tenía el recorrido narrado: `view_plate` por slide y los de video de GA4 para saber hasta dónde llega la gente. */
+  const visto = useRef(new Set<number>());
+  const medir = (n: number) => {
+    ev("view_plate", { plate_name: "maqueta", chapter: SLIDES[n].id, step: n + 1 }); if (n === 0 || visto.current.has(n)) return; visto.current.add(n);
+    const d = { video_title: `Recorrido 3D · ${lang.toUpperCase()}`, video_provider: "clubwynwood", video_url: location.pathname, lang, chapter: SLIDES[n].id, video_percent: Math.round((n / (SLIDES.length - 1)) * 100) };
+    if (visto.current.size === 1) ev("video_start", d); if (n === SLIDES.length - 1) ev("video_complete", d); else ev("video_progress", d);
+  };
+
   // El slide activo es el que cruza la mitad de la pantalla.
   useEffect(() => {
-    const io = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { const n = Number((e.target as HTMLElement).dataset.n); if (n === actual.current) continue; actual.current = n; setI(n); setFoto(false); motor.current?.ir(n); motor.current?.precargar(SLIDES[n].foto); ev("view_plate", { plate_name: "maqueta", chapter: SLIDES[n].id, step: n + 1 }); } }, { rootMargin: "-50% 0px -50% 0px" });
+    const io = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { const n = Number((e.target as HTMLElement).dataset.n); if (n === actual.current) continue; actual.current = n; setI(n); setFoto(false); motor.current?.ir(n); motor.current?.precargar(SLIDES[n].foto); medir(n); } }, { rootMargin: "-50% 0px -50% 0px" });
     textos.current.forEach((x) => x && io.observe(x)); return () => io.disconnect();
+    // `medir` solo lee el idioma, que no cambia sin cambiar de página.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // El motor entra después de que la página cargó: la primera imagen y el botón no lo esperan.
@@ -72,7 +82,7 @@ export default function Maqueta({ lang, enlaces, destino = "disponibilidad" }: {
   useEffect(() => { const f = () => { irA(1, "solo"); setSolo(true); }; window.addEventListener("cw-recorrido", f); return () => window.removeEventListener("cw-recorrido", f); }, [irA]);
   useEffect(() => { if (!foto) return; const f = (e: KeyboardEvent) => { if (e.key === "Escape") cerrar(); }; window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f); });
 
-  const abrir = () => { if (!s.foto) return; setSolo(false); setFoto(true); void motor.current?.abrirFoto(s.foto); ev("view_plate", { plate_name: "maqueta_foto", chapter: s.id }); };
+  const abrir = () => { if (!s.foto) return; setSolo(false); setFoto(true); void motor.current?.abrirFoto(s.foto); ev("toggle_layer", { layer: "foto_real", zone: s.id }); };
   const cerrar = () => { setFoto(false); motor.current?.cerrarFoto(); };
 
   return (
@@ -105,7 +115,7 @@ export default function Maqueta({ lang, enlaces, destino = "disponibilidad" }: {
           <button type="button" className="mq-redondo" onClick={() => irA(i - 1)} disabled={i === 0} aria-label={t.antes}><FlechaArriba /></button>
           <ol>
             {SLIDES.map((x, n) => (
-              <li key={x.id}><button type="button" aria-label={`${t.paso} ${n + 1}: ${x.titulo[lang]}`} aria-current={n === i ? "step" : undefined} onClick={() => irA(n)}>{solo && n === i && <span className="mq-avance" style={{ animationDuration: `${SEGUNDOS}s` }} />}</button></li>
+              <li key={x.id}><button type="button" aria-label={`${t.paso} ${n + 1}: ${x.titulo[lang]}`} aria-current={n === i ? "step" : undefined} onClick={() => { ev("select_zone", { zone: x.id }); irA(n); }}>{solo && n === i && <span className="mq-avance" style={{ animationDuration: `${SEGUNDOS}s` }} />}</button></li>
             ))}
           </ol>
           <button type="button" className="mq-redondo" onClick={() => irA(i + 1)} aria-label={t.sigue}><FlechaAbajo /></button>

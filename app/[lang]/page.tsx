@@ -99,7 +99,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       {/* ---------------- DÓNDE ---------------- */}
       <section className="po-donde">
-        <Image src={skyline.src} alt={skyline.alt[lang]} fill quality={68} sizes="100vw" style={{ objectPosition: "50% 62%" }} />
+        <Image src={skyline.src} alt={skyline.alt[lang]} fill quality={70} sizes="100vw" style={{ objectPosition: "50% 62%" }} />
         <div className="reja">
           <h2>{es ? <>En medio de<br />Wynwood.</> : <>In the middle<br />of Wynwood.</>}</h2>
           <p>{VENUE.direccion.calle}, {VENUE.direccion.ciudad}, {VENUE.direccion.region} {VENUE.direccion.cp}</p>

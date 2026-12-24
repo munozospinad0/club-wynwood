@@ -232,7 +232,7 @@ export function webPage(
     isPartOf: { "@type": "WebSite", "@id": `${BASE}/#sitio`, url: BASE, name: VENUE.nombre },
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: [".respuesta", ".rec-transcripcion-cap"],
+      cssSelector: [".respuesta", ".mq-linea"],
     },
   };
 }

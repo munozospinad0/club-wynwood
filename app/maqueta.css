@@ -28,9 +28,12 @@
 .mq-oscuro .mq-velo::after { opacity: 0; }
 .mq-con-foto .mq-velo { opacity: 0; }
 
+/* Cada slide encaja solo al acercarse; el resto de la página baja libre. */
+html:has(.mq) { scroll-snap-type: y proximity; }
+
 /* ── los slides ──────────────────────────────────────────────────────────── */
 .mq-slides { position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
-.mq-slide { height: 100vh; height: 100svh; min-height: 520px; display: flex; align-items: center; scroll-margin-top: 0; scroll-snap-align: start; padding: 96px clamp(24px, 5.4vw, 96px) 84px; color: var(--tinta); }
+.mq-slide { height: 100vh; height: 100svh; min-height: 520px; display: flex; align-items: center; scroll-margin-top: 0; scroll-snap-align: start; scroll-snap-stop: always; padding: 96px clamp(24px, 5.4vw, 96px) 84px; color: var(--tinta); }
 .mq-slide[data-oscuro] { color: #fff; }
 .mq-texto { max-width: 560px; opacity: 0; transform: translateY(28px); transition: opacity .45s, transform .6s var(--ease-out); }
 .mq-slide.activo .mq-texto { opacity: 1; transform: none; transition: opacity .8s .3s, transform 1s .3s var(--ease-out); }

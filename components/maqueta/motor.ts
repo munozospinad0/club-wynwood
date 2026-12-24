@@ -1,7 +1,7 @@
 import {
   BufferAttribute, BufferGeometry, CanvasTexture, ClampToEdgeWrapping, Color, ConeGeometry, Group, InstancedBufferAttribute, InstancedBufferGeometry, InstancedMesh,
   LinearFilter, LinearMipmapLinearFilter, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, NoColorSpace, Object3D, PerspectiveCamera, PlaneGeometry, Points, Scene, Texture,
-  TextureLoader, Vector2, Vector3, WebGLRenderer, type ShaderMaterial,
+  RepeatWrapping, TextureLoader, Vector2, Vector3, WebGLRenderer, type ShaderMaterial,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
@@ -22,10 +22,10 @@ const sale = (t: number) => 1 - Math.pow(1 - t, 4);
 const azar = (s: number) => () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
 
 type Clave = keyof Escena;
-const CLAVES: Clave[] = ["gente", "mesas", "coctel", "techoPaja", "camion", "escenario", "barra", "luces", "fiesta", "cubierta", "altillo", "lluvia", "mueble"];
+const CLAVES: Clave[] = ["gente", "mesas", "mesasFuera", "bajoTecho", "coctel", "techoPaja", "camion", "escenario", "barra", "luces", "fiesta", "cubierta", "altillo", "lluvia", "mueble"];
 /** Cuánto espera y cuánto dura cada cosa al entrar: primero llega la cámara, después pasa lo que hay que ver. */
 const RITMO: Partial<Record<Clave, [number, number]>> = {
-  gente: [0.7, 2.6], mesas: [1.1, 2.4], coctel: [2.2, 1.6], techoPaja: [0.5, 1.9], camion: [0.6, 3.4], escenario: [0.6, 1.8], barra: [1.9, 1.2], luces: [0.5, 2.6], fiesta: [1.3, 2.4], cubierta: [0.7, 1.9], altillo: [1.9, 1.7], lluvia: [0.2, 1.4],
+  gente: [0.7, 2.6], mesas: [1.1, 2.4], mesasFuera: [1.9, 2.0], bajoTecho: [1.2, 2.2], coctel: [2.2, 1.6], techoPaja: [0.5, 1.9], camion: [0.6, 3.4], escenario: [0.6, 1.8], barra: [1.9, 1.2], luces: [0.5, 2.6], fiesta: [1.3, 2.4], cubierta: [0.7, 1.9], altillo: [1.9, 1.7], lluvia: [0.2, 1.4],
 };
 interface Tramo { de: number; a: number; t0: number; dur: number }
 interface Vista { x: number; y: number; z: number; az: number; el: number; dist: number; fov: number; lado: number; alto: number }
@@ -43,7 +43,7 @@ export class Motor {
   private hazes: Array<{ g: Group; m: ShaderMaterial; f: number }> = [];
   private t = 0; private antes = 0; private cuadro = 0; private visible = true; private vivo = true; private listo = false;
   private giro = { az: 0, el: 0, vaz: 0, vel: 0, agarrado: false, x: 0, y: 0 }; private mira = new Vector2(); private miraA = new Vector2();
-  private dpr = 1; private lentos = 0; private cuadros = 0; private foto: { mat: ShaderMaterial; malla: Mesh; t: number; a: number; caja: Vector2; asp: number; pos: [number, number] } | null = null; private fotoActual: FotoReal | null = null;
+  private dpr = 1; private lentos = 0; private cuadros = 0; private foto: { mat: ShaderMaterial; malla: Mesh; t: number; a: number; asp: number } | null = null; private fotoActual: FotoReal | null = null;
   private pendiente: number | null = null; actual = 0;
 
   constructor(private canvas: HTMLCanvasElement, private slides: Slide[], private o: OpcionesMotor) {
@@ -62,11 +62,13 @@ export class Motor {
       cargador.loadAsync(base + "maqueta.glb"), fetch(base + "palmas.json").then((x) => x.json()) as Promise<Array<{ k: number; x: number; y: number; e: number; g: number; ix: number; iy: number }>>,
       ...["a", "b", "c"].flatMap((l) => [this.textura(`${base}color-${l}${s}.webp`), this.luzHorneada(`${base}luz-${l}${s}.webp`)]),
     ]);
+    const [dPaja, dHoja] = await Promise.all(["paja", "hoja"].map(async (n) => { const x = await this.textura(`${base}detalle-${n}.webp`); x.wrapS = x.wrapT = RepeatWrapping; return x; }));
     if (!this.vivo) return;
     const [ca, la, cb, lb, cc, lc] = tex as Texture[]; const g: Record<string, BufferGeometry> = {}; glb.scene.traverse((n) => { if ((n as Mesh).isMesh) g[n.name] = this.limpia(n as Mesh); });
     const poner = (n: string, m: ShaderMaterial, orden = 0) => { const q = new Mesh(g[n], m); q.frustumCulled = false; q.renderOrder = orden; this.escena.add(q); this.piezas[n] = q; this.mats[n] = m; return q; };
-    poner("placa", canto(this.u)); poner("suelo", horneada(this.u, ca, la)); poner("vidrio", vidriera(this.u));
-    for (const n of ["verde", "cosas"]) poner(n, horneada(this.u, cb, lb)); for (const n of ["edificio", "interior", "altillo", "pabellon", "paja"]) poner(n, horneada(this.u, cc, lc));
+    poner("placa", canto(this.u)); poner("suelo", horneada(this.u, ca, la, { tipo: "PISO" })); poner("vidrio", vidriera(this.u));
+    poner("verde", horneada(this.u, cb, lb, { tipo: "HOJA", detalle: dHoja })); poner("cosas", horneada(this.u, cb, lb));
+    for (const n of ["edificio", "interior", "altillo", "pabellon"]) poner(n, horneada(this.u, cc, lc)); poner("paja", horneada(this.u, cc, lc, { tipo: "PAJA", detalle: dPaja }));
     poner("techo", horneada(this.u, cb, lb), 5); this.piezas.interior.visible = false;
 
     const ob = new Object3D(); const mPalma = palma(this.u);
@@ -80,7 +82,12 @@ export class Motor {
     this.listo = true; if (this.pendiente !== null) { const n = this.pendiente; this.pendiente = null; this.ir(n, true); } else this.ir(this.actual, true);
     this.arrancar(); this.o.alListo?.();
   }
-  private limpia(m: Mesh) { const b = m.geometry; m.updateWorldMatrix(true, false); b.applyMatrix4(m.matrixWorld); return b; }
+  /** La geometría viaja comprimida en enteros; antes de aplicarle su escala hay que pasarla a decimales. */
+  private limpia(m: Mesh) {
+    const b = new BufferGeometry(); b.setIndex(m.geometry.index);
+    for (const [n, a] of Object.entries(m.geometry.attributes)) { const k = a.itemSize, d = new Float32Array(a.count * k); for (let i = 0; i < a.count; i++) for (let j = 0; j < k; j++) d[i * k + j] = a.getComponent(i, j); b.setAttribute(n, new BufferAttribute(d, k)); }
+    m.updateWorldMatrix(true, false); b.applyMatrix4(m.matrixWorld); return b;
+  }
   private async textura(url: string) {
     const t = await new TextureLoader().loadAsync(url); t.colorSpace = NoColorSpace; t.flipY = false; t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.wrapS = t.wrapT = ClampToEdgeWrapping; t.anisotropy = this.o.liviano ? 4 : 8; return t;
   }
@@ -108,6 +115,7 @@ export class Motor {
   private registrar(k: Clave, m: ShaderMaterial, c: { im: Object3D; s: Object3D | null; sm: ShaderMaterial | null }) { this.vivos.push({ k, m, malla: c.im }); if (c.s && c.sm) this.vivos.push({ k, m: c.sm, malla: c.s }); }
 
   private poblar(g: Record<string, BufferGeometry>) {
+    const mesasTecho = Array.from({ length: 16 }, (_, i): [number, number] => [10.6 + (i % 4) * 13.6, 160 + Math.floor(i / 4) * 14.2]);
     const r = azar(2129); const paja = (x: number, z: number) => x > 2 && x < 60 && z > 149 && z < 213; const poste = (x: number, z: number) => [9, 22, 40, 53].some((a) => Math.abs(a - x) < 1.6) && [156, 172, 190, 206].some((a) => Math.abs(a - z) < 1.6);
     const TELA = ["#f4f1ea", "#1b2a41", "#e0352f", "#f28c78", "#1466c0", "#12b5d4", "#2b2f38", "#d9cfc0", "#ffffff", "#5b3a78", "#c7d2dd", "#20242c"].map((h) => new Color(h));
     const sembrar = (n: number, zonas: Array<[number, number, number, number, number]>, min: number, orden: (x: number, z: number) => number, mirar?: (x: number, z: number) => number) => {
@@ -127,19 +135,23 @@ export class Motor {
     dos("gente", sembrar(this.o.liviano ? 420 : 600, [[5, 110, 56, 30, 3.2], [79, 110, 19, 20, 0.7], [64, 108, 13, 102, 1.7], [80, 132, 6, 78, 0.6], [7, 154, 46, 54, 3]], 2.1, (x, z) => 215 - z + Math.abs(x - 70) * 0.35), false, 0.12);
     // la noche: el público mira al escenario, que va en el lote sur
     dos("fiesta", sembrar(this.o.liviano ? 260 : 400, [[34, 221, 58, 32, 7], [92, 224, 26, 26, 1.2], [64, 150, 13, 58, 0.8], [8, 156, 44, 50, 1.2]], 1.9, (x, z) => (x - 26) + Math.abs(z - 238) * 0.4 + (z < 215 ? 40 : 0), (x, z) => (z > 215 ? Math.PI / 2 + Math.atan2(z - 238, x - 16) : r() * 6)), true, 0.42);
+    // cuando llueve, la gente se junta bajo el Pabellón, en los pasillos entre las mesas
+    const pasillo = (x: number, z: number) => mesasTecho.every(([a, b]) => Math.hypot(a - x, b - z) > 5.4);
+    dos("bajoTecho", sembrar(this.o.liviano ? 170 : 260, [[6, 153, 50, 57, 1]], 1.7, (x, z) => Math.hypot(x - 31, z - 181)).filter((p) => pasillo(p.x, p.z)), true, 0.25);
     // 300 sentados: 16 mesas bajo el Pabellón, 8 en el césped y la imperial sobre el paseo
     const mesas: Array<{ x: number; z: number; giro: number; sombra: number; turno: number }> = [];
-    for (let c = 0; c < 4; c++) for (let f = 0; f < 4; f++) mesas.push({ x: 10.6 + c * 13.6 - (c === 1 ? -1.2 : c === 2 ? 1.2 : 0) * 0, z: 160 + f * 14.2, giro: r() * 6, sombra: 0.12, turno: 0 });
+    for (const [x, z] of mesasTecho) mesas.push({ x, z, giro: r() * 6, sombra: 0.12, turno: 0 });
     for (let c = 0; c < 4; c++) for (let f = 0; f < 2; f++) mesas.push({ x: 9 + c * 14.4, z: 116 + f * 13.4, giro: r() * 6, sombra: 1, turno: 0 });
     mesas.sort((a, b) => Math.hypot(a.x - 31, a.z - 181) - Math.hypot(b.x - 31, b.z - 181)).forEach((m, i) => (m.turno = i / mesas.length));
-    const mM = objeto(this.u, { cae: 26 }); this.registrar("mesas", mM, this.copias(g.mesa, mM, mesas, 5.2)); const mL = objeto(this.u, { cae: 26 }); this.registrar("mesas", mL, this.copias(g.mesaLarga, mL, [{ x: 70.5, z: 156, turno: 0.9 }]));
+    for (const [k, l] of [["mesas", mesas.filter((x) => x.sombra < 1)], ["mesasFuera", mesas.filter((x) => x.sombra === 1)]] as const) { const mM = objeto(this.u, { cae: 26 }); this.registrar(k, mM, this.copias(g.mesa, mM, l, 5.2)); }
+    const mL = objeto(this.u, { cae: 26 }); this.registrar("mesasFuera", mL, this.copias(g.mesaLarga, mL, [{ x: 70.5, z: 156, turno: 0.9 }]));
     const mC = objeto(this.u, { cae: 14 }); this.registrar("coctel", mC, this.copias(g.mesaAlta, mC, [[88, 118], [94, 112], [10, 134], [20, 116], [34, 136], [46, 116], [84, 130], [15, 126], [54, 134]].map(([x, z], i) => ({ x, z, turno: i / 9 })), 2.2));
     const mK = objeto(this.u, { corte: true }); const k = this.copias(g.camion, mK, [{ x: 0, z: 0 }]); mK.uniforms.uEntra.value = 1; this.piezas.camion = k.im;
     const mE = objeto(this.u, { cae: 0 }); const giro = Math.PI / 2; this.registrar("escenario", mE, this.copias(g.escenario, mE, [{ x: 16, z: 238, giro: -giro, e: 1.0 }]));
     const mP = pantalla(); const pa = new Mesh(g.pantalla, mP); pa.position.set(16, 0.2, 238); pa.rotation.y = -giro; pa.frustumCulled = false; this.escena.add(pa); this.piezas.pantalla = pa; this.mats.pantalla = mP;
     const mB = objeto(this.u, { cae: 10 }); this.registrar("barra", mB, this.copias(g.barra, mB, [{ x: 50, z: 181, giro: Math.PI, sombra: 0.1 }]));
     const cono = new ConeGeometry(5.5, 62, 20, 1, true); cono.translate(0, -31, 0);
-    ["#ff8a6e", "#38cdea", "#ffffff", "#ff5a4d", "#4d9bff", "#ffffff", "#38cdea", "#ff8a6e"].forEach((h, i) => { const c = new Color(h); const m = haz(new Vector3(c.r, c.g, c.b).multiplyScalar(0.34)); const q = new Group(); const z = 238 - 12 + i * 3.45; q.position.set(23, 17.4, z); const e = new Mesh(cono, m); e.renderOrder = 8; e.frustumCulled = false; q.add(e); this.escena.add(q); this.hazes.push({ g: q, m, f: i }); });
+    ["#ff8a6e", "#38cdea", "#ffffff", "#ff5a4d", "#4d9bff", "#ffffff", "#38cdea", "#ff8a6e"].forEach((h, i) => { const c = new Color(h); const m = haz(new Vector3(c.r, c.g, c.b).multiplyScalar(0.8)); const q = new Group(); const z = 238 - 12 + i * 3.45; q.position.set(23, 17.4, z); const e = new Mesh(cono, m); e.renderOrder = 8; e.frustumCulled = false; q.add(e); this.escena.add(q); this.hazes.push({ g: q, m, f: i }); });
   }
 
   /** Guirnaldas: bajo el Pabellón, en zigzag sobre el paseo y sobre el patio. */
@@ -148,7 +160,7 @@ export class Motor {
     const V = (x: number, y: number, z: number) => new Vector3(x, y, z);
     for (let i = 0; i < 9; i++) tramos.push([V(i % 2 ? 61 : 80, 17, 114 + i * 12), V(i % 2 ? 80 : 61, 17, 126 + i * 12), 3]);
     for (const x of [9, 20, 31, 42, 53]) tramos.push([V(x, 10.6, 153), V(x, 10.6, 209), 1.4]);
-    for (let i = 0; i < 4; i++) tramos.push([V(5, 15, 108 + i * 10), V(61, 16, 112 + i * 9), 3.4]); tramos.push([V(80, 16, 128), V(98, 10.5, 134), 2], [V(98, 10.5, 134), V(98, 10.5, 194), 1], [V(80, 16, 196), V(98, 10.5, 194), 2]);
+    for (let i = 0; i < 4; i++) tramos.push([V(5, 15, 108 + i * 10), V(61, 16, 112 + i * 9), 3.4]); tramos.push([V(98.6, 10.4, 133), V(98.6, 10.4, 194), 1.2]);
     tramos.forEach(([a, b, f], j) => { const n = Math.max(6, Math.round(a.distanceTo(b) / 2.6)); let q: Vector3 | null = null; for (let i = 0; i <= n; i++) { const e = i / n; const w = a.clone().lerp(b, e); w.y -= f * 4 * e * (1 - e); p.push(w.x, w.y, w.z); t.push((j + e) / tramos.length); if (q) l.push(q.x, q.y + 0.25, q.z, w.x, w.y + 0.25, w.z); q = w; } });
     const g = new BufferGeometry(); g.setAttribute("position", new BufferAttribute(new Float32Array(p), 3)); g.setAttribute("aTurno", new BufferAttribute(new Float32Array(t), 1)); const m = bombillas(this.escala); const q = new Points(g, m); q.frustumCulled = false; q.renderOrder = 7; this.escena.add(q); this.mats.bombillas = m; this.piezas.bombillas = q;
     const c = new BufferGeometry(); c.setAttribute("position", new BufferAttribute(new Float32Array(l), 3)); const lm = new LineBasicMaterial({ color: 0x0a0d12, transparent: true, opacity: 0.5 }); const ls = new LineSegments(c, lm); ls.frustumCulled = false; this.escena.add(ls); this.piezas.cables = ls;
@@ -170,7 +182,9 @@ export class Motor {
   private vertical() { return this.canvas.clientWidth < this.canvas.clientHeight * 0.9; }
   private moverCamara(a: Vista, dur: number) { this.camDe = { ...this.cam }; this.camA = a; while (this.camA.az - this.camDe.az > 180) this.camA.az -= 360; while (this.camA.az - this.camDe.az < -180) this.camA.az += 360; this.camT = 0; this.camDur = this.o.quieto ? 0.01 : dur; }
   private ponerLuz(l: Luz, dur: number) { const u = this.u; [u.uSol, u.uCielo, u.uLamp, u.uBorde].forEach((q, i) => this.luzDe[i].copy(q.value)); this.luzA = l; this.luzT = 0; this.luzDur = this.o.quieto ? 0.01 : dur; if (!this.listo) { const d = LUCES[l]; u.uSol.value.copy(d.sol); u.uCielo.value.copy(d.cielo); u.uLamp.value.copy(d.lamp); u.uBorde.value.copy(d.borde); this.luzT = 1; } }
-  private valor(k: Clave) { const v = this.v[k]; const e = Math.min(1, Math.max(0, (this.t - v.t0) / v.dur)); return v.de + (v.a - v.de) * (k === "camion" ? sale(e) : k === "gente" || k === "mesas" || k === "fiesta" || k === "luces" ? e : suave(e)); }
+  private valor(k: Clave) { const v = this.v[k]; const e = Math.min(1, Math.max(0, (this.t - v.t0) / v.dur)); return v.de + (v.a - v.de) * (k === "camion" ? sale(e) : k === "gente" || k === "mesas" || k === "mesasFuera" || k === "bajoTecho" || k === "fiesta" || k === "luces" ? e : suave(e)); }
+
+  private mover(k: Clave, a: number, espera: number, dur: number) { this.v[k] = { de: this.valor(k), a, t0: this.t + (this.o.quieto ? 0 : espera), dur: this.o.quieto ? 0.01 : dur }; }
 
   ir(n: number, seco = false) {
     if (!this.listo) { this.pendiente = n; this.actual = n; return; }
@@ -182,16 +196,16 @@ export class Motor {
 
   /** La cámara llega al punto de la foto y la foto real se abre desde ahí. */
   async abrirFoto(f: FotoReal) {
-    if (!this.listo) return; this.fotoActual = f; const [a, b] = await Promise.all([this.imagen(f.src), this.imagen(f.prof)]); if (!this.vivo || this.fotoActual !== f) return;
-    if (!this.foto) { const mat = fotoProfunda(); const malla = new Mesh(new PlaneGeometry(2, 2), mat); malla.frustumCulled = false; malla.renderOrder = 100; this.escena.add(malla); this.foto = { mat, malla, t: 0, a: 0, caja: new Vector2(1, 1), asp: 1, pos: [0.5, 0.5] }; }
-    const im = a.image as HTMLImageElement; this.foto.asp = im.naturalWidth / im.naturalHeight; this.foto.pos = f.encuadre ?? [0.5, 0.5]; this.foto.mat.uniforms.tFoto.value = a; this.foto.mat.uniforms.tProf.value = b; this.foto.mat.uniforms.uFoco.value.set(...(f.foco ?? [0.5, 0.52])); this.foto.a = 1; this.encuadrar();
-    this.giro.az = this.giro.el = 0; this.moverCamara({ ...this.vista(f.camara), lado: 0, alto: 0 }, 1.7); this.arrancar();
+    if (!this.listo) return; this.fotoActual = f; const k = this.vertical() && f.movil ? f.movil : f; const [a, b] = await Promise.all([this.imagen(k.src), this.imagen(k.prof)]); if (!this.vivo || this.fotoActual !== f) return;
+    if (!this.foto) { const mat = fotoProfunda(); const malla = new Mesh(new PlaneGeometry(2, 2), mat); malla.frustumCulled = false; malla.renderOrder = 100; this.escena.add(malla); this.foto = { mat, malla, t: 0, a: 0, asp: 1 }; }
+    const im = a.image as HTMLImageElement; this.foto.asp = im.naturalWidth / im.naturalHeight; this.foto.mat.uniforms.tFoto.value = a; this.foto.mat.uniforms.tProf.value = b; this.foto.mat.uniforms.uFoco.value.set(0.5, 0.52); this.foto.a = 1; this.encuadrar();
+    this.giro.az = this.giro.el = 0; this.moverCamara({ ...this.vista(k.camara), lado: 0, alto: 0 }, 1.7); for (const [c, v] of Object.entries(f.escena ?? {}) as Array<[Clave, number]>) this.mover(c, v, 0, 1.3); this.arrancar();
   }
-  cerrarFoto(seco = false) { if (!this.fotoActual) return; this.fotoActual = null; if (this.foto) this.foto.a = 0; if (!seco) { const s = this.slides[this.actual]; this.moverCamara(this.vista(s.camara, s.movil), 1.6); } this.arrancar(); }
+  cerrarFoto(seco = false) { const f = this.fotoActual; if (!f) return; this.fotoActual = null; if (this.foto) this.foto.a = 0; if (!seco) { const s = this.slides[this.actual]; this.moverCamara(this.vista(s.camara, s.movil), 1.6); for (const c of Object.keys(f?.escena ?? {}) as Clave[]) this.mover(c, s.escena[c] ?? 0, 0.3, 1.5); } this.arrancar(); }
   get conFoto() { return !!this.fotoActual; }
   private fotos = new Map<string, Promise<Texture>>();
   private imagen(u: string) { let p = this.fotos.get(u); if (!p) { p = new TextureLoader().loadAsync(u).then((t) => { t.colorSpace = NoColorSpace; t.generateMipmaps = false; t.minFilter = t.magFilter = LinearFilter; t.wrapS = t.wrapT = ClampToEdgeWrapping; return t; }); this.fotos.set(u, p); } return p; }
-  precargar(f?: FotoReal) { if (f) { void this.imagen(f.src).catch(() => {}); void this.imagen(f.prof).catch(() => {}); } }
+  precargar(f?: FotoReal) { if (!f) return; const k = this.vertical() && f.movil ? f.movil : f; void this.imagen(k.src).catch(() => {}); void this.imagen(k.prof).catch(() => {}); }
   private encuadrar() { if (!this.foto) return; const a = this.canvas.clientWidth / Math.max(1, this.canvas.clientHeight); const k = a / this.foto.asp; this.foto.mat.uniforms.uCaja.value.set(k > 1 ? 1 : k, k > 1 ? 1 / k : 1); this.foto.mat.uniforms.uAspecto.value = a; }
 
   agarrar(x: number, y: number) { this.giro.agarrado = true; this.giro.x = x; this.giro.y = y; }

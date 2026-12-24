@@ -71,7 +71,7 @@ export default function Maqueta({ lang, enlaces, destino = "disponibilidad" }: {
   // El color de la barra de arriba acompaña a la luz del slide mientras la maqueta esté debajo de ella.
   useEffect(() => {
     const h = document.documentElement, r = raiz.current; if (!r) return;
-    const io = new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v) h.dataset.maqueta = SLIDES[actual.current].oscuro ? "oscuro" : "claro"; else delete h.dataset.maqueta; }, { rootMargin: "0px 0px -92% 0px" });
+    const io = new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v) h.dataset.maqueta = SLIDES[actual.current].oscuro ? "oscuro" : "claro"; else delete h.dataset.maqueta; }, { rootMargin: "-2px 0px -92% 0px" });
     io.observe(r); return () => { io.disconnect(); delete h.dataset.maqueta; };
   }, []);
   useEffect(() => { const h = document.documentElement; if (h.dataset.maqueta) h.dataset.maqueta = s.oscuro ? "oscuro" : "claro"; }, [s.oscuro]);

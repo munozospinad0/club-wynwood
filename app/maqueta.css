@@ -85,8 +85,8 @@ html:has(.mq) { scroll-snap-type: y proximity; }
 
 /* ── vertical: la maqueta arriba, el texto abajo ─────────────────────────── */
 @media (max-aspect-ratio: 9/10), (max-width: 760px) {
-  .mq-velo::before { background: linear-gradient(0deg, rgba(11, 21, 37, .93) 0%, rgba(11, 21, 37, .74) 30%, rgba(11, 21, 37, 0) 58%); }
-  .mq-velo::after { background: linear-gradient(0deg, rgba(250, 250, 247, .97) 0%, rgba(250, 250, 247, .84) 30%, rgba(250, 250, 247, 0) 56%); }
+  .mq-velo::before { background: linear-gradient(0deg, rgba(11, 21, 37, .94) 0%, rgba(11, 21, 37, .8) 34%, rgba(11, 21, 37, .5) 50%, rgba(11, 21, 37, 0) 68%); }
+  .mq-velo::after { background: linear-gradient(0deg, rgba(250, 250, 247, .99) 0%, rgba(250, 250, 247, .95) 38%, rgba(250, 250, 247, .78) 52%, rgba(250, 250, 247, 0) 70%); }
   .mq-slide { align-items: flex-end; padding: 90px 22px 104px; }
   .mq-slide:first-child { padding-bottom: 34px; }
   .mq-texto { max-width: none; width: 100%; padding-right: 44px; }

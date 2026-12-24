@@ -33,7 +33,7 @@ export const SLIDES: Slide[] = [
   },
   {
     id: "jardin", luz: "dia", oscuro: false,
-    camara: { mira: [70, 6, 136], az: 4, el: 21, dist: 172, lado: 0.15 }, movil: { mira: [70, 6, 138], az: 3, el: 28, dist: 262, lado: 0, alto: 0.17 },
+    camara: { mira: [70, 6, 136], az: 4, el: 21, dist: 172, lado: 0.15 }, movil: { mira: [70, 6, 134], az: 3, el: 28, dist: 268, lado: 0, alto: 0.21 },
     escena: { gente: 1 },
     titulo: { es: "El Jardín", en: "The Garden" },
     linea: { es: "Un paseo entre palmeras reales que termina en el mural.", en: "A walkway between royal palms that ends at the mural." },
@@ -43,7 +43,7 @@ export const SLIDES: Slide[] = [
   },
   {
     id: "pabellon", luz: "dia", oscuro: false,
-    camara: { mira: [38, 20, 172], az: 210, el: 29, dist: 192, lado: 0.13 }, movil: { mira: [34, 18, 174], az: 204, el: 32, dist: 268, lado: 0, alto: 0.16 },
+    camara: { mira: [38, 20, 172], az: 210, el: 29, dist: 192, lado: 0.13 }, movil: { mira: [34, 18, 174], az: 204, el: 32, dist: 285, lado: 0, alto: 0.21 },
     escena: { mesas: 1, mesasFuera: 1, techoPaja: 1 },
     titulo: { es: "El Pabellón", en: "The Pavilion" },
     linea: { es: "Techo de paja sobre postes de madera, abierto por los cuatro lados.", en: "A thatched roof on timber posts, open on all four sides." },
@@ -78,7 +78,7 @@ export const SLIDES: Slide[] = [
   },
   {
     id: "edificio", luz: "noche", oscuro: true,
-    camara: { mira: [64, 8, 56], az: 24, el: 42, dist: 212, lado: 0.15 }, movil: { mira: [64, 8, 58], az: 22, el: 50, dist: 330, lado: 0, alto: 0.17 },
+    camara: { mira: [64, 8, 56], az: 22, el: 43, dist: 232, lado: 0.185 }, movil: { mira: [64, 8, 58], az: 22, el: 50, dist: 330, lado: 0, alto: 0.17 },
     escena: { cubierta: 1, altillo: 1, luces: 0.7 },
     titulo: { es: "¿Y adentro? El edificio.", en: "Need indoors? There's the building." },
     linea: { es: "Salón a doble altura, altillo con salas, cocina y baños. Se alquila aparte, para eventos u oficina.", en: "Double-height hall, mezzanine with rooms, kitchen and restrooms. Rented separately, for events or as an office." },

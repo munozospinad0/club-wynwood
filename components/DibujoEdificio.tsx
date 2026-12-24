@@ -30,13 +30,13 @@ export default function DibujoEdificio({ lang, giro }: { lang: Idioma; giro: Gir
   const ejesX: number[] = []; for (let x = 0; x <= ANCHO; x += 26) ejesX.push(x);
   const ejesY: number[] = []; for (let y = 0; y <= FONDO; y += 30) ejesY.push(y);
 
-  const Vol = ({ x, y, dx, dy, z0, z1, t = "#fdfaf4", f = "#efe7d9", l = "#e2d9c8", w = 0.75 }:
+  const Vol = ({ x, y, dx, dy, z0, z1, t = "#fdfaf4", f = "#dfe5ee", l = "#ccd5e3", w = 0.75 }:
     { x: number; y: number; dx: number; dy: number; z0: number; z1: number;
       t?: string; f?: string; l?: string; w?: number }) => (
     <g>
-      <path d={frente(x, y + dy, dx, z0, z1)} fill={f} stroke="#211c15" strokeWidth={w} />
-      <path d={lado(x + dx, y, dy, z0, z1)} fill={l} stroke="#211c15" strokeWidth={w} />
-      <path d={techo(x, y, dx, dy, z1)} fill={t} stroke="#211c15" strokeWidth={w} />
+      <path d={frente(x, y + dy, dx, z0, z1)} fill={f} stroke="#0e1b2e" strokeWidth={w} />
+      <path d={lado(x + dx, y, dy, z0, z1)} fill={l} stroke="#0e1b2e" strokeWidth={w} />
+      <path d={techo(x, y, dx, dy, z1)} fill={t} stroke="#0e1b2e" strokeWidth={w} />
     </g>
   );
 
@@ -44,15 +44,15 @@ export default function DibujoEdificio({ lang, giro }: { lang: Idioma; giro: Gir
     const [a, b] = p(x, y, z);
     return (
       <g transform={`translate(${a.toFixed(1)},${b.toFixed(1)})`} opacity={o}>
-        <circle cx="0" cy="-9.2" r="1.85" fill="#5c5445" />
+        <circle cx="0" cy="-9.2" r="1.85" fill="#454f5e" />
         <path d="M0,-7.3 L0,-3 M0,-6.1 L-2,-4.3 M0,-6.1 L2,-4.3 M0,-3 L-1.7,0 M0,-3 L1.7,0"
-              stroke="#5c5445" strokeWidth="1.05" fill="none" strokeLinecap="round" />
+              stroke="#454f5e" strokeWidth="1.05" fill="none" strokeLinecap="round" />
       </g>
     );
   };
 
   /** Cota. Se dibuja fuera de la geometría, nunca encima. */
-  const Cota = ({ a, b, txt, c = "#7d725f", dx = 0, dy = 0 }:
+  const Cota = ({ a, b, txt, c = "#5f6c80", dx = 0, dy = 0 }:
     { a: [number, number]; b: [number, number]; txt: string; c?: string; dx?: number; dy?: number }) => {
     const an = Math.atan2(b[1] - a[1], b[0] - a[0]), f = 4.6;
     const pt = (q: [number, number], s: number) =>
@@ -78,16 +78,16 @@ export default function DibujoEdificio({ lang, giro }: { lang: Idioma; giro: Gir
     const w = Math.max(titulo.length * 5.3, dato ? dato.length * 5.1 : 0) + 14;
     return (
       <g>
-        <line x1={an[0]} y1={an[1]} x2={a[0]} y2={a[1]} stroke="#211c15" strokeWidth="0.65" />
-        <circle cx={an[0]} cy={an[1]} r="1.7" fill="#211c15" />
-        <rect x={a[0]} y={a[1] - 25} width={w} height="14" fill="#211c15" />
-        <text x={a[0] + 7} y={a[1] - 15} fill="#f8f3ea" fontFamily="ui-monospace,monospace"
+        <line x1={an[0]} y1={an[1]} x2={a[0]} y2={a[1]} stroke="#0e1b2e" strokeWidth="0.65" />
+        <circle cx={an[0]} cy={an[1]} r="1.7" fill="#0e1b2e" />
+        <rect x={a[0]} y={a[1] - 25} width={w} height="14" fill="#0e1b2e" />
+        <text x={a[0] + 7} y={a[1] - 15} fill="#f0f3f7" fontFamily="ui-monospace,monospace"
               fontSize="7.6" letterSpacing="1.5">{titulo}</text>
         {dato && (
           <>
-            <rect x={a[0]} y={a[1] - 11} width={w} height="12" fill="#f8f3ea"
-                  stroke="#211c15" strokeWidth="0.6" />
-            <text x={a[0] + 7} y={a[1] - 2} fill="#211c15" fontFamily="ui-monospace,monospace"
+            <rect x={a[0]} y={a[1] - 11} width={w} height="12" fill="#f0f3f7"
+                  stroke="#0e1b2e" strokeWidth="0.6" />
+            <text x={a[0] + 7} y={a[1] - 2} fill="#0e1b2e" fontFamily="ui-monospace,monospace"
                   fontSize="7.2" letterSpacing="1.2">{dato}</text>
           </>
         )}
@@ -104,9 +104,9 @@ export default function DibujoEdificio({ lang, giro }: { lang: Idioma; giro: Gir
     for (let t = 0; t <= largo; t += 4) {
       const a = eje === "x" ? p(x + t, y, z) : p(x, y + t, z);
       const b = eje === "x" ? p(x + t, y, z + H) : p(x, y + t, z + H);
-      m.push(<line key={t} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#7d725f" strokeWidth="0.5" />);
+      m.push(<line key={t} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#5f6c80" strokeWidth="0.5" />);
     }
-    return <g>{m}<line x1={ini[0]} y1={ini[1]} x2={fin[0]} y2={fin[1]} stroke="#211c15" strokeWidth="0.85" /></g>;
+    return <g>{m}<line x1={ini[0]} y1={ini[1]} x2={fin[0]} y2={fin[1]} stroke="#0e1b2e" strokeWidth="0.85" /></g>;
   };
 
   const Escalera = () => {
@@ -115,10 +115,10 @@ export default function DibujoEdificio({ lang, giro }: { lang: Idioma; giro: Gir
       <g>
         {Array.from({ length: n }, (_, i) => (
           <g key={i}>
-            <path d={frente(x, y0 + i * dl + dl, an, i * dz, (i + 1) * dz)} fill="#e0d7c6"
-                  stroke="#7d725f" strokeWidth="0.4" />
-            <path d={techo(x, y0 + i * dl, an, dl, (i + 1) * dz)} fill="#f4eee2"
-                  stroke="#7d725f" strokeWidth="0.4" />
+            <path d={frente(x, y0 + i * dl + dl, an, i * dz, (i + 1) * dz)} fill="#cad3e1"
+                  stroke="#5f6c80" strokeWidth="0.4" />
+            <path d={techo(x, y0 + i * dl, an, dl, (i + 1) * dz)} fill="#e8ecf3"
+                  stroke="#5f6c80" strokeWidth="0.4" />
           </g>
         ))}
       </g>
@@ -136,17 +136,17 @@ export default function DibujoEdificio({ lang, giro }: { lang: Idioma; giro: Gir
          style={{ width: "100%", height: "auto", display: "block" }}>
       <defs>
         <pattern id={`da${id}`} width="5.5" height="5.5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-          <line x1="0" y1="0" x2="0" y2="5.5" stroke="#c4772b" strokeWidth="0.55" opacity="0.55" />
+          <line x1="0" y1="0" x2="0" y2="5.5" stroke="#d42f29" strokeWidth="0.55" opacity="0.55" />
         </pattern>
         <pattern id={`su${id}`} width="8" height="8" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="0.42" fill="#a29784" />
+          <circle cx="1" cy="1" r="0.42" fill="#8492a5" />
         </pattern>
         <pattern id={`co${id}`} width="3.4" height="3.4" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-          <line x1="0" y1="0" x2="0" y2="3.4" stroke="#7d725f" strokeWidth="0.4" />
+          <line x1="0" y1="0" x2="0" y2="3.4" stroke="#5f6c80" strokeWidth="0.4" />
         </pattern>
       </defs>
 
-      <path d={techo(0, 0, ANCHO, FONDO, 0)} fill="#f2ece1" stroke="#7d725f" strokeWidth="0.6" />
+      <path d={techo(0, 0, ANCHO, FONDO, 0)} fill="#e6ebf2" stroke="#5f6c80" strokeWidth="0.6" />
       <path d={techo(0, 0, ANCHO, FONDO, 0)} fill={`url(#su${id})`} opacity="0.55" />
 
       {ejesX.map((x) => ejesY.map((y) => {
@@ -154,25 +154,25 @@ export default function DibujoEdificio({ lang, giro }: { lang: Idioma; giro: Gir
         const a = p(x, y, 0), b = p(x, y, alto);
         return (
           <g key={`${x}-${y}`}>
-            <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#5c5445" strokeWidth="1.1" />
-            <path d={techo(x - 1, y - 1, 2, 2, alto)} fill="#a29784" stroke="#5c5445" strokeWidth="0.4" />
+            <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#454f5e" strokeWidth="1.1" />
+            <path d={techo(x - 1, y - 1, 2, 2, alto)} fill="#8492a5" stroke="#454f5e" strokeWidth="0.4" />
           </g>
         );
       }))}
 
-      <path d={frente(0, FONDO, ANCHO, 0, H1)} fill="#e6dfd2" stroke="#211c15" strokeWidth="0.8" />
-      <path d={lado(0, 0, FONDO, 0, H1)} fill="#dbd2c1" stroke="#211c15" strokeWidth="0.8" />
+      <path d={frente(0, FONDO, ANCHO, 0, H1)} fill="#d5dde7" stroke="#0e1b2e" strokeWidth="0.8" />
+      <path d={lado(0, 0, FONDO, 0, H1)} fill="#c4cedc" stroke="#0e1b2e" strokeWidth="0.8" />
 
-      <Vol x={7} y={CUT_Y + 4} dx={22} dy={24} z0={0} z1={9} t="#f6f0e4" f="#e4dbc9" l="#d6cbb6" />
-      <Vol x={31} y={CUT_Y + 4} dx={9} dy={24} z0={0} z1={9} t="#f0e9dc" f="#ded5c2" l="#cfc4ae" />
+      <Vol x={7} y={CUT_Y + 4} dx={22} dy={24} z0={0} z1={9} t="#ebeff4" f="#cdd7e4" l="#b9c6d7" />
+      <Vol x={31} y={CUT_Y + 4} dx={9} dy={24} z0={0} z1={9} t="#e1e7ef" f="#c6d0df" l="#b1bed0" />
       <Escalera />
 
-      <path d={techo(0, 0, CORTE, CUT_Y, H1)} fill="#efe8dc" stroke="#211c15" strokeWidth="0.9" />
-      <path d={techo(CUT_X, CUT_Y, CORTE - CUT_X, FONDO - CUT_Y, H1)} fill="#efe8dc" stroke="#211c15" strokeWidth="0.9" />
-      <path d={frente(CUT_X, FONDO, CORTE - CUT_X, H1 - ESP, H1)} fill={`url(#co${id})`} stroke="#211c15" strokeWidth="0.7" />
-      <path d={frente(0, CUT_Y, CUT_X, H1 - ESP, H1)} fill={`url(#co${id})`} stroke="#211c15" strokeWidth="0.7" />
-      <path d={lado(CUT_X, CUT_Y, FONDO - CUT_Y, H1 - ESP, H1)} fill={`url(#co${id})`} stroke="#211c15" strokeWidth="0.7" />
-      <path d={lado(CORTE, 0, FONDO, H1 - ESP, H1)} fill={`url(#co${id})`} stroke="#211c15" strokeWidth="0.7" />
+      <path d={techo(0, 0, CORTE, CUT_Y, H1)} fill="#e1e7ef" stroke="#0e1b2e" strokeWidth="0.9" />
+      <path d={techo(CUT_X, CUT_Y, CORTE - CUT_X, FONDO - CUT_Y, H1)} fill="#e1e7ef" stroke="#0e1b2e" strokeWidth="0.9" />
+      <path d={frente(CUT_X, FONDO, CORTE - CUT_X, H1 - ESP, H1)} fill={`url(#co${id})`} stroke="#0e1b2e" strokeWidth="0.7" />
+      <path d={frente(0, CUT_Y, CUT_X, H1 - ESP, H1)} fill={`url(#co${id})`} stroke="#0e1b2e" strokeWidth="0.7" />
+      <path d={lado(CUT_X, CUT_Y, FONDO - CUT_Y, H1 - ESP, H1)} fill={`url(#co${id})`} stroke="#0e1b2e" strokeWidth="0.7" />
+      <path d={lado(CORTE, 0, FONDO, H1 - ESP, H1)} fill={`url(#co${id})`} stroke="#0e1b2e" strokeWidth="0.7" />
 
       {(() => { let acum = 7; return salas.map((s, i) => {
         const dx = s.sqft / 30, x0 = acum; acum += dx + 3.2;
@@ -183,31 +183,31 @@ export default function DibujoEdificio({ lang, giro }: { lang: Idioma; giro: Gir
       <Barandilla x={CUT_X} y={CUT_Y} largo={CORTE - CUT_X} z={H1} eje="x" />
 
       <path d={techo(CORTE, 0, ANCHO - CORTE, FONDO, 0)} fill={`url(#da${id})`} />
-      <path d={techo(CORTE, 0, ANCHO - CORTE, FONDO, 0)} fill="none" stroke="#c4772b"
+      <path d={techo(CORTE, 0, ANCHO - CORTE, FONDO, 0)} fill="none" stroke="#d42f29"
             strokeWidth="0.8" strokeDasharray="3.5 2.5" />
-      <path d={frente(CORTE, FONDO, ANCHO - CORTE, 0, H2)} fill="#e6dfd2" stroke="#211c15" strokeWidth="0.8" />
-      <path d={lado(ANCHO, 0, FONDO, 0, H2)} fill="#dbd2c1" stroke="#211c15" strokeWidth="0.8" />
+      <path d={frente(CORTE, FONDO, ANCHO - CORTE, 0, H2)} fill="#d5dde7" stroke="#0e1b2e" strokeWidth="0.8" />
+      <path d={lado(ANCHO, 0, FONDO, 0, H2)} fill="#c4cedc" stroke="#0e1b2e" strokeWidth="0.8" />
       {ejesY.map((y) => {
         const a = p(CORTE, y, H2), b = p(ANCHO, y, H2);
-        return <line key={`vy${y}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#5c5445" strokeWidth="0.75" />;
+        return <line key={`vy${y}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#454f5e" strokeWidth="0.75" />;
       })}
-      <path d={techo(CORTE, 0, ANCHO - CORTE, FONDO, H2)} fill="none" stroke="#211c15" strokeWidth="0.9" />
-      <path d={techo(0, 0, ANCHO, FONDO, H2)} fill="none" stroke="#211c15" strokeWidth="0.7"
+      <path d={techo(CORTE, 0, ANCHO - CORTE, FONDO, H2)} fill="none" stroke="#0e1b2e" strokeWidth="0.9" />
+      <path d={techo(0, 0, ANCHO, FONDO, H2)} fill="none" stroke="#0e1b2e" strokeWidth="0.7"
             opacity="0.26" strokeDasharray="4 3.5" />
 
       {/* acceso y carpinterías */}
-      <path d={frente(50, FONDO, 12, 0, 8)} fill="#f8f3ea" stroke="#211c15" strokeWidth="0.8" />
-      <path d={techo(48, FONDO - 6, 16, 6, 9.4)} fill="#e0d7c6" stroke="#211c15" strokeWidth="0.7" />
+      <path d={frente(50, FONDO, 12, 0, 8)} fill="#f0f3f7" stroke="#0e1b2e" strokeWidth="0.8" />
+      <path d={techo(48, FONDO - 6, 16, 6, 9.4)} fill="#cad3e1" stroke="#0e1b2e" strokeWidth="0.7" />
       {[8, 20, 32, 68, 80, 92, 104, 116].map((x) => {
         const a = p(x, FONDO, 1.5), b = p(x, FONDO, x >= CORTE ? 18 : 9.5);
-        return <line key={`c${x}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#a29784" strokeWidth="0.55" />;
+        return <line key={`c${x}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#8492a5" strokeWidth="0.55" />;
       })}
 
       <Gente x={100} y={22} /><Gente x={112} y={52} /><Gente x={90} y={70} />
       <Gente x={CORTE - 3} y={26} z={H1} o={0.55} /><Gente x={CORTE - 3} y={54} z={H1} o={0.45} />
       <Gente x={56} y={FONDO - 6} o={0.5} />
 
-      <Cota a={p(ANCHO + 7, FONDO + 7, 0)} b={p(ANCHO + 7, FONDO + 7, H2)} txt={`${H2} FT`} c="#c4772b" dx={17} />
+      <Cota a={p(ANCHO + 7, FONDO + 7, 0)} b={p(ANCHO + 7, FONDO + 7, H2)} txt={`${H2} FT`} c="#d42f29" dx={17} />
       <Cota a={p(-13, FONDO + 13, 0)} b={p(-13, FONDO + 13, H1)} txt={`${H1} FT`} dx={-19} />
       <Cota a={p(0, FONDO + 17, 0)} b={p(ANCHO, FONDO + 17, 0)} txt={`≈ ${ANCHO} FT`} dy={12} />
       <Cota a={p(ANCHO + 18, 0, 0)} b={p(ANCHO + 18, FONDO, 0)} txt={`≈ ${FONDO} FT`} dy={12} />
@@ -221,32 +221,32 @@ export default function DibujoEdificio({ lang, giro }: { lang: Idioma; giro: Gir
                titulo={es ? "DOBLE ALTURA" : "DOUBLE HEIGHT"} dato={`${H2} ft`} />
 
       <g fontFamily="ui-monospace,monospace" letterSpacing="1.6">
-        <line x1={VB.x + 14} y1={VB.y + 26} x2={VB.x + 132} y2={VB.y + 26} stroke="#211c15" strokeWidth="0.8" />
-        <text x={VB.x + 14} y={VB.y + 40} fontSize="9.4" fill="#211c15">CLUB WYNWOOD</text>
-        <text x={VB.x + 14} y={VB.y + 52} fontSize="7.2" fill="#7d725f">
+        <line x1={VB.x + 14} y1={VB.y + 26} x2={VB.x + 132} y2={VB.y + 26} stroke="#0e1b2e" strokeWidth="0.8" />
+        <text x={VB.x + 14} y={VB.y + 40} fontSize="9.4" fill="#0e1b2e">CLUB WYNWOOD</text>
+        <text x={VB.x + 14} y={VB.y + 52} fontSize="7.2" fill="#5f6c80">
           {es ? "EL EDIFICIO · NIVELES 01 Y 02" : "THE BUILDING · LEVELS 01 AND 02"}
         </text>
-        <text x={VB.x + 14} y={VB.y + 63} fontSize="7.2" fill="#7d725f">
+        <text x={VB.x + 14} y={VB.y + 63} fontSize="7.2" fill="#5f6c80">
           {es ? "LÁMINA 05 · SIN ESCALA" : "PLATE 05 · NOT TO SCALE"}
         </text>
       </g>
 
       <g transform={`translate(${VB.x + 14},${VB.y + VB.h - 26})`}>
-        <text x="0" y="-7" fontFamily="ui-monospace,monospace" fontSize="7" letterSpacing="1.4" fill="#7d725f">
+        <text x="0" y="-7" fontFamily="ui-monospace,monospace" fontSize="7" letterSpacing="1.4" fill="#5f6c80">
           {es ? "ESCALA GRÁFICA" : "GRAPHIC SCALE"}
         </text>
         {[0, 1, 2].map((i) => (
           <rect key={i} x={i * 26} y="0" width="26" height="4.4"
-                fill={i % 2 ? "#f8f3ea" : "#211c15"} stroke="#211c15" strokeWidth="0.45" />
+                fill={i % 2 ? "#f0f3f7" : "#0e1b2e"} stroke="#0e1b2e" strokeWidth="0.45" />
         ))}
-        <text x="0" y="14" fontFamily="ui-monospace,monospace" fontSize="6.6" fill="#7d725f">0</text>
-        <text x="66" y="14" fontFamily="ui-monospace,monospace" fontSize="6.6" fill="#7d725f">45 FT</text>
+        <text x="0" y="14" fontFamily="ui-monospace,monospace" fontSize="6.6" fill="#5f6c80">0</text>
+        <text x="66" y="14" fontFamily="ui-monospace,monospace" fontSize="6.6" fill="#5f6c80">45 FT</text>
       </g>
 
       {/* El norte gira con el dibujo: si no, mentiría en tres de las cuatro vistas. */}
       <g transform={`translate(${VB.x + VB.w - 34},${VB.y + 34}) rotate(${giro * 90})`}>
-        <path d="M0,18 L0,-12 M-3.6,-5 L0,-13 L3.6,-5" fill="none" stroke="#211c15" strokeWidth="0.95" />
-        <text x="-2.7" y="30" fontFamily="ui-monospace,monospace" fontSize="8.4" fill="#7d725f"
+        <path d="M0,18 L0,-12 M-3.6,-5 L0,-13 L3.6,-5" fill="none" stroke="#0e1b2e" strokeWidth="0.95" />
+        <text x="-2.7" y="30" fontFamily="ui-monospace,monospace" fontSize="8.4" fill="#5f6c80"
               transform={`rotate(${-giro * 90} -2.7 30)`}>N</text>
       </g>
     </svg>

@@ -49,8 +49,7 @@ export default function Giro({ lang }: { lang: Idioma }) {
                         padding: "8px 15px",
                         background: activa ? "var(--tinta)" : "transparent",
                         color: activa ? "var(--papel)" : "var(--texto)",
-                        fontFamily: "var(--mono)", fontSize: 10, letterSpacing: ".16em",
-                        textTransform: "uppercase",
+                        fontSize: 15, fontWeight: 500,
                         borderRight: vi.giro < 3 ? "1px solid var(--regla)" : 0,
                       }}>
                 {/* Rótulo corto: NE, SE, SO, NO. El nombre completo va en title. */}

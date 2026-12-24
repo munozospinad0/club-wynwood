@@ -144,14 +144,11 @@ export function GET() {
       FAQ.flatMap((f) => [`Q: ${f.q.en}`, `A: ${f.a.en}`, ""])),
 
     /**
-     * EL RECORRIDO GUIADO, EN TEXTO. Son las ocho preguntas que hace un
-     * productor antes de montar algo aquí, con la respuesta que da el sitio en
-     * voz. Sale de la misma transcripción que enseña la portada.
+     * LAS OCHO PREGUNTAS que hace un productor antes de montar algo aquí, con su
+     * respuesta (lib/recorrido.ts).
      */
-    bloque("Guided tour transcript: a producer's eight questions, answered",
-      // La voz grabada todavía dice «we reply within twenty-four business hours»; aquí no se repite esa promesa.
-      CAPITULOS.flatMap((c) => [`${c.pregunta.en}:`,
-        transcripcion(c, "en").replace(/We reply within twenty-four business hours, and if/gi, "If"), ""])),
+    bloque("A producer's eight questions, answered",
+      CAPITULOS.flatMap((c) => [`${c.pregunta.en}:`, transcripcion(c, "en"), ""])),
 
     `## Pages\n${enlaces("en").join("\n")}\n`,
 

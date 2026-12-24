@@ -1,4 +1,4 @@
-import Formulario from "@/components/Formulario";
+import Boleto from "@/components/Boleto";
 import type { Idioma } from "@/lib/i18n";
 
 /**
@@ -34,25 +34,21 @@ export default function Cierre({ lang, tema, tipo }: { lang: Idioma; tema?: stri
   const es = lang === "es";
 
   return (
-    <section id="disponibilidad" style={{ background: "var(--papel-2)", borderTop: "1px solid var(--regla)" }}>
-      <div className="reja" style={{ paddingBlock: 76 }}>
-        <div className="ojo" style={{ marginBottom: 22 }}>
-          {es ? "Solicitar disponibilidad" : "Request availability"}
+    <section id="disponibilidad" className="po-pedir">
+      <div className="reja">
+        <div className="po-pedir-cab">
+          <h2>
+            {tema
+              ? es ? <>¿Tienes fecha para {tema}?</> : <>Have a date for {tema}?</>
+              : es ? "Cuéntanos tu evento." : "Tell us about your event."}
+          </h2>
+          <p>
+            {es
+              ? "Con la fecha y el número de invitados, el equipo revisa la disponibilidad y te escribe con un presupuesto. Sin compromiso."
+              : "Send us your date and guest count; our team checks availability and gets back to you with a quote. No commitment."}
+          </p>
         </div>
-
-        <h2 style={{ marginBottom: 18, maxWidth: "18ch" }}>
-          {tema
-            ? es ? <>¿Tienes fecha para {tema}?</> : <>Have a date for {tema}?</>
-            : es ? "Cuéntanos tu evento." : "Tell us about your event."}
-        </h2>
-
-        <p className="respuesta" style={{ color: "var(--texto)", marginBottom: 34, maxWidth: "54ch" }}>
-          {es
-            ? "Con la fecha y el número de invitados, el equipo revisa la disponibilidad y te escribe con un presupuesto. Sin compromiso."
-            : "Send us your date and guest count; our team checks availability and gets back to you with a quote. No commitment."}
-        </p>
-
-        <Formulario lang={lang} tipoInicial={tipo} />
+        <Boleto lang={lang} tipoInicial={tipo} />
       </div>
     </section>
   );

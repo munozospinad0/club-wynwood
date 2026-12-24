@@ -30,7 +30,6 @@ import { Cerrar, FlechaDer, FlechaIzq } from "./Iconos";
 
 const T = {
   es: {
-    titulo: "Recorre el lugar por zonas.",
     intro: "Fotos de noviembre de 2026, vacío y de día, más algunos montajes de producciones anteriores. Toca una para verla a pantalla completa.",
     aria: "Galería de fotografías del recinto",
     filtro: "Zona",
@@ -45,7 +44,6 @@ const T = {
     mas: "fotos más",
   },
   en: {
-    titulo: "Walk the venue, area by area.",
     intro: "Photos from November 2026, empty and in daylight, plus a few setups from previous productions. Tap any photo to see it full screen.",
     aria: "Photo gallery of the venue",
     filtro: "Area",
@@ -128,25 +126,23 @@ export default function Galeria({ lang }: { lang: Idioma }) {
   };
 
   return (
-    <section id="fotos" aria-label={t.aria} style={{ borderBottom: "1px solid var(--regla)", background: "var(--papel-2)" }}>
-      <div className="reja" style={{ paddingBlock: "76px 0" }}>
+    <div id="fotos" role="region" aria-label={t.aria} className="gal-caja">
+      <div className="reja">
         <div className="gal-cab">
-          <h2>{t.titulo}</h2>
+          <div className="gal-zonas" role="group" aria-label={t.filtro}>
+            <button type="button" aria-pressed={zona === null} onClick={() => elegirZona(null)}>
+              {t.todas} <span>{GALERIA.length}</span>
+            </button>
+            {zonas.map((z) => (
+              <button key={z.clave} type="button" aria-pressed={zona === z.clave} onClick={() => elegirZona(z.clave)}>
+                {lang === "es" ? z.es : z.en} <span>{GALERIA.filter((f) => f.zona === z.clave).length}</span>
+              </button>
+            ))}
+          </div>
           <div className="gal-flechas">
             <button type="button" onClick={() => correr(-1)} disabled={tope.inicio} aria-label={t.anterior}><FlechaIzq /></button>
             <button type="button" onClick={() => correr(1)} disabled={tope.fin} aria-label={t.siguiente}><FlechaDer /></button>
           </div>
-        </div>
-
-        <div className="gal-zonas" role="group" aria-label={t.filtro}>
-          <button type="button" aria-pressed={zona === null} onClick={() => elegirZona(null)}>
-            {t.todas} <span>{GALERIA.length}</span>
-          </button>
-          {zonas.map((z) => (
-            <button key={z.clave} type="button" aria-pressed={zona === z.clave} onClick={() => elegirZona(z.clave)}>
-              {lang === "es" ? z.es : z.en} <span>{GALERIA.filter((f) => f.zona === z.clave).length}</span>
-            </button>
-          ))}
         </div>
       </div>
 
@@ -171,8 +167,8 @@ export default function Galeria({ lang }: { lang: Idioma }) {
         )}
       </ul>
 
-      <div className="reja" style={{ paddingBlock: "18px 76px" }}>
-        <p style={{ margin: 0, maxWidth: "60ch", fontSize: 15, color: "var(--texto)" }}>{t.intro}</p>
+      <div className="reja">
+        <p className="gal-nota">{t.intro}</p>
 
         <dialog
           ref={dialogo}
@@ -222,6 +218,6 @@ export default function Galeria({ lang }: { lang: Idioma }) {
           )}
         </dialog>
       </div>
-    </section>
+    </div>
   );
 }

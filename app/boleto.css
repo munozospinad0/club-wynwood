@@ -1,0 +1,48 @@
+/* PEDIR LA FECHA: el boleto sobre el atardecer (components/Boleto.tsx). Lo usan la portada y el cierre de las interiores. */
+.po-pedir { position: relative; color: #fff; padding-block: 112px 128px; background: linear-gradient(180deg, #0e1b2e 0%, #243560 30%, #5b3a78 62%, #c0606c 88%, #f28c78 100%); }
+.po-pedir-cab { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 72px; align-items: end; padding-bottom: 48px; }
+.po-pedir h2 { font-size: clamp(44px, 6vw, 100px); line-height: .96; }
+.po-pedir-cab p { margin: 0 0 10px; font-size: 18px; line-height: 1.55; max-width: 44ch; color: #e6ebf4; }
+
+.bo { --muesca: 17px; display: grid; grid-template-columns: minmax(0, 1fr) 372px; color: var(--tinta); filter: drop-shadow(0 34px 50px rgba(14, 17, 40, .38)); }
+.bo-cuerpo, .bo-talon { background: #fdfdfb; }
+.bo-cuerpo { padding: 44px 48px 46px; border-radius: 26px 0 0 26px;
+  -webkit-mask: radial-gradient(circle var(--muesca) at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--muesca) at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat;
+  mask: radial-gradient(circle var(--muesca) at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--muesca) at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
+.bo-talon { position: relative; display: flex; flex-direction: column; padding: 34px 34px 38px 40px; border-radius: 0 26px 26px 0;
+  background: linear-gradient(180deg, #fdfdfb, #f3f4f3);
+  -webkit-mask: radial-gradient(circle var(--muesca) at 0 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--muesca) at 0 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat;
+  mask: radial-gradient(circle var(--muesca) at 0 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--muesca) at 0 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
+.bo-talon::before { content: ""; position: absolute; left: -1px; top: 26px; bottom: 26px; width: 2px; background: repeating-linear-gradient(180deg, #b9c2d0 0 7px, #0000 7px 14px); }
+.bo-talon .marca { padding-left: 0; background: none; }
+.bo-talon .titular { margin: 26px 0 auto; font-size: 46px; line-height: .98; color: var(--rojo); }
+.bo-talon dl { margin: 30px 0 0; display: grid; gap: 16px; }
+.bo-talon dl div { border-bottom: 1.5px solid #c9d0db; padding-bottom: 6px; min-height: 52px; transition: border-color .4s; }
+.bo-talon dl .llena { border-color: var(--tinta); }
+.bo-talon dt { font-size: 13.5px; color: var(--texto); }
+.bo-talon dd { margin: 2px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bo-talon .llena dd { animation: bo-escribe .5s var(--ease-out); }
+@keyframes bo-escribe { from { clip-path: inset(0 100% 0 0); opacity: .2; } to { clip-path: inset(0); } }
+
+@media (max-width: 980px) {
+  .po-pedir-cab { grid-template-columns: 1fr; gap: 18px; padding-bottom: 34px; }
+  .po-pedir { padding-block: 76px 84px; }
+  .bo { grid-template-columns: 1fr; }
+  .bo-talon { order: -1; padding: 22px 24px 24px; border-radius: 22px 22px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: center;
+    -webkit-mask: radial-gradient(circle var(--muesca) at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--muesca) at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+    mask: radial-gradient(circle var(--muesca) at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--muesca) at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+  .bo-talon::before { left: 24px; right: 24px; top: auto; bottom: -1px; width: auto; height: 2px; background: repeating-linear-gradient(90deg, #b9c2d0 0 7px, #0000 7px 14px); }
+  .bo-talon .titular { margin: 0; font-size: 27px; justify-self: end; text-align: right; }
+  .bo-talon dl { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-top: 12px; }
+  .bo-talon dl div { min-height: 44px; }
+  .bo-talon dl div:last-child { display: none; }
+  .bo-talon dl div:first-child { grid-column: 1 / -1; }
+  .bo-talon dd { font-size: 17px; }
+  .bo-cuerpo { padding: 32px 22px 30px; border-radius: 0 0 22px 22px;
+    -webkit-mask: radial-gradient(circle var(--muesca) at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--muesca) at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+    mask: radial-gradient(circle var(--muesca) at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--muesca) at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+}
+@media (max-width: 560px) {
+  .po-pedir .reja { padding-inline: 14px; }
+  .po-pedir-cab { padding-inline: 8px; }
+}

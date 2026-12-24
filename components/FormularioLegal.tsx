@@ -115,8 +115,7 @@ export default function FormularioLegal({ lang }: { lang: Idioma }) {
     background: "var(--papel)", font: "inherit", fontSize: 15, color: "var(--tinta-2)",
   };
   const etiqueta: React.CSSProperties = {
-    display: "block", fontFamily: "var(--mono)", fontSize: 10,
-    letterSpacing: ".2em", textTransform: "uppercase", color: "var(--texto)",
+    display: "block", fontSize: 15, fontWeight: 500, color: "var(--texto)",
     paddingBottom: 8,
   };
 
@@ -182,7 +181,7 @@ export default function FormularioLegal({ lang }: { lang: Idioma }) {
       </button>
 
       {estado === "error" && (
-        <p role="alert" style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--ocre)" }}>
+        <p role="alert" style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--acento)" }}>
           {es
             ? "No se pudo enviar. Escribe directamente a "
             : "It could not be sent. Write directly to "}

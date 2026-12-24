@@ -32,18 +32,7 @@ export default function SelectorIdioma({ lang }: { lang: Idioma }) {
       href={destino}
       hrefLang={otro}
       aria-label={otro === "en" ? "Switch to English" : "Cambiar a español"}
-      style={{
-        border: "1px solid var(--regla-osc)",
-        color: "var(--papel)",
-        height: 30,
-        display: "inline-flex",
-        alignItems: "center",
-        padding: "0 12px",
-        fontFamily: "var(--mono)",
-        fontSize: 10,
-        letterSpacing: ".2em",
-        textDecoration: "none",
-      }}
+      className="cab-idioma"
     >
       {otro.toUpperCase()}
     </a>

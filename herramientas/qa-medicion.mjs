@@ -21,10 +21,9 @@
  *  2. Ninguno de los eventos del contrato se quedó sin usar en el código.
  *     Declarado y nunca disparado es lo mismo que no existir.
  *
- *  3. Los tres eventos de las láminas los dispara `LaminaRecinto.tsx` desde
- *     código propio. Antes vivían envueltos sobre un runtime generado que se
- *     regeneraba y perdía los enganches sin avisar; ese runtime se retiró el
- *     2-sep-2026 junto con las cuatro subláminas que nadie entendía.
+ *  3. Los tres eventos del recorrido los dispara `components/maqueta/Maqueta.tsx`:
+ *     `view_plate` por slide, `select_zone` al saltar a uno y `toggle_layer` al
+ *     abrir la foto real.
  */
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -39,7 +38,7 @@ const EVENTOS = [
   "generate_lead", "lead_qualified", "lead_unqualified", "contact_click",
 ];
 
-/** Lo que la lámina del recinto tiene que seguir midiendo. */
+/** Lo que el recorrido tiene que seguir midiendo. */
 const LAMINA = ["view_plate", "select_zone", "toggle_layer"];
 
 let fallos = 0;
@@ -73,11 +72,11 @@ for (const ev of EVENTOS) {
   else mal(`${ev} — declarado pero nunca disparado`);
 }
 
-console.log("\nLa lámina del recinto mide sus tres eventos\n");
-const recinto = readFileSync(join(RAIZ, "components/LaminaRecinto.tsx"), "utf8");
+console.log("\nLa maqueta 3D mide sus tres eventos\n");
+const recinto = readFileSync(join(RAIZ, "components/maqueta/Maqueta.tsx"), "utf8");
 for (const ev of LAMINA) {
   if (recinto.includes(`ev("${ev}"`)) ok(ev);
-  else mal(`${ev} — LaminaRecinto.tsx ya no lo dispara`);
+  else mal(`${ev} — la maqueta ya no lo dispara`);
 }
 
 console.log(

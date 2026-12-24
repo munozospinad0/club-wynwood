@@ -39,7 +39,7 @@ export type EventoSitio =
   | "lead_unqualified"  // si no califica — sirve para EXCLUIR, no para optimizar
   | "contact_click"     // clic en teléfono, correo o mapa
   /**
-   * EL RECORRIDO NARRADO, medido como GA4 mide un vídeo. Los tres nombres y sus
+   * EL RECORRIDO 3D (hasta el 23-dic, narrado), medido como GA4 mide un vídeo. Los tres nombres y sus
    * parámetros (`video_title`, `video_percent`, `video_current_time`,
    * `video_duration`, `video_provider`, `video_url`) son los de la medición
    * mejorada de GA4: aparecen en sus informes de vídeo sin crear dimensiones.

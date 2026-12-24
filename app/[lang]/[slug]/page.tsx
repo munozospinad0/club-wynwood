@@ -1,3 +1,4 @@
+import { Flecha } from "@/components/Iconos";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Cierre from "@/components/Cierre";
@@ -138,7 +139,7 @@ export default async function PaginaInterior(
                 : "The questions we hear most, answered with what we know today. Anything not yet measured says so, and is reviewed with you at the site visit."}
             </p>
             <a href="#disponibilidad" className="boton" style={{ marginTop: 8 }}>
-              {es ? "Consultar mi fecha" : "Check my date"} <span aria-hidden>→</span>
+              {es ? "Consultar mi fecha" : "Check my date"}<Flecha />
             </a>
           </div>
           <figure className="int-heroe">
@@ -254,7 +255,7 @@ export default async function PaginaInterior(
               (/en/company-holiday-party) y tuvo que bajar cuatro pantallas para
               encontrar dónde pedir fecha. El botón va donde ya decidió leer. */}
           <a href="#disponibilidad" className="boton" style={{ marginTop: 8 }}>
-            {es ? "Consultar mi fecha" : "Check my date"} <span aria-hidden>→</span>
+            {es ? "Consultar mi fecha" : "Check my date"}<Flecha />
           </a>
         </div>
         {heroe && (
@@ -320,7 +321,7 @@ export default async function PaginaInterior(
           {p.cifras.map((c) => (
             <div key={c.etiqueta.es} style={{ flex: "1 1 200px", padding: "26px 24px", borderRight: "1px solid var(--regla)" }}>
               <div className="ojo" style={{ paddingBottom: 12 }}>{c.etiqueta[lang]}</div>
-              <div className="int-cifra" style={{ fontFamily: "var(--display)", fontWeight: 600, fontSize: 34, lineHeight: 1, letterSpacing: "-.02em" }}>
+              <div className="int-cifra" style={{ fontWeight: 600, fontSize: 38, lineHeight: 1, letterSpacing: "-.035em" }}>
                 {typeof c.valor === "string" ? c.valor : c.valor[lang]}
               </div>
             </div>
@@ -408,7 +409,7 @@ function Entorno({ lang, foto }: { lang: Idioma; foto: FotoPagina }) {
               ? "Quién vive y quién gasta alrededor del predio."
               : "Who lives and spends money around the venue."}
           </h2>
-          <p style={{ margin: "0 0 28px", fontSize: 15, lineHeight: 1.68, color: "#4a4335", maxWidth: "62ch" }}>
+          <p style={{ margin: "0 0 28px", fontSize: 15, lineHeight: 1.68, color: "var(--texto)", maxWidth: "62ch" }}>
             {/* «área inmediata» decía más de lo que dice la fuente: el flyer da un radio de 2 millas. */}
             {es
               ? "Wynwood no es solo un barrio de murales: es un distrito de bares, galerías y tiendas con público propio todo el año. Estas son las cifras de un radio de 2 millas alrededor del predio, las mismas con las que se comercializa el inmueble."
@@ -417,7 +418,7 @@ function Entorno({ lang, foto }: { lang: Idioma; foto: FotoPagina }) {
           <div className="int-entorno-cifras">
             {ENTORNO.datos.map((d) => (
               <div key={d.clave}>
-                <div style={{ fontFamily: "var(--display)", fontWeight: 600, fontSize: 27, lineHeight: 1.1, letterSpacing: "-.02em" }}>
+                <div style={{ fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: "-.035em" }}>
                   {es ? d.valorEs : d.valorEn}
                 </div>
                 <div className="ojo" style={{ paddingTop: 8 }}>{es ? d.es : d.en}</div>
@@ -611,7 +612,7 @@ function Seguir({ lang, actual }: { lang: Idioma; actual: ClaveRuta }) {
                   )}
                 </div>
                 <span className="int-tarjeta-t">
-                  {o.h1[lang]} <span aria-hidden style={{ color: "var(--ocre)" }}>→</span>
+                  {o.h1[lang]}<Flecha />
                 </span>
               </a>
             );
@@ -619,7 +620,7 @@ function Seguir({ lang, actual }: { lang: Idioma; actual: ClaveRuta }) {
         </div>
         {actual !== "faq" && (
           <a href={href("faq", lang)} className="int-faq">
-            {es ? "Preguntas frecuentes" : "Frequently asked questions"} <span aria-hidden style={{ color: "var(--ocre)" }}>→</span>
+            {es ? "Preguntas frecuentes" : "Frequently asked questions"}<Flecha />
           </a>
         )}
       </div>

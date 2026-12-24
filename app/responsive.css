@@ -1,56 +1,24 @@
-/*
- * Comportamiento responsive.
- *
- * Daniel: "en teléfono, móvil no se ve todo bien" · "ajusta para que se vea bien
- * en ambos lados".
- *
- * Los tres problemas reales en móvil, en orden de gravedad:
- *   1. La portada es una reja de dos columnas fijas. En 390 px cada columna
- *      queda a 195 px y el titular se rompe letra a letra.
- *   2. Un SVG de ancho fijo dentro de una reja con barra lateral. Sin acotarlo,
- *      empuja el ancho de la página y aparece scroll horizontal — el error de
- *      maquetación más común y el más molesto en móvil.
- *   3. La nav lleva 5 enlaces más el selector de idioma más el botón. En 390 px
- *      no caben y se apilan encima del logo.
- *
- * La lámina del recinto (app/lamina.css) trae su propio comportamiento: el
- * dibujo escala con la anchura y los rótulos pasan a números.
- */
+/* Comportamiento en pantallas chicas: cabecera, pie, rejas y la barra fija del teléfono. */
 
-/* ---------- NAV ---------- */
-@media (max-width: 1080px) {
-  nav .reja { height: auto !important; padding-block: 12px; flex-wrap: wrap; }
-}
-@media (max-width: 720px) {
-  /* Los enlaces de sección se ocultan: en móvil el visitante hace scroll, no
-     navega por menú. Se conservan logo, idioma y la única acción que importa. */
-  nav .reja > div:nth-child(2) { display: none !important; }
-  nav .reja { justify-content: space-between; gap: 10px; }
-  .boton { padding: 12px 14px; font-size: 10px; letter-spacing: 0.12em; }
-}
-@media (max-width: 460px) {
-  /* A 390 px "Solicitar disponibilidad" no cabe y se salía por la derecha.
-     Se acorta a "Disponibilidad": el destino es el mismo y el botón entra. */
-  nav .boton { font-size: 0; padding: 12px 14px; }
-  nav .boton::after {
-    content: "Disponibilidad";
-    font-size: 10px;
-    letter-spacing: 0.12em;
-  }
-  html[data-lang="en"] nav .boton::after { content: "Availability"; }
-  nav .reja { padding-inline: 16px; }
-}
-
-/* ---------- PIE ---------- */
-@media (max-width: 720px) {
-  /* Una columna eran dos pantallas y media de enlaces. */
-  footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 28px 20px !important; }
-  footer nav > div:first-child { grid-column: 1 / -1; }
+/* ---------- CABECERA Y PIE ---------- */
+@media (max-width: 1080px) { .cab-enlaces { display: none; } }
+@media (max-width: 760px) {
+  :root { --barra: 62px; }
+  .cab-in { padding-inline: 12px; gap: 10px; }
+  .cab .largo { display: none; }
+  .cab .corto { display: inline; }
+  .cab .boton { padding-inline: 18px; }
+  .marca { height: 44px; padding: 4px 13px 4px 6px; gap: 9px; border-radius: 12px; }
+  .marca img { height: 34px; }
+  .marca span { font-size: 14.5px; }
+  .marca small { font-size: 11.5px; }
+  .pie-mapa { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px; padding-block: 52px 32px; }
+  .pie-mapa > div:first-child { grid-column: 1 / -1; }
 }
 
 /* ---------- REJAS DE CONTENIDO ---------- */
 @media (max-width: 720px) {
-  .reja { padding-inline: 24px; }
+  .reja { padding-inline: 22px; }
   /* Las tablas de dos columnas (ficha, FAQ) se apilan: a 390 px una columna de
      etiqueta y otra de valor dejan tres palabras por línea. */
   section [style*="grid-template-columns: 112px"],
@@ -62,8 +30,8 @@
     grid-template-columns: 1fr !important;
     gap: 12px !important;
   }
-  h1 { font-size: clamp(34px, 9vw, 52px); }
-  h2 { font-size: clamp(24px, 6.4vw, 36px); }
+  h1 { font-size: clamp(44px, 12vw, 68px); }
+  h2 { font-size: clamp(36px, 9.6vw, 56px); }
 }
 
 /* ---------- CIFRAS DE LAS INTERIORES ---------- */
@@ -92,7 +60,7 @@
 /* ---------- RED DE SEGURIDAD ---------- */
 /* Nada puede desbordar horizontalmente. Si algo se escapa, que se corte antes
    de que la página entera se pueda arrastrar. */
-html, body { max-width: 100%; overflow-x: hidden; }
+html, body { max-width: 100%; overflow-x: clip; }
 img, svg, video, table { max-width: 100%; }
 
 /* ---------- LÁMINA 05 · EL EDIFICIO ---------- */
@@ -120,8 +88,8 @@ img, svg, video, table { max-width: 100%; }
     bottom: 0;
     z-index: 40;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    background: var(--papel);
-    border-top: 1px solid var(--regla);
+    background: linear-gradient(0deg, rgba(11, 21, 37, .72), rgba(11, 21, 37, 0));
+    pointer-events: none;
     /* Sube desde abajo en vez de aparecer de golpe. Se animan transform y
        opacity, que no obligan al navegador a recalcular la página. */
     transform: translateY(110%);
@@ -138,31 +106,14 @@ img, svg, video, table { max-width: 100%; }
   }
 
   .barra-fija__boton {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 52px;
-    padding: 0 20px;
-    background: var(--ocre);
-    color: var(--papel);
-    text-decoration: none;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
+    display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 999px; pointer-events: auto;
+    background: var(--rojo); color: #fff; font-size: 17.5px; font-weight: 600; text-decoration: none; box-shadow: 0 10px 28px rgba(14, 27, 46, .34);
   }
-
-  .barra-fija__boton:active { filter: brightness(.92); }
-
-  .barra-fija__nota {
-    margin: 6px 0 0;
-    text-align: center;
-    font-size: 12px;
-    color: var(--texto);
-  }
+  .barra-fija__boton:active { transform: scale(.98); }
+  .barra-fija__nota { display: none; }
 
   /* Que la barra no tape el final de la página al llegar abajo del todo. */
-  body { padding-bottom: 84px; }
+  .pie { padding-bottom: 76px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

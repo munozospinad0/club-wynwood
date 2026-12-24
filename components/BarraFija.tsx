@@ -65,10 +65,10 @@ export default function BarraFija({ lang }: { lang: Idioma }) {
     const apartan = new Set<Element>();
     const pintar = () => setVisible(pasoElInicio && !formularioALaVista && apartan.size === 0);
 
-    // Centinela invisible a una pantalla de altura: al dejarlo atrás, aparece.
+    // Centinela invisible: al dejarlo atrás, aparece. A 70 vh y no a 100: el segundo slide encaja justo en 100 y ahí también hace falta.
     const centinela = document.createElement("div");
     centinela.setAttribute("aria-hidden", "true");
-    centinela.style.cssText = "position:absolute;top:0;left:0;width:1px;height:100vh;pointer-events:none";
+    centinela.style.cssText = "position:absolute;top:0;left:0;width:1px;height:70vh;pointer-events:none";
     document.body.appendChild(centinela);
 
     const oInicio = new IntersectionObserver(([e]) => {

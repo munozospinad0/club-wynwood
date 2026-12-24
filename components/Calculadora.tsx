@@ -1,5 +1,6 @@
 "use client";
 
+import { Flecha } from "@/components/Iconos";
 import { useState } from "react";
 import type { Idioma } from "@/lib/i18n";
 
@@ -67,8 +68,7 @@ export default function Calculadora({ lang }: { lang: Idioma }) {
     background: "var(--papel)", font: "inherit", fontSize: 15, width: "100%",
   };
   const etq: React.CSSProperties = {
-    display: "block", fontFamily: "var(--mono)", fontSize: 10,
-    letterSpacing: ".2em", textTransform: "uppercase", color: "var(--texto)",
+    display: "block", fontSize: 15, fontWeight: 500, color: "var(--texto)",
     paddingBottom: 8,
   };
 
@@ -104,7 +104,7 @@ export default function Calculadora({ lang }: { lang: Idioma }) {
         <div className="ojo" style={{ paddingBottom: 12 }}>
           {es ? "Necesitas aproximadamente" : "You need approximately"}
         </div>
-        <div style={{ fontFamily: "var(--display)", fontWeight: 600, fontSize: 42,
+        <div style={{ fontWeight: 600, fontSize: 44,
                       lineHeight: 1, letterSpacing: "-.02em", paddingBottom: 6 }}>
           {necesita.toLocaleString(es ? "es-ES" : "en-US")} {es ? "ft²" : "sq ft"}
         </div>
@@ -115,7 +115,7 @@ export default function Calculadora({ lang }: { lang: Idioma }) {
         </p>
 
         {superaTecho ? (
-          <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--ocre)" }}>
+          <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--acento)" }}>
             {es
               ? `El aforo declarado del recinto para este formato es de ~${TECHO[formato]} personas, así que ${invitados} no entran aunque la superficie diera. Escríbenos igualmente: a veces el montaje se puede replantear.`
               : `The venue's stated capacity for this format is ~${TECHO[formato]}, so ${invitados} does not fit even if the surface allowed it. Write to us anyway: sometimes the layout can be rethought.`}
@@ -160,7 +160,7 @@ export default function Calculadora({ lang }: { lang: Idioma }) {
         )}
 
         <a href="#disponibilidad" className="boton" style={{ marginTop: 22 }}>
-          {es ? "Consultar esta fecha" : "Check this date"} <span aria-hidden>→</span>
+          {es ? "Consultar esta fecha" : "Check this date"}<Flecha />
         </a>
       </div>
     </div>

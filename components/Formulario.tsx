@@ -1,5 +1,6 @@
 "use client";
 
+import { Flecha } from "@/components/Iconos";
 import { useEffect, useRef, useState } from "react";
 import type { Idioma } from "@/lib/i18n";
 import { bandaInvitados, ev, horizonteFecha } from "@/lib/medicion";
@@ -615,7 +616,7 @@ export default function Formulario({ lang, idPrefijo, invitadosInicial, tipoInic
         {/* Con `key`, React no recicla el botón: si «Siguiente» se volviera «enviar» en el mismo clic, saldría solo. */}
         {paso < 3 ? (
           <button key="sigue" type="button" className="boton" onClick={() => irA(paso + 1)}>
-            {es ? "Siguiente" : "Next"} <span aria-hidden>→</span>
+            {es ? "Siguiente" : "Next"}<Flecha />
           </button>
         ) : (
           <button key="envia" className="boton" type="submit" disabled={estado === "enviando"}>

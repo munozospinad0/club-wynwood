@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import "../responsive.css";
-import "../lamina.css";
 import "../formulario.css";
+import "../boleto.css";
+import "../galeria.css";
 import { BASE, BCP47, IDIOMAS, INDEXABLE, alternativas, asIdioma, href } from "@/lib/i18n";
 const asIdioma_ = (p: { lang: string }) => ({ lang: asIdioma(p.lang) });
 import { VENUE } from "@/lib/venue";
@@ -147,6 +148,7 @@ const META_DOMINIO = (process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION ?? "").tr
  */
 const fraunces = Fraunces({
   subsets: ["latin"],
+  style: "italic",
   axes: ["SOFT", "WONK", "opsz"],
   variable: "--f-display",
   display: "swap",
@@ -239,43 +241,17 @@ export default async function Layout(
           {es ? "Saltar al contenido" : "Skip to content"}
         </a>
 
-        <nav
-          style={{
-            position: "sticky", top: 0, zIndex: 50, background: "var(--tinta)",
-            borderBottom: "1px solid var(--regla-osc)",
-          }}
-        >
-          <div
-            className="reja"
-            style={{
-              display: "flex", alignItems: "center", justifyContent: "space-between",
-              gap: 24, height: 64, color: "var(--papel)",
-            }}
-          >
-            <a href={href("home", lang)} style={{ textDecoration: "none", color: "var(--papel)" }} aria-label="Club Wynwood">
-              <Marca />
-            </a>
-
-            <div style={{ display: "flex", gap: 22, alignItems: "center", flexWrap: "wrap" }}>
-              {NAV.map((n) => (
-                <a
-                  key={n.clave}
-                  href={href(n.clave, lang)}
-                  style={{ textDecoration: "none", fontSize: 14, color: "var(--papel)" }}
-                >
-                  {es ? n.es : n.en}
-                </a>
-              ))}
+        <nav className="cab" aria-label={es ? "Principal" : "Main"}>
+          <div className="cab-in">
+            <Marca href={href("home", lang)} etiqueta="Club Wynwood" />
+            <div className="cab-enlaces">
+              {NAV.map((n) => <a key={n.clave} href={href(n.clave, lang)}>{es ? n.es : n.en}</a>)}
             </div>
-
-            <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+            <div className="cab-lado">
               <SelectorIdioma lang={lang} />
-              <a
-                href={`${href("home", lang)}#disponibilidad`}
-                className="boton"
-                style={{ background: "var(--papel-2)", color: "var(--tinta)" }}
-              >
-                {es ? "Solicitar disponibilidad" : "Request availability"}
+              <a href={`${href("home", lang)}#disponibilidad`} className="boton">
+                <span className="largo">{es ? "Consultar mi fecha" : "Check my date"}</span>
+                <span className="corto">{es ? "Mi fecha" : "My date"}</span>
               </a>
             </div>
           </div>
@@ -290,66 +266,39 @@ export default async function Layout(
           prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/*#*" } }] }, eagerness: "moderate" }],
         }) }} />
 
-        <footer style={{ background: "var(--tinta)", color: "var(--texto-3)", marginTop: 0 }}>
-          <div className="reja" style={{ paddingBlock: "52px 22px" }}>
-            <nav
-              aria-label={es ? "Todas las páginas" : "All pages"}
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                gap: "32px 40px",
-                paddingBottom: 40,
-                borderBottom: "1px solid var(--regla-osc)",
-              }}
-            >
+        <footer className="pie">
+          <div className="reja">
+            <nav className="pie-mapa" aria-label={es ? "Todas las páginas" : "All pages"}>
               <div>
-                <div style={{ color: "var(--papel)", paddingBottom: 14 }}>
-                  <Marca />
-                </div>
-                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: "var(--texto-3)", maxWidth: "30ch" }}>
-                  {es ? VENUE.descriptorEs : VENUE.descriptorEn}.{" "}
+                <Marca />
+                <p>
                   {es
-                    ? "Se alquila el exterior: jardín y estructura techada. Tú traes la producción."
-                    : "You rent the outdoor space — the Garden and the covered Pavilion — and bring your own production."}
+                    ? "Se alquila el exterior: el Jardín y el Pabellón techado. Tú traes la producción."
+                    : "You rent the outdoor space, the Garden and the covered Pavilion, and bring your own production."}
                 </p>
-                <p style={{ margin: "16px 0 0", fontSize: 14, lineHeight: 1.7 }}>
+                <p>
                   {VENUE.direccion.calle}<br />
                   {VENUE.direccion.ciudad}, {VENUE.direccion.region} {VENUE.direccion.cp}<br />
-                  <a href="tel:+17869423171" style={{ color: "var(--papel)", textDecoration: "none" }}>(786) 942-3171</a><br />
-                  <a href={`mailto:${VENUE.email}`} style={{ color: "var(--papel)", textDecoration: "none" }}>{VENUE.email}</a>
+                  <a href="tel:+17869423171">(786) 942-3171</a><br />
+                  <a href={`mailto:${VENUE.email}`}>{VENUE.email}</a>
                 </p>
               </div>
               {GRUPOS.map((g) => (
                 <div key={g.titulo}>
-                  <div className="ojo" style={{ color: "var(--texto-3)", paddingBottom: 14 }}>{g.titulo}</div>
-                  <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 9 }}>
+                  <h2>{g.titulo}</h2>
+                  <ul>
                     {g.claves.map((c) => (
-                      <li key={c}>
-                        <a href={href(c, lang)} style={{ color: "var(--papel)", textDecoration: "none", fontSize: 14 }}>
-                          {c === "faq" ? (es ? "Preguntas frecuentes" : "Frequently asked questions") : nombre(c)}
-                        </a>
-                      </li>
+                      <li key={c}><a href={href(c, lang)}>{c === "faq" ? (es ? "Preguntas frecuentes" : "Frequently asked questions") : nombre(c)}</a></li>
                     ))}
                   </ul>
                 </div>
               ))}
             </nav>
-            <div
-              style={{
-                display: "flex", justifyContent: "space-between", gap: 24, flexWrap: "wrap",
-                paddingTop: 22, fontFamily: "var(--mono)", fontSize: 10,
-                letterSpacing: ".14em", textTransform: "uppercase",
-              }}
-            >
-              <div>© {new Date().getFullYear()} Club Wynwood · Wynwood Arts District, Miami</div>
-              {/* El servicio legal de Sandra Clavijo vive en este dominio desde
-                  el sitio anterior. Va SOLO en el pie: en la navegación
-                  competiría con lo que el venue vende. */}
-              <div>
-                <a href={href("residencia", lang)} style={{ color: "var(--texto-3)" }}>
-                  {es ? "Residencia permanente · EB-5" : "Permanent residency · EB-5"}
-                </a>
-              </div>
+            <div className="pie-fin">
+              <span>© {new Date().getFullYear()} Club Wynwood · Wynwood Arts District, Miami</span>
+              {/* El servicio legal de Sandra Clavijo vive en este dominio desde el sitio anterior. Va SOLO en el pie: en la
+                  navegación competiría con lo que el venue vende. */}
+              <a href={href("residencia", lang)}>{es ? "Residencia permanente · EB-5" : "Permanent residency · EB-5"}</a>
             </div>
           </div>
         </footer>

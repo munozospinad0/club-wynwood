@@ -1,17 +1,10 @@
-/* ─────────────────────────────────────────────────────────────────────────
-   RECORRIDO A PIE (components/RecorridoAPie.tsx), 10-nov-2026.
+/* RECORRIDO A PIE (components/RecorridoAPie.tsx): la foto ocupa la pantalla y el texto, el plano y los mandos van encima.
+   En el teléfono la foto queda arriba y el texto debajo, sobre noche. */
 
-   La foto manda: ocupa todo el ancho y casi todo el alto de la pantalla, y
-   lo demás (texto del paso, plano, mandos) va encima, en placas de tinta con
-   filete de un píxel. Sin sombras, sin degradados, esquinas rectas.
-   En el móvil la foto queda arriba y el texto debajo, sobre tinta: encima de
-   una foto vertical recortada el texto taparía justo lo que se quiere ver.
-   ───────────────────────────────────────────────────────────────────────── */
-
-.ap { border-top: 1px solid var(--regla); background: var(--papel); }
-.ap-cabeza { padding-block: clamp(36px, 6vw, 64px) 22px; }
+.ap { background: var(--papel); }
+.ap-cabeza { padding-block: clamp(72px, 9vw, 120px) 36px; }
 .ap-cabeza h2 { margin: 6px 0 10px; max-width: 22ch; }
-.ap-intro { margin: 0; max-width: 56ch; color: var(--texto); font-size: 15px; line-height: 1.6; }
+.ap-intro { margin: 0; max-width: 56ch; color: var(--texto); font-size: 18px; line-height: 1.6; }
 
 .ap-escena {
   position: relative;
@@ -23,7 +16,7 @@
   outline: none;
   touch-action: pan-y;
 }
-.ap-escena:focus-visible { outline: 2px solid var(--ocre); outline-offset: -2px; }
+.ap-escena:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
 .ap-completa {
   position: fixed;
   inset: 0;
@@ -47,12 +40,9 @@
   top: 14px;
   left: 14px;
   padding: 7px 10px;
-  background: rgba(33, 28, 21, .84);
-  border-left: 2px solid var(--ocre);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  background: rgba(14, 27, 46, .84);
+  border-radius: 999px;
+  font-size: 14px;
 }
 
 /* El plano: arriba a la derecha, sobre papel para que se lea encima de cualquier foto. */
@@ -62,9 +52,9 @@
   right: 14px;
   margin: 0;
   width: clamp(84px, 9vw, 118px);
-  padding: 6px;
-  background: var(--papel);
-  border: 1px solid var(--tinta);
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
 }
 .ap-plano svg { display: block; width: 100%; height: auto; }
 .ap-p-calle { fill: none; stroke: var(--regla); stroke-width: 1.5; }
@@ -75,10 +65,10 @@
 .ap-p-pabellon { fill: var(--papel-3); stroke: var(--tinta); stroke-width: 1.2; }
 .ap-p-cumbrera { fill: none; stroke: var(--tinta); stroke-width: .8; }
 .ap-p-edif { fill: var(--papel-3); stroke: var(--tinta); stroke-width: 1.4; }
-.ap-p-puerta { stroke: var(--ocre); stroke-width: 3; }
-.ap-p-activo { fill: rgba(196, 119, 43, .28); stroke: var(--ocre); stroke-width: 2.4; }
-.ap-p-abanico { fill: rgba(196, 119, 43, .32); stroke: var(--ocre); stroke-width: 1; }
-.ap-p-punto { fill: var(--ocre); stroke: var(--papel); stroke-width: 2; }
+.ap-p-puerta { stroke: var(--acento); stroke-width: 3; }
+.ap-p-activo { fill: rgba(224, 53, 47, .28); stroke: var(--acento); stroke-width: 2.4; }
+.ap-p-abanico { fill: rgba(224, 53, 47, .32); stroke: var(--acento); stroke-width: 1; }
+.ap-p-punto { fill: var(--acento); stroke: var(--papel); stroke-width: 2; }
 .ap-p-norte { fill: none; stroke: var(--tinta); stroke-width: 1.2; }
 
 /* El texto del paso: abajo a la izquierda. */
@@ -87,25 +77,20 @@
   left: 14px;
   bottom: 30px;
   max-width: min(440px, calc(100% - 180px));
-  padding: 16px 18px 18px;
-  background: rgba(33, 28, 21, .88);
-  border: 1px solid var(--regla-osc);
+  padding: 20px 24px 22px;
+  border-radius: var(--radio);
+  background: rgba(14, 27, 46, .86);
 }
 .ap-texto h3 {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(22px, 2.3vw, 30px);
-  line-height: 1.1;
+  font-size: clamp(21px, 1.9vw, 27px);
+  line-height: 1.15;
   margin: 4px 0 8px;
   color: var(--papel);
 }
-.ap-texto p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--papel-3); }
+.ap-texto p { margin: 0; font-size: 16px; line-height: 1.5; color: #cdd7e6; }
 .ap-texto .ap-n {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--ocre);
+  font-size: 14px;
+  color: var(--coral);
 }
 .ap-texto .ap-n span { color: var(--texto-3); }
 
@@ -122,16 +107,16 @@
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 1px solid var(--regla-osc);
-  background: rgba(33, 28, 21, .88);
-  color: var(--papel);
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--tinta);
   cursor: pointer;
 }
-.ap-icono:hover:not(:disabled) { border-color: var(--ocre); color: var(--ocre); }
-.ap-icono:focus-visible { outline: 1px solid var(--ocre); outline-offset: 2px; }
+.ap-icono:focus-visible { outline: 1px solid var(--acento); outline-offset: 2px; }
 .ap-icono:disabled { opacity: .35; cursor: default; }
 
-/* La regla de pasos: una raya por paso, la actual en ocre. Sirve para saltar. */
+/* La regla de pasos: una raya por paso, la actual en rojo. Sirve para saltar. */
 .ap-regla {
   position: absolute;
   left: 0;
@@ -164,9 +149,9 @@
   height: 3px;
   background: var(--regla-osc);
 }
-.ap-regla button[aria-current="step"]::after { background: var(--ocre); }
+.ap-regla button[aria-current="step"]::after { background: var(--acento); }
 .ap-regla button:hover::after { background: var(--texto-3); }
-.ap-regla button:focus-visible { outline: 1px solid var(--ocre); outline-offset: -1px; }
+.ap-regla button:focus-visible { outline: 1px solid var(--acento); outline-offset: -1px; }
 
 /* Móvil: foto arriba, texto y mandos debajo, sobre tinta. */
 @media (max-width: 720px) {
@@ -188,14 +173,13 @@
   .ap-completa { display: grid; grid-template-rows: 1fr auto auto auto; height: 100dvh; }
   .ap-completa .ap-foto { height: 100%; max-height: none; min-height: 0; }
   .ap-plano { width: 76px; top: 10px; right: 10px; }
-  .ap-viz { top: 10px; left: 10px; font-size: 9px; }
+  .ap-viz { top: 10px; left: 10px; font-size: 14px; }
   .ap-texto {
     position: static;
     max-width: none;
-    border: 0;
-    border-top: 1px solid var(--regla-osc);
+    border-radius: 0;
     background: var(--tinta);
-    padding: 14px 16px 6px;
+    padding: 18px 22px 6px;
   }
   .ap-mandos { position: static; padding: 8px 16px 12px; justify-content: flex-end; }
   .ap-regla { position: static; padding: 0 16px calc(10px + env(safe-area-inset-bottom)); }

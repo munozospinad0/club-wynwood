@@ -1,3 +1,4 @@
+import { Flecha } from "@/components/Iconos";
 import type { Idioma } from "@/lib/i18n";
 import FormularioLegal from "@/components/FormularioLegal";
 
@@ -117,13 +118,13 @@ export default function Residencia({ lang }: { lang: Idioma }) {
               <h2 style={{ fontSize: 19, fontFamily: "var(--cuerpo)", fontWeight: 600, letterSpacing: "-.01em", marginBottom: 14 }}>
                 {t.quienTitulo}
               </h2>
-              <p style={{ margin: 0, fontSize: 15, lineHeight: 1.68, color: "#4a4335" }}>{t.quien}</p>
+              <p style={{ margin: 0, fontSize: 15, lineHeight: 1.68, color: "#353e4b" }}>{t.quien}</p>
             </div>
             <div>
               <h2 style={{ fontSize: 19, fontFamily: "var(--cuerpo)", fontWeight: 600, letterSpacing: "-.01em", marginBottom: 14 }}>
                 {t.queTitulo}
               </h2>
-              <p style={{ margin: 0, fontSize: 15, lineHeight: 1.68, color: "#4a4335" }}>{t.que}</p>
+              <p style={{ margin: 0, fontSize: 15, lineHeight: 1.68, color: "#353e4b" }}>{t.que}</p>
             </div>
           </div>
 
@@ -157,14 +158,14 @@ export default function Residencia({ lang }: { lang: Idioma }) {
             <h2 style={{ fontSize: 19, fontFamily: "var(--cuerpo)", fontWeight: 600, letterSpacing: "-.01em", marginBottom: 12 }}>
               {t.firmaTitulo}
             </h2>
-            <p style={{ margin: "0 0 16px", fontSize: 15, color: "#4a4335" }}>{t.firmaLead}</p>
+            <p style={{ margin: "0 0 16px", fontSize: 15, color: "#353e4b" }}>{t.firmaLead}</p>
             <a
               href="https://sclavijo.com"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--ocre)" }}
+              style={{ fontSize: 15, fontWeight: 500, color: "var(--acento)" }}
             >
-              {t.firmaEnlace} →
+              {t.firmaEnlace}<Flecha />
             </a>
           </div>
 

@@ -1,156 +1,7 @@
-/* ─────────────────────────────────────────────────────────────────────────
-   LA PÁGINA A LA QUE LLEGAN LOS ANUNCIOS.
+/* LA PÁGINA A LA QUE LLEGAN LOS ANUNCIOS (/tour): la maqueta, el recorrido a pie y el formulario. Mismo sistema de app/globals.css. */
 
-   Mismo sistema que el resto del sitio —papel, tinta, ocre, Fraunces y Geist,
-   esquinas rectas, filetes de un píxel, sin sombras— pero con una jerarquía
-   más dura: aquí solo hay dos cosas que hacer, y todo lo demás está para que
-   se decida entre las dos.
-
-   Las medidas van en `clamp()` y no en saltos por consulta de medios: el hueco
-   entre un móvil grande y una tableta pequeña es donde suelen romperse las
-   landings, y ahí es donde llega media pauta.
-   ───────────────────────────────────────────────────────────────────────── */
-
-.lp-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: center;
-  max-width: var(--reja);
-  margin: 0 auto;
-  padding: clamp(28px, 6vw, 72px) clamp(18px, 4vw, 40px) clamp(24px, 5vw, 56px);
-}
-@media (max-width: 900px) {
-  .lp-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-}
-
-.lp-h1 {
-  font-family: var(--display);
-  font-weight: 400;
-  /* Baja hasta 30px: el titular tiene que caber en dos líneas en un teléfono,
-     porque en tres empuja la llamada a la acción fuera del primer vistazo. */
-  font-size: clamp(30px, 5.4vw, 60px);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  margin: 6px 0 14px;
-}
-
-.lp-lead {
-  max-width: 46ch;
-  font-size: clamp(15px, 1.5vw, 17.5px);
-  line-height: 1.62;
-  color: var(--texto);
-  margin: 0 0 22px;
-}
-
-/* Las cuatro cifras verificadas. En fila, sin tarjetas: son datos, no
-   argumentos, y encajonarlos les daría un aire de folleto que el resto del
-   sitio evita a propósito.
-
-   DOS Y DOS, FIJO. Con `flex-wrap` las cuatro cabían por los pelos y la cuarta
-   —«4 amuebladas»— se caía sola a una segunda línea: tres arriba y una debajo
-   se lee como un error de maquetación, no como una decisión. Con
-   `repeat(auto-fit, minmax(...))` seguía saliendo tres y una, porque el ancho
-   disponible depende de la columna del hero y queda justo en la frontera.
-
-   Así que se fija el 2×2 en vez de perseguir las cuatro en fila: ocupa el mismo
-   alto que el 3+1 que había, deja respirar valores largos como «~22 000 ft²» y
-   sobre todo no depende de que quepan — que es la clase de equilibrio que se
-   rompe el día que una cifra cambia de dígitos. */
-.lp-cifras {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 22px) clamp(14px, 2.4vw, 26px);
-  list-style: none;
-  margin: 0 0 26px;
-  padding: 16px 0;
-  border-top: 1px solid var(--regla);
-  border-bottom: 1px solid var(--regla);
-}
-.lp-cifras li { display: flex; flex-direction: column; gap: 3px; }
-.lp-cifras strong {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(17px, 2vw, 22px);
-  line-height: 1.1;
-  color: var(--tinta);
-}
-
-.lp-acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-/* Apilados en un teléfono, cada botón tomaba el ancho de su texto: «TECHNICAL
-   TOUR · 3 MIN» salía más largo que «REQUEST AVAILABILITY» y el escalón se lee
-   como descuido. Al ancho completo quedan alineados y, de paso, con más área
-   donde acertar con el pulgar. */
-@media (max-width: 520px) {
-  .lp-acciones { flex-direction: column; align-items: stretch; }
-  .lp-acciones > * { text-align: center; }
-}
-.boton-fantasma {
-  background: transparent;
-  color: var(--tinta);
-  border: 1px solid var(--regla);
-}
-.boton-fantasma:hover { border-color: var(--tinta); }
-
-.lp-nota {
-  margin: 16px 0 0;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--texto-3);
-}
-.lp-nota a { color: var(--texto); }
-
-/* La foto acompaña a una columna de texto alta; con `height:auto` quedaba
-   flotando en el centro con aire muerto arriba y abajo. Se le da el alto de la
-   columna y se recorta, que es lo que hace que las dos mitades se lean como
-   una sola pieza. */
-.lp-foto { margin: 0; display: flex; flex-direction: column; }
-.lp-foto img {
-  width: 100%;
-  height: clamp(300px, 46vh, 520px);
-  object-fit: cover;
-  object-position: 50% 62%;
-  display: block;
-  /* La foto es de una nave industrial con cielo de Miami: bajarle un punto la
-     saturación la acerca al papel del resto del sitio y evita que parezca
-     pegada de otro sitio. */
-  filter: saturate(0.94) contrast(1.04);
-}
-.lp-foto figcaption { padding-top: 10px; color: var(--texto-3); }
-
-/* ── las tres fotos ─────────────────────────────────────────────────────── */
-.lp-tira {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 1.6vw, 20px);
-  max-width: var(--reja);
-  margin: 0 auto;
-  padding: clamp(26px, 4vw, 52px) clamp(18px, 4vw, 40px) 0;
-}
-/* En un teléfono no se apilan las tres a lo alto: se deslizan. Tres fotos
-   apiladas son tres pantallas de scroll antes de llegar al formulario, y ese
-   scroll se paga en clics perdidos. */
-@media (max-width: 860px) {
-  .lp-tira {
-    grid-template-columns: repeat(3, 78%);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .lp-tira::-webkit-scrollbar { display: none; }
-  .lp-tira figure { scroll-snap-align: start; }
-}
-.lp-tira figure { margin: 0; }
-.lp-tira img {
-  width: 100%;
-  height: clamp(190px, 22vw, 270px);
-  object-fit: cover;
-  display: block;
-  filter: saturate(0.94) contrast(1.04);
-}
-.lp-tira figcaption { padding-top: 8px; color: var(--texto-3); line-height: 1.5; }
+.lp-lead { max-width: 46ch; font-size: 18px; line-height: 1.55; color: var(--texto); margin: 14px 0 28px; }
+.lp-nota { margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: var(--texto); }
 
 /* ── el bloque honesto: lo que no se incluye, antes de pedir nada ───────── */
 .lp-honesto,
@@ -161,17 +12,7 @@
   padding: clamp(30px, 5vw, 64px) clamp(18px, 4vw, 40px);
   border-top: 1px solid var(--regla);
 }
-.lp-honesto h2,
-.lp-usos h2,
-.lp-pedir h2 {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(22px, 3.2vw, 34px);
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-  margin: 0 0 22px;
-}
+.lp-honesto h2, .lp-usos h2, .lp-pedir h2 { font-size: clamp(38px, 4.6vw, 72px); max-width: 16ch; margin: 0 0 30px; }
 
 .lp-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 52px); }
 .lp-tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); }
@@ -180,20 +21,20 @@
 }
 
 .lp-dos ul { margin: 10px 0 0; padding-left: 17px; }
-.lp-dos li { margin-bottom: 8px; line-height: 1.6; color: var(--texto); }
+.lp-dos li { margin-bottom: 10px; font-size: 17px; line-height: 1.55; color: var(--texto); }
 /* El ocre solo marca estado en este sistema; aquí marca la única distinción
    que importa de verdad en la página: lo que entra y lo que no. */
-.lp-dos > div:first-child li::marker { color: var(--ocre); }
+.lp-dos > div:first-child li::marker { color: var(--acento); }
 
 /* La foto de cada uso: baja y del mismo alto en los tres, para que los rótulos
    caigan en la misma línea y las tres columnas se lean como una sola pieza. */
 .lp-usos article img {
   width: 100%;
-  height: clamp(130px, 15vw, 180px);
+  height: clamp(200px, 20vw, 280px);
   object-fit: cover;
   display: block;
   margin-bottom: 12px;
-  filter: saturate(0.94) contrast(1.04);
+  border-radius: var(--radio);
 }
 .lp-usos article p:last-child { margin: 8px 0 0; line-height: 1.6; color: var(--texto); }
 
@@ -229,40 +70,25 @@
 /* La numeración es información, no adorno: son tres pasos en orden y el orden
    importa —primero contestamos, después se visita, y el precio sale de ahí—. */
 .lp-despues strong::before {
-  content: counter(paso, decimal-leading-zero);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .18em;
-  color: var(--ocre);
+  content: counter(paso);
+  font-size: 15px;
+  color: var(--acento);
   margin-right: 10px;
   vertical-align: 1px;
 }
 .lp-despues strong {
   display: block;
   font-weight: 600;
-  font-size: 14.5px;
+  font-size: 17px;
   line-height: 1.35;
   margin-bottom: 5px;
 }
 .lp-despues span {
   display: block;
-  font-size: 13.5px;
-  line-height: 1.62;
+  font-size: 15.5px;
+  line-height: 1.55;
   color: var(--texto);
 }
 
-.lp-pie {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  max-width: var(--reja);
-  margin: 0 auto;
-  padding: 20px clamp(18px, 4vw, 40px) 40px;
-  border-top: 1px solid var(--regla);
-  color: var(--texto-3);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lp-hero, .lp-honesto, .lp-usos, .lp-pedir { animation: none; }
-}
+.lp-form { padding: 34px 36px 36px; border-radius: 24px; background: #fff; box-shadow: 0 24px 60px rgba(14, 27, 46, .12); }
+@media (max-width: 560px) { .lp-form { padding: 24px 18px; margin-inline: -8px; } }

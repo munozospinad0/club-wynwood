@@ -1,0 +1,192 @@
+import { AdditiveBlending, DoubleSide, FrontSide, ShaderMaterial, Texture, Vector2, Vector3, type IUniform } from "three";
+import { SALIDA } from "./luz";
+
+/** Lo que comparten todos los materiales: se cambia una vez y cambia toda la maqueta. */
+export function uniformesComunes() {
+  return {
+    uSol: { value: new Vector3() }, uCielo: { value: new Vector3() }, uLamp: { value: new Vector3() }, uBorde: { value: new Vector3() },
+    uT: { value: 0 }, uViento: { value: 1 }, uK: { value: new Vector3(1.6, 1.25, 6) },
+  };
+}
+export type Comunes = ReturnType<typeof uniformesComunes>;
+
+/** Superficie con la luz ya horneada. uAlfa la desvanece (la cubierta del edificio al levantarse). */
+export function horneada(u: Comunes, color: Texture, luz: Texture, otros: Record<string, IUniform> = {}) {
+  return new ShaderMaterial({
+    side: DoubleSide,
+    uniforms: { ...u, tColor: { value: color }, tLuz: { value: luz }, uAlfa: { value: 1 }, uBrillo: { value: 0 }, ...otros },
+    vertexShader: /* glsl */ `varying vec2 vUv; varying vec3 vP;
+      void main() { vUv = uv; vec4 p = modelMatrix * vec4(position, 1.0); vP = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }`,
+    fragmentShader: /* glsl */ `varying vec2 vUv; varying vec3 vP; uniform sampler2D tColor, tLuz; uniform vec3 uSol, uCielo, uLamp, uK; uniform float uAlfa, uBrillo;
+      ${SALIDA}
+      void main() {
+        vec3 c = texture2D(tColor, vUv).rgb; c = c * c * (c * 0.305306011 + 0.682171111) + c * 0.012522878;
+        vec3 l = texture2D(tLuz, vUv).rgb; l = l * l * uK;
+        vec3 s = c * (l.r * uSol + l.g * uCielo + l.b * uLamp) + c * uBrillo;
+        gl_FragColor = vec4(cwSrgb(cwTono(s)), uAlfa); #include <premultiplied_alpha_fragment>
+      }`,
+  });
+}
+
+/** El canto de la placa: yeso de día, noche cuando anochece. */
+export function canto(u: Comunes) {
+  return new ShaderMaterial({
+    side: DoubleSide, uniforms: { ...u },
+    vertexShader: /* glsl */ `varying float vY; varying vec3 vN; void main() { vY = position.y; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: /* glsl */ `varying float vY; varying vec3 vN; uniform vec3 uBorde; ${SALIDA}
+      void main() { float k = 0.74 + 0.26 * abs(vN.x) - 0.3 * smoothstep(0.0, -7.0, vY); gl_FragColor = vec4(cwSrgb(cwTono(uBorde * k)), 1.0); }`,
+  });
+}
+
+/** La puerta: oscura de día, encendida de noche. */
+export function vidriera(u: Comunes) {
+  return new ShaderMaterial({
+    side: DoubleSide, uniforms: { ...u },
+    vertexShader: /* glsl */ `varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: /* glsl */ `varying vec3 vP; uniform vec3 uLamp, uCielo; ${SALIDA}
+      void main() { float h = clamp(vP.y / 11.0, 0.0, 1.0); vec3 c = vec3(0.012, 0.018, 0.03) + uCielo * 0.05 * h + uLamp * vec3(1.0, 0.92, 0.8) * (0.55 - 0.25 * h); gl_FragColor = vec4(cwSrgb(cwTono(c)), 1.0); }`,
+  });
+}
+
+/** Palmas: hojas de geometría, viento en el vértice, luz sencilla según qué parte de la palma es. */
+export function palma(u: Comunes) {
+  return new ShaderMaterial({
+    side: DoubleSide, uniforms: { ...u },
+    vertexShader: /* glsl */ `attribute vec3 color; attribute float aFase; varying vec3 vC; uniform vec3 uSol, uCielo, uLamp; uniform float uT, uViento;
+      void main() {
+        vec4 p = instanceMatrix * vec4(position, 1.0); float h = position.y / 30.0; float hoja = step(0.75, color.r);
+        float t = uT * 0.9 + aFase; float am = uViento * (h * h * 0.55 + hoja * color.g * color.g * 1.05);
+        p.x += am * (sin(t) * 0.55 + sin(t * 2.3 + position.x * 0.25) * 0.28 * hoja); p.z += am * (cos(t * 0.8) * 0.35 + sin(t * 1.9 + position.z * 0.3) * 0.22 * hoja);
+        vec3 n = normalize(mat3(instanceMatrix) * normal); if (hoja > 0.5 && n.y < 0.0) n = -n;
+        vec3 dir = normalize(vec3(-0.62, 0.80, 0.55)); float d = max(dot(n, dir), 0.0);
+        vec3 tronco = mix(vec3(0.36, 0.33, 0.29), vec3(0.47, 0.44, 0.39), fract(position.y * 0.7 + aFase)); vec3 cap = vec3(0.21, 0.30, 0.08);
+        vec3 verde = mix(vec3(0.045, 0.125, 0.028), vec3(0.185, 0.285, 0.055), color.b * 0.75 + color.g * 0.25);
+        float var = fract(aFase * 7.13); verde = mix(verde, verde * vec3(1.5, 1.12, 0.72), var * 0.55);
+        vec3 base = color.r < 0.25 ? tronco : (color.r < 0.75 ? cap : verde);
+        float oc = color.r < 0.25 ? 0.75 : 0.62 + 0.38 * color.g;
+        float sol = color.r < 0.25 ? d * 0.8 : (0.35 + 0.65 * d) * oc;
+        float lamp = color.r < 0.25 ? mix(2.4, 0.35, smoothstep(0.0, 0.8, h)) : (0.10 + 0.42 * (1.0 - color.g)) * oc;
+        vC = base * (uSol * sol * 0.92 + uCielo * (0.45 + 0.55 * n.y * n.y) * oc * 1.15 + uLamp * lamp * 0.55);
+        gl_Position = projectionMatrix * viewMatrix * modelMatrix * p;
+      }`,
+    fragmentShader: /* glsl */ `varying vec3 vC; ${SALIDA} void main() { gl_FragColor = vec4(cwSrgb(cwTono(vC)), 1.0); }`,
+  });
+}
+
+/**
+ * Lo que aparece: mesas, gente, escenario, camión. Cada copia trae su turno (aTurno, 0 a 1) y entra cuando uEntra lo pasa,
+ * con un rebote corto. `aSombra` baja el sol a lo que está bajo techo. `modo` 1 = gente (baila según uBaile).
+ */
+export function objeto(u: Comunes, o: { gente?: boolean; cae?: number; corte?: boolean } = {}) {
+  return new ShaderMaterial({
+    side: FrontSide, uniforms: { ...u, uEntra: { value: 0 }, uBaile: { value: 0 }, uCae: { value: o.cae ?? 0 } },
+    defines: { ...(o.gente ? { GENTE: "" } : {}), ...(o.corte ? { CORTE: "" } : {}) },
+    vertexShader: /* glsl */ `attribute vec3 color; attribute float aTurno, aSombra; attribute vec3 aRopa;
+      varying vec3 vC; varying float vX; uniform vec3 uSol, uCielo, uLamp; uniform float uEntra, uT, uBaile, uCae;
+      void main() {
+        float e = clamp(uEntra * 1.6 - aTurno * 0.6, 0.0, 1.0); float k = e <= 0.0 ? 0.0 : 1.0 + 2.2 * pow(e - 1.0, 3.0) + 1.2 * pow(e - 1.0, 2.0);
+        vec3 q = position; vec3 base = color;
+        #ifdef GENTE
+          float f = aTurno * 57.0; q.y *= 1.0 + 0.012 * sin(uT * 1.7 + f);
+          float b = uBaile * (0.5 + 0.5 * fract(f * 3.7)); q.y += b * 0.55 * abs(sin(uT * 3.9 + f)); float g = b * 0.22 * sin(uT * 3.9 + f * 1.7); q.x += g * q.y * 0.22;
+          if (color.r > 0.95 && color.g > 0.95) base = aRopa;
+        #endif
+        vec4 p = instanceMatrix * vec4(q * vec3(k, k, k), 1.0); p.y += (1.0 - k) * uCae * step(0.0001, e);
+        vec3 n = normalize(mat3(instanceMatrix) * normal);
+        float d = max(dot(n, normalize(vec3(-0.62, 0.80, 0.55))), 0.0); float suelo = 0.55 + 0.45 * smoothstep(0.0, 2.6, q.y);
+        vC = base * (uSol * d * aSombra + uCielo * (0.62 + 0.38 * n.y) * (0.45 + 0.55 * aSombra) * suelo + uLamp * (0.42 + 0.3 * abs(n.x) + 0.25 * n.y) * suelo);
+        vec4 w = modelMatrix * p; vX = w.x; gl_Position = projectionMatrix * viewMatrix * w; if (k <= 0.001) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+      }`,
+    fragmentShader: /* glsl */ `varying vec3 vC; varying float vX; ${SALIDA}
+      void main() {
+        #ifdef CORTE
+          if (vX < -31.0) discard;
+        #endif
+        gl_FragColor = vec4(cwSrgb(cwTono(vC)), 1.0); }`,
+  });
+}
+
+/** Sombra de contacto bajo mesas y gente: un disco blando. */
+export function sombraContacto() {
+  return new ShaderMaterial({
+    transparent: true, depthWrite: false, uniforms: { uEntra: { value: 0 }, uFuerza: { value: 0.4 } },
+    vertexShader: /* glsl */ `attribute float aTurno, aRadio; varying vec2 vQ; varying float vE; uniform float uEntra;
+      void main() { vQ = position.xz; vE = clamp(uEntra * 1.6 - aTurno * 0.6, 0.0, 1.0); vec4 p = instanceMatrix * vec4(position * vec3(aRadio, 1.0, aRadio), 1.0); gl_Position = projectionMatrix * viewMatrix * modelMatrix * p; }`,
+    fragmentShader: /* glsl */ `varying vec2 vQ; varying float vE; uniform float uFuerza; void main() { float d = length(vQ); float a = smoothstep(1.0, 0.25, d) * uFuerza * vE; gl_FragColor = vec4(vec3(0.02, 0.03, 0.05) * a, a); }`,
+    premultipliedAlpha: true,
+  });
+}
+
+/** Bombillas: se encienden una detrás de otra siguiendo el cable. */
+export function bombillas(escala: IUniform<number>) {
+  return new ShaderMaterial({
+    transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uLuces: { value: 0 }, uT: { value: 0 }, uEscala: escala },
+    vertexShader: /* glsl */ `attribute float aTurno; varying float vE; uniform float uLuces, uT, uEscala;
+      void main() { vE = smoothstep(aTurno * 0.8, aTurno * 0.8 + 0.2, uLuces) * (0.86 + 0.14 * sin(uT * 2.1 + aTurno * 91.0)); vec4 m = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * m; gl_PointSize = max(2.5, uEscala * 3.1 / -m.z); }`,
+    fragmentShader: /* glsl */ `varying float vE; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; float a = exp(-d * d * 9.0) * 1.0 + exp(-d * d * 2.6) * 0.20 * (1.0 - d); a = max(a, 0.0) * vE; gl_FragColor = vec4(vec3(1.0, 0.76, 0.44) * a + vec3(0.5) * exp(-d * d * 30.0) * vE, a * 0.6); }`,
+  });
+}
+
+/** Haz de luz del escenario. */
+export function haz(color: Vector3) {
+  return new ShaderMaterial({
+    transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending, uniforms: { uC: { value: color }, uF: { value: 0 } },
+    vertexShader: /* glsl */ `varying float vL; varying vec3 vN, vV; void main() { vL = uv.y; vec4 m = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-m.xyz); gl_Position = projectionMatrix * m; }`,
+    fragmentShader: /* glsl */ `varying float vL; varying vec3 vN, vV; uniform vec3 uC; uniform float uF; void main() { float a = pow(vL, 1.8) * pow(abs(dot(vN, vV)), 1.6) * uF; gl_FragColor = vec4(uC * a, a * 0.35); }`,
+  });
+}
+
+/** La pantalla del escenario: las ondas del mural en movimiento. */
+export function pantalla() {
+  return new ShaderMaterial({
+    side: DoubleSide, uniforms: { uT: { value: 0 }, uF: { value: 0 } },
+    vertexShader: /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: /* glsl */ `varying vec2 vUv; uniform float uT, uF;
+      void main() { float x = vUv.x * 7.0 + 0.55 * sin(vUv.y * 6.5 + uT * 0.9) + uT * 0.35; float i = mod(floor(x), 5.0);
+        vec3 c = i < 0.5 ? vec3(0.88, 0.21, 0.18) : i < 1.5 ? vec3(0.95, 0.55, 0.47) : i < 2.5 ? vec3(0.07, 0.71, 0.83) : i < 3.5 ? vec3(0.08, 0.40, 0.75) : vec3(0.36, 0.23, 0.47);
+        gl_FragColor = vec4(mix(vec3(0.03, 0.05, 0.09), c, uF), 1.0); }`,
+  });
+}
+
+/** Lluvia: rayas que caen sobre toda la placa menos bajo los techos. */
+export function lluvia() {
+  return new ShaderMaterial({
+    transparent: true, depthWrite: false, uniforms: { uT: { value: 0 }, uF: { value: 0 } },
+    vertexShader: /* glsl */ `attribute vec4 aGota; varying float vA; uniform float uT, uF;
+      float techo(vec2 p) { vec2 d = min(p - vec2(0.8, 147.8), vec2(61.2, 214.2) - p); float k = min(d.x / 30.2, d.y / 24.7); if (k > 0.0) return 8.6 + 24.0 * min(1.0, k); if (p.x > 3.0 && p.x < 125.0 && p.y < 104.0) return 22.0; return 0.1; }
+      void main() { float y0 = 78.0 - mod(aGota.z * 78.0 + uT * (62.0 + aGota.w * 22.0), 78.0); float s = techo(aGota.xy); vA = step(s, y0) * uF * step(aGota.w, uF);
+        vec3 p = vec3(aGota.x, y0 + position.y * (3.2 + aGota.w * 2.2), aGota.y); vec4 m = viewMatrix * vec4(p, 1.0); m.x += position.x * 0.055; gl_Position = projectionMatrix * m; }`,
+    fragmentShader: /* glsl */ `varying float vA; void main() { if (vA < 0.01) discard; float a = 0.42 * vA; gl_FragColor = vec4(vec3(0.80, 0.87, 0.95) * a, a); }`,
+    premultipliedAlpha: true,
+  });
+}
+
+/** Salpicaduras en el piso. */
+export function salpicaduras() {
+  return new ShaderMaterial({
+    transparent: true, depthWrite: false, uniforms: { uT: { value: 0 }, uF: { value: 0 } },
+    vertexShader: /* glsl */ `attribute vec4 aGota; varying float vK; varying vec2 vQ; uniform float uT; void main() { vK = fract(uT * 1.5 + aGota.z); vQ = position.xz; gl_Position = projectionMatrix * viewMatrix * vec4(aGota.x + position.x * (0.25 + vK * 1.1), 0.32, aGota.y + position.z * (0.25 + vK * 1.1), 1.0); }`,
+    fragmentShader: /* glsl */ `varying float vK; varying vec2 vQ; uniform float uF; void main() { float d = length(vQ); float a = smoothstep(0.55, 0.8, d) * smoothstep(1.0, 0.85, d) * (1.0 - vK) * 0.55 * uF; gl_FragColor = vec4(vec3(0.92, 0.95, 1.0) * a, a); }`,
+    premultipliedAlpha: true,
+  });
+}
+
+/**
+ * LA FOTO CON PROFUNDIDAD. Se pinta sobre toda la pantalla: la cámara de la maqueta llega al punto donde se tomó la foto y
+ * la foto real se abre desde ahí. El mapa de profundidad mueve lo cercano más que lo lejano.
+ */
+export function fotoProfunda() {
+  return new ShaderMaterial({
+    transparent: true, depthTest: false, depthWrite: false, premultipliedAlpha: true,
+    uniforms: { tFoto: { value: null as Texture | null }, tProf: { value: null as Texture | null }, uAbre: { value: 0 }, uMira: { value: new Vector2() }, uCaja: { value: new Vector2(1, 1) }, uFoco: { value: new Vector2(0.5, 0.5) }, uZoom: { value: 1 }, uAspecto: { value: 1 } },
+    vertexShader: /* glsl */ `varying vec2 vUv; void main() { vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: /* glsl */ `varying vec2 vUv; uniform sampler2D tFoto, tProf; uniform float uAbre, uZoom, uAspecto; uniform vec2 uMira, uCaja, uFoco;
+      void main() {
+        vec2 a = (vUv - uFoco) * vec2(uAspecto, 1.0); float r = uAbre * 1.9; float d = length(a); float m = smoothstep(r, r - 0.16, d + 0.05 * sin(atan(a.y, a.x) * 5.0 + uAbre * 5.0)); if (m <= 0.0) discard;
+        vec2 c = (vUv - 0.5) * uCaja / uZoom; vec2 v = uMira * vec2(0.040, 0.026); vec2 p = c + 0.5; float h = 0.0; 
+        for (int i = 0; i < 6; i++) { h = texture2D(tProf, p).r; p = c / (1.0 + (h - 0.3) * (uZoom - 1.0) * 0.55) + 0.5 - v * (h - 0.35); }
+        vec3 f = texture2D(tFoto, clamp(p, 0.002, 0.998)).rgb; float bv = 1.0 - 0.22 * dot(vUv - 0.5, vUv - 0.5) * 2.0;
+        gl_FragColor = vec4(f * bv * m, m);
+      }`,
+  });
+}

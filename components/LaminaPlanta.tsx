@@ -46,15 +46,15 @@ const VB = { w: LOTE.dx * U + M.izq + M.der, h: LOTE.dy * U + M.arr + M.aba };
 const fx = (ft: number) => M.izq + ft * U;
 const fy = (ft: number) => M.arr + ft * U;
 
-const TINTA = "#211c15";
-const GRIS = "#8a8071";
-const PAPEL = "#f6f3ea";
-const OCRE = "#c4772b";
-const CESPED = "#e6e3cf";
-const ARENA_C = "#eee3cc";
-const PAV = "#faf7f0";
-const ASFALTO = "#e7e2d8";
-const CALLE = "#ddd6c9";
+const TINTA = "#0e1b2e";
+const GRIS = "#707c8e";
+const PAPEL = "#eff2f6";
+const ACENTO = "#d42f29";
+const CESPED = "#d3dbe7";
+const ARENA_C = "#d6dee9";
+const PAV = "#f5f7fa";
+const ASFALTO = "#dbe1e8";
+const CALLE = "#ccd4de";
 const MONO = "ui-monospace,monospace";
 
 export default function LaminaPlanta({ lang }: { lang: Idioma }) {
@@ -102,7 +102,7 @@ export default function LaminaPlanta({ lang }: { lang: Idioma }) {
       {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
         <path key={a} d={`M${x},${y} q3.4,-1.5 6.8,0 q-3.4,1.5 -6.8,0 Z`} transform={`rotate(${a} ${x} ${y})`} fill={a % 90 ? "#6a7752" : "#4f5a3e"} opacity="0.85" />
       ))}
-      <circle cx={x} cy={y} r="0.9" fill="#4a4337" />
+      <circle cx={x} cy={y} r="0.9" fill="#373f4b" />
     </g>
   );
 
@@ -135,7 +135,7 @@ export default function LaminaPlanta({ lang }: { lang: Idioma }) {
 
               <defs>
                 <pattern id="planta-edif" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <line x1="0" y1="0" x2="0" y2="6" stroke="#cfc7b8" strokeWidth="0.7" />
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#bac4d1" strokeWidth="0.7" />
                 </pattern>
               </defs>
 
@@ -148,10 +148,10 @@ export default function LaminaPlanta({ lang }: { lang: Idioma }) {
                     fontFamily={MONO} fontSize="8" letterSpacing="1.6">NW 21ST CT</text>
 
               {/* ---------- el lote ---------- */}
-              <rect x={fx(0)} y={fy(0)} width={LOTE.dx * U} height={LOTE.dy * U} fill={PAPEL} stroke="#c6beb0" strokeWidth="1" />
+              <rect x={fx(0)} y={fy(0)} width={LOTE.dx * U} height={LOTE.dy * U} fill={PAPEL} stroke="#b2bbc8" strokeWidth="1" />
 
               {/* ---------- el edificio: del operador, rayado y en claro ---------- */}
-              <rect x={fx(EDIF.x)} y={fy(EDIF.y)} width={EDIF.dx * U} height={EDIF.dy * U} fill="#f1ede4" stroke={TINTA} strokeWidth="0.9" />
+              <rect x={fx(EDIF.x)} y={fy(EDIF.y)} width={EDIF.dx * U} height={EDIF.dy * U} fill="#e8ecf2" stroke={TINTA} strokeWidth="0.9" />
               <rect x={fx(EDIF.x)} y={fy(EDIF.y)} width={EDIF.dx * U} height={EDIF.dy * U} fill="url(#planta-edif)" />
               <rect x={fx(PUERTA.x)} y={fy(EDIF.dy) - 2} width={PUERTA.dx * U} height="4" fill={PAPEL} stroke={TINTA} strokeWidth="0.9" />
 
@@ -159,28 +159,28 @@ export default function LaminaPlanta({ lang }: { lang: Idioma }) {
               <rect x={fx(CESPED_O.x)} y={fy(CESPED_O.y)} width={CESPED_O.dx * U} height={CESPED_O.dy * U} fill={CESPED} />
               <rect x={fx(CESPED_E.x)} y={fy(CESPED_E.y)} width={CESPED_E.dx * U} height={CESPED_E.dy * U} fill={CESPED} />
               {/* el apron pavimentado contra la fachada, con sus jardineras */}
-              <rect x={fx(PLAZA.x)} y={fy(PLAZA.y)} width={PLAZA.dx * U} height={PLAZA.dy * U} fill={PAV} stroke="#c6beb0" strokeWidth="0.6" />
-              {JARDINERAS.map(([jx, jy], i) => <rect key={`jar${i}`} x={fx(jx - 2.6)} y={fy(jy - 1)} width={5.2 * U} height={2 * U} fill="#b9b79a" />)}
-              <rect x={fx(ARENA.x)} y={fy(ARENA.y)} width={ARENA.dx * U} height={ARENA.dy * U} fill={ARENA_C} stroke="#d8cdb4" strokeWidth="0.6" />
+              <rect x={fx(PLAZA.x)} y={fy(PLAZA.y)} width={PLAZA.dx * U} height={PLAZA.dy * U} fill={PAV} stroke="#b2bbc8" strokeWidth="0.6" />
+              {JARDINERAS.map(([jx, jy], i) => <rect key={`jar${i}`} x={fx(jx - 2.6)} y={fy(jy - 1)} width={5.2 * U} height={2 * U} fill="#9ca9bb" />)}
+              <rect x={fx(ARENA.x)} y={fy(ARENA.y)} width={ARENA.dx * U} height={ARENA.dy * U} fill={ARENA_C} stroke="#b8c5d8" strokeWidth="0.6" />
 
-              <rect x={fx(PARKING_E.x)} y={fy(PARKING_E.y)} width={PARKING_E.dx * U} height={PARKING_E.dy * U} fill={ASFALTO} stroke="#cfc7b8" strokeWidth="0.6" />
+              <rect x={fx(PARKING_E.x)} y={fy(PARKING_E.y)} width={PARKING_E.dx * U} height={PARKING_E.dy * U} fill={ASFALTO} stroke="#bac4d1" strokeWidth="0.6" />
               {plazasE.map((y, i) => (
-                <line key={`pe${i}`} x1={fx(PARKING_E.x + PARKING_E.dx - 18)} y1={fy(y)} x2={fx(PARKING_E.x + PARKING_E.dx)} y2={fy(y)} stroke="#c4bcae" strokeWidth="0.6" />
+                <line key={`pe${i}`} x1={fx(PARKING_E.x + PARKING_E.dx - 18)} y1={fy(y)} x2={fx(PARKING_E.x + PARKING_E.dx)} y2={fy(y)} stroke="#b0b9c6" strokeWidth="0.6" />
               ))}
-              <rect x={fx(PARKING_S.x)} y={fy(PARKING_S.y)} width={PARKING_S.dx * U} height={PARKING_S.dy * U} fill={ASFALTO} stroke="#cfc7b8" strokeWidth="0.6" />
+              <rect x={fx(PARKING_S.x)} y={fy(PARKING_S.y)} width={PARKING_S.dx * U} height={PARKING_S.dy * U} fill={ASFALTO} stroke="#bac4d1" strokeWidth="0.6" />
               {/* dos filas de plazas con la calle de maniobra entre ellas, como en el plano de Newmark */}
               {[PARKING_S.y, PARKING_S.y + PARKING_S.fila + PARKING_S.calle].map((fy0, f) => plazasS.map((x, i) => (
-                <line key={`ps${f}-${i}`} x1={fx(x)} y1={fy(fy0 + 1)} x2={fx(x)} y2={fy(fy0 + PARKING_S.fila - 1)} stroke="#c4bcae" strokeWidth="0.6" />
+                <line key={`ps${f}-${i}`} x1={fx(x)} y1={fy(fy0 + 1)} x2={fx(x)} y2={fy(fy0 + PARKING_S.fila - 1)} stroke="#b0b9c6" strokeWidth="0.6" />
               )))}
-              <line x1={fx(PARKING_S.x + 3)} y1={fy(PARKING_S.y + PARKING_S.fila + PARKING_S.calle / 2)} x2={fx(PARKING_S.x + PARKING_S.dx - 3)} y2={fy(PARKING_S.y + PARKING_S.fila + PARKING_S.calle / 2)} stroke="#c4bcae" strokeWidth="0.6" strokeDasharray="3 2" />
+              <line x1={fx(PARKING_S.x + 3)} y1={fy(PARKING_S.y + PARKING_S.fila + PARKING_S.calle / 2)} x2={fx(PARKING_S.x + PARKING_S.dx - 3)} y2={fy(PARKING_S.y + PARKING_S.fila + PARKING_S.calle / 2)} stroke="#b0b9c6" strokeWidth="0.6" strokeDasharray="3 2" />
               {/* coches en las mismas plazas que el dibujo en perspectiva */}
               {plazasE.slice(0, -1).map((y, i) => {
                 if (i % 3 === 1) return null;
                 const alto = (PARKING_E.dy - 12) / PARKING_E.plazas, y0 = y + (alto - 6.5) / 2;
                 return (
                   <g key={`ce${i}`}>
-                    <rect x={fx(PARKING_E.x + 7)} y={fy(y0)} width={16 * U} height={6.5 * U} rx="2" fill="#d9d3c6" stroke={TINTA} strokeWidth="0.45" />
-                    <rect x={fx(PARKING_E.x + 7 + 4.8)} y={fy(y0 + 0.55)} width={8.8 * U} height={5.4 * U} rx="1.2" fill="#b9b3a7" opacity="0.6" />
+                    <rect x={fx(PARKING_E.x + 7)} y={fy(y0)} width={16 * U} height={6.5 * U} rx="2" fill="#c8d0db" stroke={TINTA} strokeWidth="0.45" />
+                    <rect x={fx(PARKING_E.x + 7 + 4.8)} y={fy(y0 + 0.55)} width={8.8 * U} height={5.4 * U} rx="1.2" fill="#a8b0bc" opacity="0.6" />
                   </g>
                 );
               })}
@@ -191,40 +191,40 @@ export default function LaminaPlanta({ lang }: { lang: Idioma }) {
                 if (f === 0 && cx > ESCENARIO.x - 9 && cx < ESCENARIO.x + ESCENARIO.dx + 9) return null;
                 return (
                   <g key={`cs${f}-${i}`}>
-                    <rect x={fx(x + (ancho - 6.5) / 2)} y={fy(fy0 + 0.5)} width={6.5 * U} height={16 * U} rx="2" fill="#d9d3c6" stroke={TINTA} strokeWidth="0.45" />
-                    <rect x={fx(x + (ancho - 6.5) / 2 + 0.55)} y={fy(fy0 + 0.5 + (f === 0 ? 2.4 : 4.8))} width={5.4 * U} height={8.8 * U} rx="1.2" fill="#b9b3a7" opacity="0.6" />
+                    <rect x={fx(x + (ancho - 6.5) / 2)} y={fy(fy0 + 0.5)} width={6.5 * U} height={16 * U} rx="2" fill="#c8d0db" stroke={TINTA} strokeWidth="0.45" />
+                    <rect x={fx(x + (ancho - 6.5) / 2 + 0.55)} y={fy(fy0 + 0.5 + (f === 0 ? 2.4 : 4.8))} width={5.4 * U} height={8.8 * U} rx="1.2" fill="#a8b0bc" opacity="0.6" />
                   </g>
                 );
               }))}
 
               {/* ---------- el paseo: la espina, y también el acceso de carga ---------- */}
               <rect x={fx(PASEO.x)} y={fy(PASEO.y0)} width={PASEO.dx * U} height={(PASEO.y1 - PASEO.y0) * U}
-                    fill={PAV} stroke="#c6beb0" strokeWidth="0.8" />
+                    fill={PAV} stroke="#b2bbc8" strokeWidth="0.8" />
               {Array.from({ length: 10 }, (_, i) => (
                 <line key={i} x1={fx(PASEO.x)} y1={fy(PASEO.y0 + 12 * (i + 1))} x2={fx(PASEO.x + PASEO.dx)} y2={fy(PASEO.y0 + 12 * (i + 1))}
-                      stroke="#d8d0c0" strokeWidth="0.6" />
+                      stroke="#c3ccd9" strokeWidth="0.6" />
               ))}
 
               {/* ---------- setos: NW 1st Ct y el borde sur del césped ---------- */}
-              <rect x={fx(0)} y={fy(CESPED_O.y)} width={3 * U} height={(PARKING_S.y - CESPED_O.y) * U} fill="#b9b79a" />
-              <rect x={fx(0)} y={fy(PARKING_S.y - 3)} width={(PASEO.x - 2) * U} height={3 * U} fill="#b9b79a" />
-              <rect x={fx(PASEO.x + PASEO.dx + 2)} y={fy(PARKING_S.y - 3)} width={(PARKING_E.x - PASEO.x - PASEO.dx - 4) * U} height={3 * U} fill="#b9b79a" />
+              <rect x={fx(0)} y={fy(CESPED_O.y)} width={3 * U} height={(PARKING_S.y - CESPED_O.y) * U} fill="#9ca9bb" />
+              <rect x={fx(0)} y={fy(PARKING_S.y - 3)} width={(PASEO.x - 2) * U} height={3 * U} fill="#9ca9bb" />
+              <rect x={fx(PASEO.x + PASEO.dx + 2)} y={fy(PARKING_S.y - 3)} width={(PARKING_E.x - PASEO.x - PASEO.dx - 4) * U} height={3 * U} fill="#9ca9bb" />
 
               {/* ---------- picnic sobre la arena ---------- */}
               {PICNIC.map(([x, y], i) => (
                 <g key={`pic${i}`}>
-                  <circle cx={fx(x)} cy={fy(y)} r={4.5 * U} fill="none" stroke="#c9bfa6" strokeWidth="0.6" strokeDasharray="1.5 1.5" />
-                  <rect x={fx(x - 3)} y={fy(y - 1.5)} width={6 * U} height={3 * U} fill="#cdbf9f" stroke={TINTA} strokeWidth="0.5" />
+                  <circle cx={fx(x)} cy={fy(y)} r={4.5 * U} fill="none" stroke="#a9b7ca" strokeWidth="0.6" strokeDasharray="1.5 1.5" />
+                  <rect x={fx(x - 3)} y={fy(y - 1.5)} width={6 * U} height={3 * U} fill="#a3b4cd" stroke={TINTA} strokeWidth="0.5" />
                 </g>
               ))}
 
               {/* ---------- el pabellón: en tinta, porque tener techo es EL dato ---------- */}
               <rect x={fx(PALAPA.x) + 3} y={fy(PALAPA.y) + 3} width={PALAPA.dx * U} height={PALAPA.dy * U} fill={TINTA} opacity="0.1" />
-              <rect x={fx(PALAPA.x)} y={fy(PALAPA.y)} width={PALAPA.dx * U} height={PALAPA.dy * U} fill="#5c5445" stroke={TINTA} strokeWidth="1.4" />
+              <rect x={fx(PALAPA.x)} y={fy(PALAPA.y)} width={PALAPA.dx * U} height={PALAPA.dy * U} fill="#454f5e" stroke={TINTA} strokeWidth="1.4" />
               {/* Sin limatesas: sobre un cuadrado son una X, y el ojo lee «anulado» antes que «techo».
                   Lo que dice «esto tiene techo» es la masa oscura y el alero. */}
               <rect x={fx(PALAPA.x) + 3.5} y={fy(PALAPA.y) + 3.5} width={PALAPA.dx * U - 7} height={PALAPA.dy * U - 7}
-                    fill="none" stroke="#a89d88" strokeWidth="0.7" opacity="0.45" />
+                    fill="none" stroke="#8997aa" strokeWidth="0.7" opacity="0.45" />
               {PALAPA_POSTES.map(([x, y], i) => (
                 <circle key={`po${i}`} cx={fx(x)} cy={fy(y)} r="1.3" fill={PAPEL} opacity="0.8" />
               ))}
@@ -234,14 +234,14 @@ export default function LaminaPlanta({ lang }: { lang: Idioma }) {
                 const cy0 = CABANAS.y0 + i * CABANAS.paso;
                 return (
                   <g key={`cab${i}`}>
-                    <rect x={fx(CABANAS.x)} y={fy(cy0)} width={CABANAS.dx * U} height={CABANAS.dy * U} fill="#e6dfd0" stroke={TINTA} strokeWidth="0.8" />
+                    <rect x={fx(CABANAS.x)} y={fy(cy0)} width={CABANAS.dx * U} height={CABANAS.dy * U} fill="#d4dce7" stroke={TINTA} strokeWidth="0.8" />
                     {[0.2, 0.4, 0.6, 0.8].map((f) => (
                       <line key={f} x1={fx(CABANAS.x + CABANAS.dx * f)} y1={fy(cy0)} x2={fx(CABANAS.x + CABANAS.dx * f)} y2={fy(cy0 + CABANAS.dy)} stroke={PAPEL} strokeWidth="0.7" opacity="0.9" />
                     ))}
                     {/* el sofá en L y la mesita, como en el dibujo */}
-                    <rect x={fx(CABANAS.x + 1.5)} y={fy(cy0 + CABANAS.dy - 4)} width={(CABANAS.dx - 3) * U} height={2.4 * U} fill="#c9c0ad" stroke={GRIS} strokeWidth="0.4" />
-                    <rect x={fx(CABANAS.x + 1.5)} y={fy(cy0 + 2)} width={2.4 * U} height={(CABANAS.dy - 6) * U} fill="#c9c0ad" stroke={GRIS} strokeWidth="0.4" />
-                    <circle cx={fx(CABANAS.x + 6.5)} cy={fy(cy0 + 5)} r={1.3 * U} fill="#e9e3d6" stroke={GRIS} strokeWidth="0.4" />
+                    <rect x={fx(CABANAS.x + 1.5)} y={fy(cy0 + CABANAS.dy - 4)} width={(CABANAS.dx - 3) * U} height={2.4 * U} fill="#afbbca" stroke={GRIS} strokeWidth="0.4" />
+                    <rect x={fx(CABANAS.x + 1.5)} y={fy(cy0 + 2)} width={2.4 * U} height={(CABANAS.dy - 6) * U} fill="#afbbca" stroke={GRIS} strokeWidth="0.4" />
+                    <circle cx={fx(CABANAS.x + 6.5)} cy={fy(cy0 + 5)} r={1.3 * U} fill="#dae0ea" stroke={GRIS} strokeWidth="0.4" />
                   </g>
                 );
               })}
@@ -259,28 +259,28 @@ export default function LaminaPlanta({ lang }: { lang: Idioma }) {
                 <g key={`m${i}`}>
                   {Array.from({ length: 10 }, (_, k) => {
                     const an = (k / 10) * Math.PI * 2;
-                    return <circle key={k} cx={(fx(x) + Math.cos(an) * 4.6 * U).toFixed(1)} cy={(fy(y) + Math.sin(an) * 4.6 * U).toFixed(1)} r={0.85 * U} fill={OCRE} opacity="0.75" />;
+                    return <circle key={k} cx={(fx(x) + Math.cos(an) * 4.6 * U).toFixed(1)} cy={(fy(y) + Math.sin(an) * 4.6 * U).toFixed(1)} r={0.85 * U} fill={ACENTO} opacity="0.75" />;
                   })}
-                  <circle cx={fx(x)} cy={fy(y)} r={2.6 * U} fill={PAPEL} stroke={OCRE} strokeWidth="0.9" />
-                  <circle cx={fx(x)} cy={fy(y)} r={0.6 * U} fill={OCRE} opacity="0.7" />
+                  <circle cx={fx(x)} cy={fy(y)} r={2.6 * U} fill={PAPEL} stroke={ACENTO} strokeWidth="0.9" />
+                  <circle cx={fx(x)} cy={fy(y)} r={0.6 * U} fill={ACENTO} opacity="0.7" />
                 </g>
               ))}
               {/* la mesa imperial de sesenta sobre el paseo, como en el dibujo */}
-              <rect x={fx(MESA_LARGA.x)} y={fy(MESA_LARGA.y)} width={MESA_LARGA.dx * U} height={MESA_LARGA.dy * U} fill={PAPEL} stroke={OCRE} strokeWidth="0.9" />
+              <rect x={fx(MESA_LARGA.x)} y={fy(MESA_LARGA.y)} width={MESA_LARGA.dx * U} height={MESA_LARGA.dy * U} fill={PAPEL} stroke={ACENTO} strokeWidth="0.9" />
               {Array.from({ length: MESA_LARGA.sillas }, (_, k) => MESA_LARGA.y + 2 + k * MESA_LARGA.paso).flatMap((yy) => [MESA_LARGA.x - 1.7, MESA_LARGA.x + MESA_LARGA.dx + 1.7].map((xx) => (
-                <circle key={`${xx}-${yy}`} cx={fx(xx)} cy={fy(yy)} r={0.75 * U} fill={OCRE} opacity="0.75" />
+                <circle key={`${xx}-${yy}`} cx={fx(xx)} cy={fy(yy)} r={0.75 * U} fill={ACENTO} opacity="0.75" />
               )))}
 
               {/* camión de 40 ft, a escala, entrando desde NW 1st Ct al apron junto al edificio (la entrada de carga;
                   Daniel, 7-sep: «la mercancía no entra por la entrada principal»): la cola con la rampa junto al portón */}
               <g>
                 <rect x={fx(CAMION.x)} y={fy(CAMION.y)} width={CAMION.dx * U} height={CAMION.dy * U} rx="1.5"
-                      fill={PAV} stroke={OCRE} strokeWidth="1.2" />
+                      fill={PAV} stroke={ACENTO} strokeWidth="1.2" />
                 <line x1={fx(CAMION.x + CAMION.dx - 9)} y1={fy(CAMION.y)} x2={fx(CAMION.x + CAMION.dx - 9)} y2={fy(CAMION.y + CAMION.dy)}
-                      stroke={OCRE} strokeWidth="1" />
-                <path d={`M${fx(CALLE_O.x + 4)},${fy(PLAZA.y + PLAZA.dy / 2)} L${fx(PLAZA.x - 1)},${fy(PLAZA.y + PLAZA.dy / 2)}`} stroke={OCRE} strokeWidth="1.4" />
-                <path d={`M${fx(PLAZA.x - 1) - 5},${fy(PLAZA.y + PLAZA.dy / 2) - 3.5} L${fx(PLAZA.x - 1)},${fy(PLAZA.y + PLAZA.dy / 2)} L${fx(PLAZA.x - 1) - 5},${fy(PLAZA.y + PLAZA.dy / 2) + 3.5}`} fill="none" stroke={OCRE} strokeWidth="1.4" />
-                <text x={fx(CALLE_O.x + 2)} y={fy(PLAZA.y) - 5} fill={OCRE} fontFamily={MONO} fontSize="6.8" letterSpacing="1">
+                      stroke={ACENTO} strokeWidth="1" />
+                <path d={`M${fx(CALLE_O.x + 4)},${fy(PLAZA.y + PLAZA.dy / 2)} L${fx(PLAZA.x - 1)},${fy(PLAZA.y + PLAZA.dy / 2)}`} stroke={ACENTO} strokeWidth="1.4" />
+                <path d={`M${fx(PLAZA.x - 1) - 5},${fy(PLAZA.y + PLAZA.dy / 2) - 3.5} L${fx(PLAZA.x - 1)},${fy(PLAZA.y + PLAZA.dy / 2)} L${fx(PLAZA.x - 1) - 5},${fy(PLAZA.y + PLAZA.dy / 2) + 3.5}`} fill="none" stroke={ACENTO} strokeWidth="1.4" />
+                <text x={fx(CALLE_O.x + 2)} y={fy(PLAZA.y) - 5} fill={ACENTO} fontFamily={MONO} fontSize="6.8" letterSpacing="1">
                   {es ? "CARGA · CAMIÓN 40 FT" : "FREIGHT · 40 FT TRUCK"}
                 </text>
               </g>
@@ -339,7 +339,7 @@ export default function LaminaPlanta({ lang }: { lang: Idioma }) {
             {/* La línea que hace que el dibujo de las mesas signifique algo. En HTML,
                 no dentro del SVG: se lee en el móvil y no pisa ninguna mesa. */}
             <figcaption className="ojo" style={{ paddingTop: 12, lineHeight: 1.7, maxWidth: "62ch" }}>
-              <span style={{ color: OCRE }}>
+              <span style={{ color: ACENTO }}>
                 {es ? "○ 24 mesas de 10 y una imperial de 60 sobre el paseo = los ~300 sentados, a la misma escala que el recinto · camión de 40 ft entrando por NW 1st Ct."
                     : "○ 24 tables of 10 plus one 60-seat banquet table on the walkway = ~300 seated, drawn to scale · 40 ft truck coming in from NW 1st Ct."}
               </span>

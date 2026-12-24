@@ -46,8 +46,8 @@ const cLado = (x: number, y: number, dy: number, z0: number, z1: number) =>
   poly(p(x, y, z0), p(x, y + dy, z0), p(x, y + dy, z1), p(x, y, z1));
 
 /** Prisma completo con sus tres caras visibles y canto marcado. */
-function Volumen({ x, y, dx, dy, z0, z1, techo = "#fdfaf4", frente = "#efe7d9",
-                   lado = "#e2d9c8", borde = "#211c15", w = 0.75 }:
+function Volumen({ x, y, dx, dy, z0, z1, techo = "#fdfaf4", frente = "#dfe5ee",
+                   lado = "#ccd5e3", borde = "#0e1b2e", w = 0.75 }:
   { x: number; y: number; dx: number; dy: number; z0: number; z1: number;
     techo?: string; frente?: string; lado?: string; borde?: string; w?: number }) {
   return (
@@ -99,14 +99,14 @@ function Barandilla({ x, y, largo, z, eje = "x" }:
     const b = eje === "x" ? p(x + t, y, z + H) : p(x, y + t, z + H);
     montantes.push(
       <line key={t} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]}
-            stroke="#7d725f" strokeWidth="0.5" />
+            stroke="#5f6c80" strokeWidth="0.5" />
     );
   }
   return (
     <g>
       {montantes}
       <line x1={ini[0]} y1={ini[1]} x2={fin[0]} y2={fin[1]}
-            stroke="#211c15" strokeWidth="0.85" />
+            stroke="#0e1b2e" strokeWidth="0.85" />
     </g>
   );
 }
@@ -120,10 +120,10 @@ function Escalera({ x, y, ancho, largo, z0, z1 }:
     const yy = y + i * dl, zz = z0 + i * dz;
     pasos.push(
       <g key={i}>
-        <path d={cFrente(x, yy + dl, ancho, zz, zz + dz)} fill="#e0d7c6"
-              stroke="#7d725f" strokeWidth="0.4" />
-        <path d={cTecho(x, yy, ancho, dl, zz + dz)} fill="#f4eee2"
-              stroke="#7d725f" strokeWidth="0.4" />
+        <path d={cFrente(x, yy + dl, ancho, zz, zz + dz)} fill="#cad3e1"
+              stroke="#5f6c80" strokeWidth="0.4" />
+        <path d={cTecho(x, yy, ancho, dl, zz + dz)} fill="#e8ecf3"
+              stroke="#5f6c80" strokeWidth="0.4" />
       </g>
     );
   }
@@ -134,9 +134,9 @@ function Persona({ xf, yf, zf = 0, o = 0.6 }: { xf: number; yf: number; zf?: num
   const [x, y] = p(xf, yf, zf);
   return (
     <g transform={`translate(${x.toFixed(1)},${y.toFixed(1)})`} opacity={o}>
-      <circle cx="0" cy="-9.2" r="1.85" fill="#5c5445" />
+      <circle cx="0" cy="-9.2" r="1.85" fill="#454f5e" />
       <path d="M0,-7.3 L0,-3 M0,-6.1 L-2,-4.3 M0,-6.1 L2,-4.3 M0,-3 L-1.7,0 M0,-3 L1.7,0"
-            stroke="#5c5445" strokeWidth="1.05" fill="none" strokeLinecap="round" />
+            stroke="#454f5e" strokeWidth="1.05" fill="none" strokeLinecap="round" />
     </g>
   );
 }
@@ -149,16 +149,16 @@ function Cartela({ anclaje, hacia, titulo, dato }:
   const h = dato ? 25 : 15;
   return (
     <g>
-      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="#211c15" strokeWidth="0.65" />
-      <circle cx={ax} cy={ay} r="1.7" fill="#211c15" />
-      <rect x={bx} y={by - h} width={w} height={dato ? 14 : h} fill="#211c15" />
-      <text x={bx + 7} y={by - h + 10} fill="#f8f3ea" fontFamily="ui-monospace,monospace"
+      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="#0e1b2e" strokeWidth="0.65" />
+      <circle cx={ax} cy={ay} r="1.7" fill="#0e1b2e" />
+      <rect x={bx} y={by - h} width={w} height={dato ? 14 : h} fill="#0e1b2e" />
+      <text x={bx + 7} y={by - h + 10} fill="#f0f3f7" fontFamily="ui-monospace,monospace"
             fontSize="7.6" letterSpacing="1.5">{titulo}</text>
       {dato && (
         <>
-          <rect x={bx} y={by - 11} width={w} height={12} fill="#f8f3ea"
-                stroke="#211c15" strokeWidth="0.6" />
-          <text x={bx + 7} y={by - 2} fill="#211c15" fontFamily="ui-monospace,monospace"
+          <rect x={bx} y={by - 11} width={w} height={12} fill="#f0f3f7"
+                stroke="#0e1b2e" strokeWidth="0.6" />
+          <text x={bx + 7} y={by - 2} fill="#0e1b2e" fontFamily="ui-monospace,monospace"
                 fontSize="7.2" letterSpacing="1.2">{dato}</text>
         </>
       )}
@@ -167,7 +167,7 @@ function Cartela({ anclaje, hacia, titulo, dato }:
 }
 
 /** Cota con flechas. Se dibuja fuera de la geometría, nunca encima. */
-function Cota({ a, b, texto, color = "#7d725f", dx = 0, dy = 0 }:
+function Cota({ a, b, texto, color = "#5f6c80", dx = 0, dy = 0 }:
   { a: [number, number]; b: [number, number]; texto: string; color?: string; dx?: number; dy?: number }) {
   const [x1, y1] = a, [x2, y2] = b;
   const an = Math.atan2(y2 - y1, x2 - x1), f = 4.6;

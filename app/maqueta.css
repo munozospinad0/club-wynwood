@@ -1,0 +1,121 @@
+/*
+ * EL RECORRIDO 3D (components/maqueta/). La escena queda fija a pantalla completa y los slides bajan por encima.
+ * El fondo son cuatro cielos apilados; al cambiar de luz se cruza su opacidad, que es barato en cualquier teléfono.
+ */
+.mq { position: relative; background: var(--tinta); color: #fff; }
+.mq-escena { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
+.mq-cielos i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s linear; }
+.mq-cielos [data-l="dia"] { background: linear-gradient(180deg, #c9dcef 0%, #e4ecf3 46%, #fafaf7 100%); }
+.mq-cielos [data-l="lluvia"] { background: linear-gradient(180deg, #37475d 0%, #5d6e85 52%, #8797ab 100%); }
+.mq-cielos [data-l="tarde"] { background: linear-gradient(180deg, #0e1b2e 0%, #243560 34%, #5b3a78 62%, #c0606c 86%, #f28c78 100%); }
+.mq-cielos [data-l="noche"] { background: radial-gradient(120% 80% at 62% 62%, #1d315a 0%, #14233f 46%, #0b1525 100%); }
+.mq[data-luz="dia"] [data-l="dia"], .mq[data-luz="lluvia"] [data-l="lluvia"], .mq[data-luz="tarde"] [data-l="tarde"], .mq[data-luz="noche"] [data-l="noche"] { opacity: 1; }
+.mq-fija, .mq-fija img, .mq-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mq-fija { opacity: 0; transition: opacity .9s linear; }
+.mq-fija.activa { opacity: 1; }
+.mq-fija img { object-fit: cover; }
+.mq-lista .mq-fija { opacity: 0; transition-delay: .25s; }
+.mq-lienzo { opacity: 0; transition: opacity .7s linear; touch-action: pan-y; cursor: grab; }
+.mq-lienzo:active { cursor: grabbing; }
+.mq-lista .mq-lienzo { opacity: 1; }
+
+/* Un velo solo donde va el texto: a la izquierda en computador, abajo en teléfono. */
+.mq-velo { position: absolute; inset: 0; pointer-events: none; opacity: 1; transition: opacity .8s; }
+.mq-velo::before, .mq-velo::after { content: ""; position: absolute; inset: 0; transition: opacity 1.2s linear; }
+.mq-velo::before { background: linear-gradient(90deg, rgba(11, 21, 37, .62) 0%, rgba(11, 21, 37, .28) 30%, rgba(11, 21, 37, 0) 52%); opacity: 0; }
+.mq-velo::after { background: linear-gradient(90deg, rgba(250, 250, 247, .86) 0%, rgba(250, 250, 247, .5) 28%, rgba(250, 250, 247, 0) 50%); opacity: 1; }
+.mq-oscuro .mq-velo::before { opacity: 1; }
+.mq-oscuro .mq-velo::after { opacity: 0; }
+.mq-con-foto .mq-velo { opacity: 0; }
+
+/* ── los slides ──────────────────────────────────────────────────────────── */
+.mq-slides { position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
+.mq-slide { height: 100vh; height: 100svh; min-height: 520px; display: flex; align-items: center; scroll-margin-top: 0; scroll-snap-align: start; padding: 96px clamp(24px, 5.4vw, 96px) 84px; color: var(--tinta); }
+.mq-slide[data-oscuro] { color: #fff; }
+.mq-texto { max-width: 560px; opacity: 0; transform: translateY(28px); transition: opacity .45s, transform .6s var(--ease-out); }
+.mq-slide.activo .mq-texto { opacity: 1; transform: none; transition: opacity .8s .3s, transform 1s .3s var(--ease-out); }
+.mq-slide.activo :is(a, button) { pointer-events: auto; }
+.mq-con-foto .mq-slide .mq-texto { opacity: 0; transition: opacity .3s; }
+.mq-con-foto .mq-slide :is(a, button) { pointer-events: none; }
+.mq h1 { font-size: clamp(54px, 6.6vw, 116px); line-height: .92; max-width: 8.5em; }
+.mq h2 { font-size: clamp(50px, 5.6vw, 96px); line-height: .95; }
+.mq-linea { margin: 22px 0 0; max-width: 34ch; font-size: clamp(18px, 1.35vw, 22px); line-height: 1.45; }
+.mq-datos { display: flex; gap: 40px; margin: 30px 0 0; }
+.mq-datos dt { font-size: clamp(34px, 3vw, 50px); font-weight: 600; line-height: 1; letter-spacing: -.035em; }
+.mq-datos dd { margin: 8px 0 0; font-size: 16px; line-height: 1.35; max-width: 15ch; }
+.mq-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 34px; }
+.mq-pildora { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 22px 6px 6px; border: 0; border-radius: 999px; background: var(--tinta); color: #fff; font: 500 16.5px/1.1 var(--cuerpo); cursor: pointer; transition: transform .25s var(--ease-out), background .2s; }
+.mq-slide[data-oscuro] .mq-pildora, .mq-blanca { background: #fff; color: var(--tinta); }
+.mq-pildora img { width: 58px; height: 44px; border-radius: 999px; object-fit: cover; }
+.mq-pildora:active { transform: scale(.975); }
+.mq-enlace { font-size: 16.5px; font-weight: 500; text-underline-offset: 5px; text-decoration-thickness: 1.5px; min-height: 44px; display: inline-flex; align-items: center; }
+.mq-nota { margin: 26px 0 0; max-width: 52ch; font-size: 13.5px; line-height: 1.5; opacity: .82; }
+
+/* ── mandos: arriba, abajo, dónde vas y correr solo ──────────────────────── */
+.mq-mandos { position: absolute; z-index: 4; right: 24px; top: 50%; transform: translateY(-50%); display: grid; justify-items: center; gap: 12px; transition: opacity .3s; }
+.mq-con-foto .mq-mandos { opacity: 0; pointer-events: none; }
+.mq-redondo { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 999px; background: #fff; color: var(--tinta); cursor: pointer; box-shadow: 0 6px 20px rgba(14, 27, 46, .18); transition: transform .25s var(--ease-out), opacity .2s; }
+.mq-redondo:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.mq-redondo:not(:disabled):active { transform: scale(.94); }
+.mq-mandos ol { list-style: none; margin: 0; padding: 0; display: grid; justify-items: center; }
+.mq-mandos li button { position: relative; display: grid; place-items: center; width: 44px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; }
+.mq-mandos li button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: var(--tinta); opacity: .38; transition: height .4s var(--ease-out), opacity .3s, background 1s; }
+.mq-oscuro .mq-mandos li button::before { background: #fff; opacity: .55; }
+.mq-mandos li [aria-current]::before { height: 24px; opacity: 1; }
+.mq-mandos li [aria-current] { height: 40px; }
+.mq-avance { position: absolute; left: 50%; top: 50%; width: 8px; height: 24px; margin: -12px 0 0 -4px; border-radius: 99px; background: var(--rojo); transform-origin: 50% 0; animation: mq-avance linear both; }
+@keyframes mq-avance { from { transform: scaleY(0); } }
+.mq-pista { position: absolute; z-index: 3; right: 96px; bottom: 34px; margin: 0; padding: 9px 16px; border-radius: 999px; background: rgba(14, 27, 46, .72); color: #fff; font-size: 14.5px; pointer-events: none; animation: mq-pista 5.5s 2.6s both; }
+@keyframes mq-pista { 0% { opacity: 0; transform: translateX(12px); } 12%, 84% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* ── la foto real, a pantalla completa ───────────────────────────────────── */
+.mq-foto { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 28px clamp(20px, 4vw, 56px); pointer-events: none; animation: mq-entra .5s 1.6s both; }
+.mq-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.mq-foto p { margin: 0; padding: 12px 18px; border-radius: 999px; background: rgba(14, 27, 46, .78); color: #fff; font-size: 15.5px; line-height: 1.3; }
+.mq-foto .mq-pildora { padding-inline: 20px 24px; pointer-events: auto; }
+@keyframes mq-entra { from { opacity: 0; transform: translateY(10px); } }
+.mq-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (hover: hover) and (pointer: fine) {
+  .mq-redondo:not(:disabled):hover, .mq-pildora:hover { transform: translateY(-2px); }
+}
+
+/* ── vertical: la maqueta arriba, el texto abajo ─────────────────────────── */
+@media (max-aspect-ratio: 9/10), (max-width: 760px) {
+  .mq-velo::before { background: linear-gradient(0deg, rgba(11, 21, 37, .93) 0%, rgba(11, 21, 37, .74) 30%, rgba(11, 21, 37, 0) 58%); }
+  .mq-velo::after { background: linear-gradient(0deg, rgba(250, 250, 247, .97) 0%, rgba(250, 250, 247, .84) 30%, rgba(250, 250, 247, 0) 56%); }
+  .mq-slide { align-items: flex-end; padding: 90px 22px 104px; }
+  .mq-slide:first-child { padding-bottom: 34px; }
+  .mq-texto { max-width: none; width: 100%; padding-right: 44px; }
+  .mq-slide:first-child .mq-texto { padding-right: 0; }
+  .mq h1 { font-size: clamp(46px, 13.4vw, 84px); }
+  .mq h2 { font-size: clamp(42px, 12vw, 76px); }
+  .mq-linea { margin-top: 12px; font-size: 17px; line-height: 1.42; max-width: 36ch; }
+  .mq-datos { gap: 28px; margin-top: 16px; }
+  .mq-datos dt { font-size: 31px; }
+  .mq-datos dd { margin-top: 4px; font-size: 14.5px; }
+  .mq-acciones { margin-top: 18px; gap: 10px 16px; }
+  .mq-slide:first-child .mq-acciones { display: grid; margin-top: 22px; }
+  .mq-pildora { min-height: 50px; font-size: 16px; padding-right: 18px; }
+  .mq-pildora img { width: 50px; height: 38px; }
+  .mq-enlace { font-size: 15.5px; }
+  .mq-nota { margin-top: 12px; font-size: 12.5px; }
+  .mq-mandos { right: 8px; top: auto; bottom: 112px; transform: none; gap: 6px; }
+  .mq-mandos ol, .mq-mandos .mq-redondo:first-child { display: none; }
+  .mq[data-slide="inicio"] .mq-mandos { opacity: 0; pointer-events: none; }
+  .mq-pista { right: auto; left: 22px; top: 88px; bottom: auto; }
+  .mq-foto { flex-direction: column; align-items: stretch; justify-content: flex-end; padding: 20px 16px 26px; }
+  .mq-foto p { text-align: center; }
+  .mq-foto .mq-pildora { justify-content: center; }
+}
+@media (max-height: 620px) and (min-aspect-ratio: 9/10) {
+  .mq-slide { padding-block: 78px 24px; }
+  .mq h1, .mq h2 { font-size: clamp(38px, 9vh, 60px); }
+  .mq-linea { margin-top: 12px; font-size: 16.5px; }
+  .mq-datos, .mq-acciones { margin-top: 16px; }
+  .mq-mandos ol, .mq-solo { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mq-cielos i, .mq-fija, .mq-lienzo, .mq-texto, .mq-slide.activo .mq-texto { transition: opacity .2s linear; transform: none; }
+  .mq-pista, .mq-foto, .mq-avance { animation: none; }
+}

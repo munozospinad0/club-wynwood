@@ -44,7 +44,7 @@ export default function Laminas({
 
   return (
     <section aria-label={es ? "Láminas técnicas" : "Technical drawings"}
-             style={{ background: "#eae4da", borderBottom: "1px solid var(--regla)" }}>
+             style={{ background: "#dde3eb", borderBottom: "1px solid var(--regla)" }}>
       <div className="reja" style={{ paddingTop: 54 }}>
         <div className="ojo" style={{ paddingBottom: 20 }}>
           {es ? "Las láminas técnicas" : "Technical drawings"}
@@ -64,12 +64,11 @@ export default function Laminas({
                       style={{
                         background: "transparent", border: 0, cursor: "pointer",
                         textAlign: "left", padding: "0 44px 16px 0",
-                        borderBottom: `2px solid ${activa ? "var(--ocre)" : "transparent"}`,
+                        borderBottom: `2px solid ${activa ? "var(--acento)" : "transparent"}`,
                         marginBottom: -1, font: "inherit",
                       }}>
                 <div style={{
-                  fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".16em",
-                  textTransform: "uppercase",
+                  fontSize: 15, fontWeight: 500,
                   color: activa ? "var(--tinta)" : "var(--texto-3)",
                 }}>{z.n}</div>
                 <div style={{ fontSize: 12, color: "var(--texto)", paddingTop: 5 }}>{z.d}</div>

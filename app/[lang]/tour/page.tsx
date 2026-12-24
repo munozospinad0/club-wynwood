@@ -1,13 +1,12 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { asIdioma, BASE, IDIOMAS, type Idioma } from "@/lib/i18n";
-import { FICHA, VENUE, USOS } from "@/lib/venue";
-import Recorrido from "@/components/Recorrido";
+import { asIdioma, BASE, href, IDIOMAS, type Idioma } from "@/lib/i18n";
+import { VENUE, USOS } from "@/lib/venue";
 import Formulario from "@/components/Formulario";
-import BotonRecorrido from "@/components/BotonRecorrido";
-import { Simbolo } from "@/components/Marca";
+import Maqueta from "@/components/maqueta/Maqueta";
 import RecorridoAPie from "@/components/RecorridoAPie";
 import { foto } from "@/lib/fotos";
+import "@/app/maqueta.css";
 import "@/app/landing.css";
 import "@/app/recorrido-a-pie.css";
 
@@ -77,95 +76,10 @@ export default async function Landing({ params }: { params: Promise<{ lang: stri
   const es = lang === "es";
   const t = TEXTO[lang];
 
-  /**
-   * Las cuatro cifras que deciden, sacadas de la ficha verificada.
-   *
-   * Se recorta en el primer separador porque la ficha guarda el dato completo
-   * —«~4 000 ft² · 372 m² · paja, cuatro aguas»— y eso, puesto en fila en una
-   * portada, deja de ser una cifra y pasa a ser una frase: rompe el ritmo y ya
-   * no se lee de un vistazo. El detalle entero sigue estando en la ficha
-   * técnica; aquí solo hace falta lo que se escanea. La fuente sigue siendo
-   * `venue.ts`, así que no hay una segunda versión de la verdad.
-   */
-  /**
-   * ⚠️ Se parte por «·» y NUNCA por la coma a secas: en inglés la coma es el
-   * separador de millares, así que «~22,000 sq ft» se quedaba en «~22». Solo
-   * después, si lo que queda sigue siendo una frase, se corta en la coma.
-   */
-  const corta = (v: string) => {
-    const primero = v.split("·")[0].trim();
-    return primero.length > 18 ? primero.split(",")[0].trim() : primero;
-  };
-  const clave = ["superficie", "aforo", "techada", "cabanas"] as const;
-  const cifras = clave
-    .map((c) => FICHA.find((f) => f.clave === c))
-    .filter((f): f is NonNullable<typeof f> => Boolean(f));
-
   return (
     <>
-      {/* ── la promesa, y la única pregunta que se hace ────────────────── */}
-      <section className="lp-hero">
-        <div className="lp-hero-txt">
-          <p className="ojo">{t.ojo}</p>
-          <h1 className="lp-h1">{t.h1}</h1>
-          <p className="lp-lead">{t.lead}</p>
-
-          <ul className="lp-cifras">
-            {cifras.map((f) => (
-              <li key={f.clave}>
-                <strong>{corta(es ? f.valorEs : f.valorEn)}</strong>
-                <span className="ojo">{es ? f.es : f.en}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="lp-acciones">
-            <BotonRecorrido lang={lang} />
-            <a href="#pedir" className="boton boton-fantasma">{t.cta2}</a>
-          </div>
-
-          <p className="lp-nota">
-            {es
-              ? "El exterior y el edificio ya están disponibles; el edificio se alquila aparte."
-              : "The outdoor venue and the building are available now; the building is rented separately."}
-          </p>
-        </div>
-
-        {/**
-          * LA PRIMERA IMAGEN ES UN EVENTO MONTADO, NO LA FACHADA.
-          *
-          * Aquí estaba el edificio visto desde NW 1st Ct: una nave industrial,
-          * una reja y una calle vacía. Como fotografía documental está bien y
-          * dice una verdad útil —por dónde entra la carga—, pero es la primera
-          * imagen que ve alguien que acaba de hacer clic en un anuncio de
-          * «jardín de eventos al aire libre», y lo que le enseñaba era un
-          * polígono. La primera imagen de una landing no documenta: contesta
-          * «¿es esto lo que buscaba?».
-          *
-          * Esta contesta que sí y de paso demuestra lo único que un productor
-          * necesita creerse: que del techo cuelgan truss, focos y altavoces de
-          * verdad. La fachada no desaparece, baja a la tira de abajo con su pie
-          * de carga intacto.
-          */}
-        <figure className="lp-foto">
-          {/* palapa-sonido.jpg era el mismo archivo que palapa-montaje.jpg; queda uno (lib/fotos.ts). */}
-          <Image
-            src={foto("montaje").src}
-            alt={es
-              ? "Un evento montado bajo el pabellón: cabina de DJ, congas, torres de altavoces y truss con focos colgado de los cabios"
-              : "An event rigged under the Pavilion: a DJ booth, congas, speaker stacks and a lighting truss hung from the rafters"}
-            width={1600}
-            height={1200}
-            priority
-            quality={70}
-            sizes="(max-width: 900px) 100vw, 48vw"
-          />
-          <figcaption className="ojo">{t.pieFoto}</figcaption>
-        </figure>
-      </section>
-
-      {/* ── el recorrido: lo que ningún competidor tiene ────────────────── */}
-      <Recorrido lang={lang} />
+      {/* ── la maqueta en 3D: lo que ningún competidor tiene. El botón lleva al formulario de esta misma página ── */}
+      <Maqueta lang={lang} destino="pedir" enlaces={{ jardin: href("jardin", lang), pabellon: href("tikiHut", lang) }} />
 
       {/**
         * EL RECORRIDO A PIE (10-nov-2026), en lugar de la tira de tres fotos.
@@ -249,7 +163,7 @@ export default async function Landing({ params }: { params: Promise<{ lang: stri
             {/* Sin teléfono ni correo debajo (Daniel, 11-sep-2026: «no les
                 pongas la posibilidad de pasar sin llenar el formulario»).
                 Al enviarlo, el propio formulario lleva a WhatsApp. */}
-            <Formulario lang={lang} idPrefijo="lp" />
+            <div className="lp-form"><Formulario lang={lang} idPrefijo="lp" /></div>
           </div>
 
           <aside className="lp-despues">
@@ -274,12 +188,6 @@ export default async function Landing({ params }: { params: Promise<{ lang: stri
         </div>
       </section>
 
-      <footer className="lp-pie">
-        <Simbolo tam={20} />
-        <span className="ojo">
-          Club Wynwood · {VENUE.direccion.calle}, {VENUE.direccion.ciudad} {VENUE.direccion.region} {VENUE.direccion.cp} · clubwynwood.com
-        </span>
-      </footer>
     </>
   );
 }

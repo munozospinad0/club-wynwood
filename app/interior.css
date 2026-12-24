@@ -1,11 +1,4 @@
-/*
- * LAS PÁGINAS INTERIORES (29-sep-2026). Daniel: «no tienen nada visual, son solo texto vacío».
- *
- * Mismo sistema que el resto del sitio —papel, tinta, ocre, esquinas rectas, reglas de 1 px, sin
- * sombras—, pero el texto ya no va solo: la foto principal sube al lado del titular y los primeros
- * bloques van en filas foto + texto, alternando el lado. Todo lo que no cabe en una fila queda
- * debajo en dos columnas, como antes.
- */
+/* LAS PÁGINAS INTERIORES. Mismo sistema de la portada (app/globals.css): foto grande al lado del titular en cursiva y filas foto + texto que alternan. */
 
 /* ── marco de foto: la proporción se reserva antes de que llegue la imagen (sin saltos) ── */
 .int-marco {
@@ -13,14 +6,14 @@
   aspect-ratio: 3 / 2;
   overflow: hidden;
   background: var(--papel-3);
+  border-radius: var(--radio);
 }
-.int-marco img { filter: saturate(.94) contrast(1.04); }
 .int-marco--cuadro { aspect-ratio: 1 / 1; }
 .int-marco--tarjeta { aspect-ratio: 4 / 3; }
 
 .int-pie {
   padding-top: 12px;
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.5;
   color: var(--texto);
   max-width: 60ch;
@@ -41,8 +34,9 @@
      lo último en pintarse —6,1 s en /en/corporate-events contra 1,5 s del texto—. A estas páginas llegan
      los anuncios y Google puntúa esa espera; así asoma en la primera pantalla sin retrasarla. */
   .int-cabeza { gap: 28px; padding-block: 20px 56px; }
-  .int-heroe { margin-inline: -32px; }
-  .int-heroe .int-pie { padding-inline: 32px; }
+  .int-heroe { margin-inline: -22px; }
+  .int-heroe .int-marco { border-radius: 0; }
+  .int-heroe .int-pie { padding-inline: 22px; }
 }
 @media (min-width: 900px) {
   .int-cabeza {
@@ -51,8 +45,8 @@
     align-items: end;
     padding-block: 28px 80px;
   }
-  .int-cabeza h1 { font-size: clamp(44px, 4.6vw, 74px); }
-  .int-heroe .int-marco { aspect-ratio: 5 / 4; }
+  .int-cabeza h1 { font-size: clamp(52px, 5.4vw, 92px); }
+  .int-heroe .int-marco { aspect-ratio: 5 / 4.4; }
 }
 
 /* ── filas foto + texto ── */
@@ -66,17 +60,17 @@
 .int-fila + .int-fila { border-top: 1px solid var(--regla); }
 .int-fila-foto { margin: 0; }
 .int-fila-texto h2 {
-  font-size: clamp(27px, 2.5vw, 38px);
-  line-height: 1.06;
+  font-size: clamp(34px, 3.4vw, 54px);
+  line-height: 1.0;
   margin-bottom: 16px;
   max-width: 20ch;
 }
 .int-fila-texto p {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.7;
-  color: #4a4335;
-  max-width: 56ch;
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: var(--texto);
+  max-width: 54ch;
 }
 @media (min-width: 900px) {
   .int-fila {
@@ -107,12 +101,12 @@
   margin-bottom: 12px;
 }
 /* Si sobra un solo bloque ocupa la fila entera: el ancho de lectura lo pone el texto, no la rejilla. */
-.int-resto p { margin: 0; font-size: 15px; line-height: 1.68; color: #4a4335; max-width: 68ch; }
+.int-resto p { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--texto); max-width: 68ch; }
 
 /* Los enlaces de un bloque a las páginas que su texto nombra. */
 .int-fila-texto .int-enlaces,
 .int-resto .int-enlaces { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; font-size: 14px; }
-.int-enlaces a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--ocre); text-underline-offset: 4px; }
+.int-enlaces a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 4px; }
 
 /* ── el entorno: el predio sobre la manzana, al lado de sus cifras ── */
 .int-entorno {
@@ -153,7 +147,7 @@
   letter-spacing: -.01em;
   line-height: 1.3;
 }
-.faq-fila p { margin: 0; font-size: 15px; line-height: 1.66; color: #4a4335; max-width: 62ch; }
+.faq-fila p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--texto); max-width: 62ch; }
 .faq-foto { display: none; margin: 0; }
 /* En el teléfono la introducción de la FAQ es corta y la foto pasaba a ser lo más grande de la pantalla:
    2,8-3,0 s de LCP (4G lento, CPU 4x) en una página que también recibe clics de anuncios. Ahí se lee. */
@@ -181,11 +175,11 @@
 .int-tarjeta { display: block; color: var(--tinta); text-decoration: none; }
 .int-tarjeta .int-marco { margin-bottom: 12px; }
 .int-tarjeta img { transition: transform .6s var(--ease-out); }
-.int-tarjeta-t { display: block; font-size: 15px; line-height: 1.4; text-wrap: balance; }
-.int-tarjeta:focus-visible { outline: 2px solid var(--ocre); outline-offset: 4px; }
+.int-tarjeta-t { display: flex; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.int-tarjeta:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
   .int-tarjeta:hover img { transform: scale(1.03); }
-  .int-tarjeta:hover .int-tarjeta-t { text-decoration: underline; text-decoration-color: var(--ocre); text-underline-offset: 4px; }
+  .int-tarjeta:hover .int-tarjeta-t { text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .int-tarjeta img { transition: none; }
@@ -199,3 +193,6 @@
   text-decoration: none;
   border-bottom: 1px solid var(--regla);
 }
+
+.int-tarjeta-t svg, .int-faq svg { flex: none; color: var(--acento); vertical-align: -4px; }
+.int-faq svg { margin-left: 8px; }

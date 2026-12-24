@@ -104,7 +104,7 @@ export function objeto(u: Comunes, o: { gente?: boolean; cae?: number; corte?: b
     vertexShader: /* glsl */ `attribute vec3 color; attribute float aTurno, aSombra; attribute vec3 aRopa;
       varying vec3 vC; varying float vX; uniform vec3 uSol, uCielo, uLamp; uniform float uEntra, uT, uBaile, uCae;
       void main() {
-        float e = clamp(uEntra * 1.6 - aTurno * 0.6, 0.0, 1.0); float k = e <= 0.0 ? 0.0 : 1.0 + 2.2 * pow(e - 1.0, 3.0) + 1.2 * pow(e - 1.0, 2.0);
+        float e = clamp(uEntra * 1.6 - aTurno * 0.6, 0.0, 1.0); float m = e - 1.0; float k = e <= 0.0 ? 0.0 : 1.0 + 2.2 * m * m * m + 1.2 * m * m;   // sin pow(): con base negativa cada GPU da otra cosa
         vec3 q = position; vec3 base = color;
         #ifdef GENTE
           float f = aTurno * 57.0; q.y *= 1.0 + 0.012 * sin(uT * 1.7 + f);

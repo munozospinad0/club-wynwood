@@ -107,7 +107,7 @@ html:has(.mq) { scroll-snap-type: y proximity; }
   .mq-mandos ol, .mq-mandos .mq-redondo:first-child { display: none; }
   .mq[data-slide="inicio"] .mq-mandos { opacity: 0; pointer-events: none; }
   .mq-pista { right: auto; left: 22px; top: 88px; bottom: auto; }
-  .mq-foto { flex-direction: column; align-items: stretch; justify-content: flex-end; padding: 20px 16px 26px; }
+  .mq-foto { flex-direction: column; align-items: stretch; justify-content: flex-end; padding: 20px 16px 100px; }
   .mq-foto p { text-align: center; }
   .mq-foto .mq-pildora { justify-content: center; }
 }

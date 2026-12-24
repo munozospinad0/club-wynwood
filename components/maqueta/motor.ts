@@ -218,7 +218,7 @@ export class Motor {
   // ── bucle ────────────────────────────────────────────────────────────────
   private arrancar() { if (!this.cuadro && this.listo && this.visible && this.vivo) { this.antes = performance.now(); this.cuadro = requestAnimationFrame(this.paso); } }
   private paso = (ahora: number) => {
-    this.cuadro = 0; if (!this.vivo || !this.visible) return; const real = (ahora - this.antes) / 1000; const dt = Math.min(0.05, real); this.antes = ahora; this.t += dt; this.dibujar(dt); this.cuidar(real);
+    this.cuadro = 0; if (!this.vivo || !this.visible) return; const real = (ahora - this.antes) / 1000; const dt = Math.min(0.1, real); this.antes = ahora; this.t += dt; this.dibujar(dt); this.cuidar(real);
     this.cuadro = requestAnimationFrame(this.paso);
   };
   /** Si el equipo no llega a unos 40 cuadros por segundo, baja la resolución por pasos en vez de trabarse. */

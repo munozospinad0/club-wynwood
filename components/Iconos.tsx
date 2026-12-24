@@ -50,3 +50,6 @@ export function Pausa({ tam = 20 }: P) {
 export function Flecha({ tam = 20 }: P) {
   return <svg {...base(tam)} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 }
+export function Visto({ tam = 17 }: P) {
+  return <svg {...base(tam)} strokeWidth={2.4} style={{ verticalAlign: -3, marginRight: 8 }}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>;
+}

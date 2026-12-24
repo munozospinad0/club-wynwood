@@ -26,7 +26,7 @@ const F = "/maqueta/fotos/";
 export const SLIDES: Slide[] = [
   {
     id: "inicio", luz: "tarde", oscuro: true,
-    camara: { mira: [62, 2, 150], az: 37, el: 26, dist: 350, lado: 0.135, alto: -0.01 }, movil: { mira: [60, 0, 156], az: 33, el: 35, dist: 520, lado: 0, alto: 0.2 },
+    camara: { mira: [62, 2, 150], az: 31, el: 24, dist: 352, lado: 0.168, alto: 0 }, movil: { mira: [60, 0, 156], az: 33, el: 35, dist: 520, lado: 0, alto: 0.2 },
     escena: { luces: 1 },
     titulo: { es: "Jardín abierto. Techo cuando hace falta.", en: "Open garden. A roof when you need one." },
     linea: { es: "Un lugar al aire libre para tu evento en Wynwood, Miami.", en: "An outdoor venue for your event in Wynwood, Miami." },
@@ -53,7 +53,7 @@ export const SLIDES: Slide[] = [
   },
   {
     id: "lluvia", luz: "lluvia", oscuro: true,
-    camara: { mira: [31, 9, 172], az: 196, el: 4, dist: 64, fov: 52, lado: 0.12 }, movil: { mira: [31, 9, 172], az: 192, el: 5, dist: 64, fov: 66, lado: 0, alto: 0.15 },
+    camara: { mira: [31, 9, 172], az: 189, el: 4, dist: 64, fov: 52, lado: 0.12 }, movil: { mira: [31, 9, 172], az: 192, el: 5, dist: 64, fov: 66, lado: 0, alto: 0.15 },
     escena: { mesas: 1, bajoTecho: 1, lluvia: 1, luces: 0.7 },
     titulo: { es: "Si llueve, sigue la fiesta.", en: "If it rains, the party goes on." },
     linea: { es: "El Pabellón cubre la lluvia que cae derecha. Con viento, se suman cortinas laterales.", en: "The Pavilion handles rain that falls straight down. On a windy day, add side walls." },
@@ -61,7 +61,7 @@ export const SLIDES: Slide[] = [
   },
   {
     id: "montaje", luz: "tarde", oscuro: true,
-    camara: { mira: [42, 4, 118], az: -63, el: 31, dist: 158, lado: 0.12 }, movil: { mira: [34, 4, 120], az: -60, el: 38, dist: 240, lado: 0, alto: 0.16 },
+    camara: { mira: [44, 4, 120], az: -47, el: 34, dist: 158, lado: 0.12 }, movil: { mira: [36, 4, 120], az: -46, el: 40, dist: 240, lado: 0, alto: 0.16 },
     escena: { camion: 1, barra: 1, coctel: 1, luces: 0.55 },
     titulo: { es: "Tú traes la producción.", en: "You bring the production." },
     linea: { es: "Tu catering, tu barra, tu DJ. La carga entra por su propio portón en NW 1st Ct.", en: "Your caterer, your bar, your DJ. Load-in has its own gate on NW 1st Ct." },

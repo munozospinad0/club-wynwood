@@ -1,6 +1,6 @@
 "use client";
 
-import { Flecha } from "@/components/Iconos";
+import { Flecha, Visto } from "@/components/Iconos";
 import { useState } from "react";
 import type { Idioma } from "@/lib/i18n";
 
@@ -73,7 +73,7 @@ export default function Calculadora({ lang }: { lang: Idioma }) {
   };
 
   return (
-    <div style={{ border: "1px solid var(--regla)", background: "var(--papel)" }}>
+    <div style={{ borderRadius: 24, background: "#fff", boxShadow: "0 18px 50px rgba(14, 27, 46, .10)" }}>
       <div style={{ padding: "26px 26px 22px", borderBottom: "1px solid var(--regla)" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 18 }}>
           <div>
@@ -130,8 +130,8 @@ export default function Calculadora({ lang }: { lang: Idioma }) {
                               alignItems: "baseline", padding: "11px 0",
                               borderBottom: "1px solid var(--regla)" }}>
                   <span style={{ fontSize: 14.5,
-                                 color: o.cabe ? "var(--tinta)" : "var(--texto-3)" }}>
-                    {o.cabe ? "✓ " : "· "}{es ? e.es : e.en}
+                                 color: o.cabe ? "var(--tinta)" : "var(--texto)" }}>
+                    {o.cabe && <Visto />}{es ? e.es : e.en}
                     <span style={{ color: "var(--texto)", fontSize: 13 }}>
                       {" "}— {e.sqft.toLocaleString(es ? "es-ES" : "en-US")} {es ? "ft²" : "sq ft"}
                     </span>

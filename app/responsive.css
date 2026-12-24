@@ -66,6 +66,16 @@
   h2 { font-size: clamp(24px, 6.4vw, 36px); }
 }
 
+/* ---------- CIFRAS DE LAS INTERIORES ---------- */
+@media (max-width: 720px) {
+  /* La franja de cifras de app/[lang]/[slug]/page.tsx: dos por fila en lugar de una debajo de otra. */
+  section > div[style*="display: flex"] > div,
+  section > div[style*="display:flex"] > div {
+    flex: 1 1 45% !important;
+    padding: 18px 16px !important;
+  }
+}
+
 /* ---------- PESTAÑAS DE LAS LÁMINAS ---------- */
 @media (max-width: 620px) {
   /* Las tres pestañas no caben en una línea: se dejan deslizar en vez de

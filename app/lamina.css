@@ -1451,6 +1451,8 @@
   text-overflow: ellipsis;
 }
 .lam.cine .lam-foto.postal figcaption { font-size: 10.5px; }
+/* En el teléfono el pie ocupa dos líneas (arriba) y con 34 px la primera caía encima de la foto. */
+@media (max-width: 860px) { .lam.cine .lam-foto.postal .lam-foto-marco { padding-bottom: 50px; } .lam.cine .lam-foto.postal img { max-height: calc(100% - 60px); } }
 /* Con la foto encima, la marca se esconde: señalaria un punto del dibujo que
    no se ve. */
 .lam-foto.visible ~ * .lam-guia-punto { opacity: 0; }

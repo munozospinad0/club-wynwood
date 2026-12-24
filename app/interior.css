@@ -8,6 +8,7 @@
 .int-portada .int-migas > span:last-child { color: #fff; }
 .int-portada-in { width: 100%; padding-block: 30px 56px; display: flex; flex-direction: column; align-items: flex-start; }
 .int-portada h1 { margin-top: auto; padding-top: 48px; color: #fff; }
+.int-portada h1 span { display: block; }
 .int-portada h1 small { display: block; padding-bottom: 18px; font: 500 19px/1.35 var(--cuerpo); letter-spacing: -.005em; color: var(--coral); }
 .int-portada-p { margin: 22px 0 0; max-width: 40ch; font-size: 18px; color: #cdd7e6; }
 .int-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
@@ -33,19 +34,22 @@
   .int-portada-in { padding-block: 20px 34px; }
   .int-portada h1 { padding-top: 34px; font-size: clamp(42px, 12vw, 64px); }
   .int-portada h1 small { padding-bottom: 12px; font-size: 17px; }
-  .int-acciones { margin-top: 26px; }
-  .int-acciones .boton { padding-inline: 20px; font-size: 16px; }
+  .int-acciones { gap: 8px; margin-top: 26px; }
+  .int-acciones .boton { padding-inline: 18px; gap: 8px; font-size: 16px; }
   .int-heroe { aspect-ratio: 6 / 5; }
   .int-heroe figcaption { padding-inline: 22px; text-align: left; font-size: 13px; }
   .int-cifras { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 8px; }
   .int-cifras div, .int-cifras div + div { padding: 16px 12px 16px 0; border-left: 0; }
   .int-cifras div:nth-child(n + 3) { border-top: 1px solid var(--regla-osc); }
-  .int-cifras div:nth-child(odd):last-child { grid-column: 1 / -1; }
+  /* Con tres, en una sola fila: dos y una suelta dejaba un hueco. */
+  .int-cifras:has(div:nth-child(3):last-child) { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .int-cifras:has(div:nth-child(3):last-child) div { border-top: 0; }
+  .int-cifras:has(div:nth-child(3):last-child) dd { font-size: 21px; }
 }
 
 /* ── la respuesta: el párrafo que citan los buscadores, con cuerpo de entrada ── */
 .int-lede { padding-block: 96px 88px; }
-.int-lede .respuesta { margin: 0; max-width: 33em; font-size: clamp(20px, 2vw, 27px); line-height: 1.45; letter-spacing: -.012em; color: var(--tinta); }
+.int-lede .respuesta { margin: 0; max-width: 38em; font-size: clamp(20px, 2vw, 27px); line-height: 1.45; letter-spacing: -.012em; color: var(--tinta); }
 
 /* ── fotos ── */
 .int-foto { margin: 0; }
@@ -160,7 +164,7 @@
 
 /* ── preguntas frecuentes, en tres grupos ── */
 .faq-rejilla { display: grid; gap: 22px; padding-block: 72px 0; }
-.faq-grupo:last-of-type { padding-bottom: 104px; }
+.faq-grupo + .po-pedir { margin-top: 104px; }
 .faq-grupo .int-foto { display: none; }
 .faq-grupo summary h3 { font-size: 19px; font-weight: 500; line-height: 1.35; color: var(--tinta); }
 @media (min-width: 900px) {

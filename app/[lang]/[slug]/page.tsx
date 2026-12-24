@@ -329,7 +329,8 @@ function Portada({ lang, miga, ojo, titular, foto, cifras, texto }: {
     <header className="noche int-portada">
       <div className="reja int-portada-in">
         <Migas lang={lang} nombre={miga} />
-        <h1><small>{ojo}</small> {titular}</h1>
+        {/* Una frase por línea: «Cásate entre palmeras. / Si llueve, hay techo.» */}
+        <h1><small>{ojo}</small> {titular.split(/(?<=\.) /).map((f) => <span key={f}>{f} </span>)}</h1>
         {texto && <p className="int-portada-p">{texto}</p>}
         {/* 24-sep: la primera solicitud real entró por una página así (/en/company-holiday-party) y tuvo que bajar
             cuatro pantallas para encontrar dónde pedir fecha. El botón va donde ya decidió leer. */}
@@ -346,7 +347,9 @@ function Portada({ lang, miga, ojo, titular, foto, cifras, texto }: {
             fill
             quality={70}
             priority
-            sizes="(min-width: 900px) 58vw, 100vw"
+            // En el teléfono se pide la de 640 px y no la de 1080: es lo último grande que se pinta y a estas páginas llegan los
+            // anuncios. Medido el 24-dic (4G lento, CPU 4x): a 100vw tardaba 3,1 s.
+            sizes="(min-width: 900px) 58vw, 55vw"
             style={{ objectFit: "cover", objectPosition: foto.encuadre }}
           />
           <figcaption>{foto.pie}</figcaption>

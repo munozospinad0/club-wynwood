@@ -1496,7 +1496,7 @@ export const PAGINAS: Pagina[] = [
         },
       },
       {
-        titulo: { es: "Para qué fiesta es esta página, y para cuál no", en: "Who this page is for, and who it isn't" },
+        titulo: { es: "Para qué fiesta es, y para cuál no", en: "Which party fits here, and which doesn't" },
         corto: {
           es: "Para una fiesta sentada de 150 a 300 personas, con el Jardín y el Pabellón juntos. Con menos, basta el Pabellón.",
           en: "For a seated party of 150 to 300, using the Garden and the Pavilion together. With fewer guests, the Pavilion is enough.",

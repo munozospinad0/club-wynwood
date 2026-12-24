@@ -35,22 +35,23 @@ type Uso =
  * bloques, en orden. Antes las escogía una búsqueda de palabras en el texto y casi todas las páginas acababan con las mismas
  * tres. La segunda se ve a lo ancho: que tenga al menos 1.500 px. No entran `fachada` ni `fachada-diagonal` (piso
  * mojado), `paseo-pabellon` ni `portada-dron` (losas manchadas), `contexto` (rótulos de una inmobiliaria encima) ni `bajo-pabellon` (hojas en el piso).
+ * `mural-lateral` (el gorila) es obra de otro: acompaña, nunca abre una página ni va a lo ancho.
  */
 const FOTOS_DE: Partial<Record<ClaveRuta, [Uso, ...Uso[]]>> = {
   jardin: ["entrada-jardin", "patio-mural", "lounge", "pabellon-frente"],
   tikiHut: ["pabellon-frente", "pabellon-dron", "lounge", "montaje"],
   bodas: ["aerea-palapa", "pabellon-frente", "lounge", "patio-mural"],
   corporativo: ["patio-mural", "noche", "mural-lateral", "montaje"],
-  produccion: ["mural-lateral", "entrada-jardin", "pabellon-frente", "puerta"],
+  produccion: ["palmeras", "entrada-jardin", "pabellon-frente", "puerta"],
   guia: ["pabellon-dron"],
   quinces: ["noche", "entrada-jardin", "bajo-palapa", "lounge"],
   aforos: ["cenital", "lote", "lounge", "cabanas-fila"],
   popups: ["patio-mural", "noche", "mural-lateral", "montaje"],
   graduaciones: ["bajo-palapa", "pabellon-frente", "noche", "lounge"],
   pequenos: ["lounge", "pabellon-dron", "bajo-palapa", "cabanas-fila"],
-  artbasel: ["mural-lateral", "skyline", "puerta", "pabellon-dron"],
+  artbasel: ["skyline", "patio-mural", "puerta", "pabellon-dron"],
   finDeAno: ["montaje", "noche", "palmeras", "lounge"],
-  barrio: ["skyline", "mural-lateral", "lote", "patio-mural"],
+  barrio: ["skyline", "patio-mural", "lote", "mural-lateral"],
   offsite: ["cenital", "pabellon-dron", "cabanas-fila", "lounge"],
   cumpleanosAdultos: ["noche", "montaje", "cenital", "lounge"],
   bodasIntimas: ["pabellon-dron", "pabellon-frente", "puerta", "lounge"],

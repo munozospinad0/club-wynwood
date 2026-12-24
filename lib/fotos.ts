@@ -114,7 +114,7 @@ export const FOTOS: Foto[] = [
     punto: { x: 72, y: 128, rumbo: 225 },
     alt: { es: "El paseo de losas con juntas de césped, las palmeras reales y el Pabellón al fondo",
            en: "The slab walkway with turf joints, the royal palms and the Pavilion behind" } },
-  { id: "patio-mural", src: "/fotos/cw-44-patio-mural.webp", w: 1920, h: 1440, zona: "jardin", tipo: "real", fuente: SESION_SIN_NOMBRE,
+  { id: "patio-mural", src: "/fotos/cw-44-patio-seco.webp", w: 1920, h: 1440, zona: "jardin", tipo: "real", fuente: SESION_PISO,
     punto: { x: 8, y: 114, rumbo: 90 },
     alt: { es: "El apron pavimentado junto a la fachada, con el mural de punta a punta",
            en: "The paved apron along the façade, with the mural from end to end" } },
@@ -264,6 +264,17 @@ export const fotoPorSrc = (src: string) => POR_SRC.get(src);
 
 /** La galería: todas las que se enseñan, en el orden de `ZONAS` y, dentro de cada zona, de la lista. */
 export const GALERIA: Foto[] = ZONAS.flatMap((z) => FOTOS.filter((f) => f.zona === z.clave && f.galeria !== false));
+
+/**
+ * «Todas» abre con estas doce y sigue con el resto (23-dic-2026). Por zonas, las primeras eran seis vistas seguidas del
+ * mismo paseo y nadie llegaba a ver un evento montado.
+ */
+const PRIMERO = ["lounge", "pabellon-dron", "noche", "patio-mural", "bajo-palapa", "entrada-jardin", "coctel", "cabanas-fila",
+  "montaje", "skyline", "pabellon-frente", "salon-blanco"];
+export const GALERIA_TODAS: Foto[] = [
+  ...PRIMERO.map((id) => GALERIA.find((f) => f.id === id)!),
+  ...GALERIA.filter((f) => !PRIMERO.includes(f.id)),
+];
 
 /** La foto de la portada: el dron sobre el Pabellón. */
 export const PORTADA = "portada-dron";

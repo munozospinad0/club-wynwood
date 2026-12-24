@@ -22,8 +22,8 @@ import "@/app/portada.css";
  * recorrido -> para qué -> dónde -> documentación plegada -> dudas -> pedir la fecha.
  */
 const ESPACIOS_PORTADA = [
-  { clave: "jardin", foto: "entrada-jardin", encuadre: "34% 50%",
-    dato: { es: "~18.000 ft² al aire libre", en: "~18,000 sq ft, open-air" } },
+  { clave: "jardin", foto: "noche", encuadre: "52% 50%",
+    dato: { es: "~18.000 ft² al aire libre · en la foto, una producción anterior", en: "~18,000 sq ft, open-air · shown during a past production" } },
   { clave: "tikiHut", foto: "pabellon-frente", encuadre: "46% 50%",
     dato: { es: "~4.000 ft² bajo techo de paja", en: "~4,000 sq ft under a thatched roof" } },
 ] as const;
@@ -97,8 +97,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </header>
 
       {/* Bloque de respuesta: la frase que citan los buscadores de IA, y las cifras dibujadas. */}
-      <div className="pq">
-        <p className="reja">
+      <div className="pq reja">
+        <p>
           {es
             ? "Club Wynwood son ~22.000 ft² al aire libre en el Wynwood Arts District de Miami, con un pabellón techado de ~4.000 ft² como plan de lluvia, estacionamiento propio y licencia de licor propia. Tú traes la producción; nosotros entregamos el espacio."
             : "Club Wynwood is ~22,000 sq ft of outdoor event space in Miami's Wynwood Arts District, with a ~4,000 sq ft covered pavilion for rainy days, on-site parking and its own liquor license. You bring the production; we provide the space."}

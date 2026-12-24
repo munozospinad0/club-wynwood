@@ -29,14 +29,14 @@ import type { ClaveRuta, Idioma } from "./i18n";
 const USABLES = [
   "puerta", "palmeras", "cenital", "aerea-palapa", "bajo-palapa", "lounge", "montaje",
   "cabanas-fila", "noche", "contexto", "edificio-salon",
-  "paseo-pabellon", "patio-mural", "pabellon-frente", "bajo-pabellon", "estacionamiento",
+  "entrada-jardin", "paseo-pabellon", "patio-mural", "pabellon-frente", "bajo-pabellon", "estacionamiento",
   "fachada", "fachada-diagonal", "mural-lateral", "salon-blanco", "cocina", "pabellon-dron", "lote", "skyline",
 ] as const;
 type Uso = (typeof USABLES)[number];
 
 /** La foto principal de cada página, cuando la de contenido.ts no sirve o se repetía demasiado. */
 const HEROE: Partial<Record<ClaveRuta, Uso>> = {
-  jardin: "paseo-pabellon",
+  jardin: "entrada-jardin", // la del paseo (42) tiene el piso mojado
   tikiHut: "pabellon-frente",
   bodas: "aerea-palapa",
   corporativo: "montaje",

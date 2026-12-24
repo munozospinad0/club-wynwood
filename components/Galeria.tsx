@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Idioma } from "@/lib/i18n";
-import { GALERIA, ROTULO_VISUALIZACION, ZONAS, type Zona } from "@/lib/fotos";
+import { GALERIA, GALERIA_TODAS, ROTULO_VISUALIZACION, ZONAS, type Zona } from "@/lib/fotos";
 import { ANCHO, optimizada } from "@/lib/imagen";
 import { ev } from "@/lib/medicion";
 import { Cerrar, FlechaDer, FlechaIzq } from "./Iconos";
@@ -75,7 +75,7 @@ export default function Galeria({ lang }: { lang: Idioma }) {
   const [tope, setTope] = useState({ inicio: true, fin: false });
 
   const zonas = useMemo(() => ZONAS.filter((z) => GALERIA.some((f) => f.zona === z.clave)), []);
-  const lista = useMemo(() => (zona ? GALERIA.filter((f) => f.zona === zona) : GALERIA), [zona]);
+  const lista = useMemo(() => (zona ? GALERIA.filter((f) => f.zona === zona) : GALERIA_TODAS), [zona]);
   const recortar = zona === null && !todas;
 
   useEffect(() => {

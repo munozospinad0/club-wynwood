@@ -1567,6 +1567,16 @@
   .rec-tarjeta-recorrido .rec-arranque { flex-wrap: wrap; }
 }
 
+.lam-nota { font-family: var(--cuerpo); font-size: 14px; letter-spacing: 0; text-transform: none; line-height: 1.6 !important; }
+@media (max-width: 720px) {
+  /* Diez botones en cinco filas eran media pantalla: las capas se deslizan y los puntos de vista se quedan para pantallas grandes. */
+  .lam:not(.cine) .lam-modos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -24px; padding-inline: 24px; }
+  .lam:not(.cine) .lam-modos::-webkit-scrollbar { display: none; }
+  .lam:not(.cine) .lam-modo { flex: none; min-height: 44px; }
+  .lam:not(.cine) .lam-vistas { display: none; }
+  .rec-tarjeta-recorrido .rec-capitulos { display: none; }
+}
+
 /* ── el boton de la portada que abre el recorrido ────────────────────────── */
 
 .boton-recorrido {

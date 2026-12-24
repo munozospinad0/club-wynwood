@@ -485,7 +485,7 @@ export default function Formulario({ lang, idPrefijo, invitadosInicial, tipoInic
     return <Enviado es={es} pedido={pedido} />;
   }
 
-  const titulos = es ? ["Tu evento", "Cómo lo montas", "Tus datos"] : ["Your event", "How you'll set it up", "Your details"];
+  const titulos = es ? ["Tu evento", "El montaje", "Tus datos"] : ["Your event", "The setup", "Your details"];
   return (
     // form_start al primer dato ESCRITO o elegido, no al primer foco. 24-sep: con
     // el foco contaba 217 inicios en 251 visitas del recorrido, porque la barra

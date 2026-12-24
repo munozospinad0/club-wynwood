@@ -41,6 +41,13 @@
   nav .reja { padding-inline: 16px; }
 }
 
+/* ---------- PIE ---------- */
+@media (max-width: 720px) {
+  /* Una columna eran dos pantallas y media de enlaces. */
+  footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 28px 20px !important; }
+  footer nav > div:first-child { grid-column: 1 / -1; }
+}
+
 /* ---------- REJAS DE CONTENIDO ---------- */
 @media (max-width: 720px) {
   .reja { padding-inline: 24px; }
@@ -57,17 +64,6 @@
   }
   h1 { font-size: clamp(34px, 9vw, 52px); }
   h2 { font-size: clamp(24px, 6.4vw, 36px); }
-}
-
-/* ---------- CIFRAS ---------- */
-@media (max-width: 720px) {
-  /* De 5 celdas en fila a 2 por fila: en móvil 5 columnas dan 78 px cada una y
-     "~22 000 ft²" no cabe. */
-  section > div[style*="display: flex"] > div,
-  section > div[style*="display:flex"] > div {
-    flex: 1 1 45% !important;
-    padding: 18px 16px !important;
-  }
 }
 
 /* ---------- PESTAÑAS DE LAS LÁMINAS ---------- */

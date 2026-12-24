@@ -32,7 +32,8 @@ export type EventoSitio =
   | "view_plate"        // cambio de lámina técnica
   | "select_zone"       // selector de ámbito
   | "toggle_layer"      // capas del dibujo
-  | "form_start"        // primer foco en el formulario
+  | "form_start"        // primer dato escrito o elegido en el formulario
+  | "form_step"         // pasó al paso 2 o 3 (23-dic): dónde se cae la gente dentro del formulario
   | "generate_lead"     // todo envío
   | "lead_qualified"    // solo si califica — LA conversión primaria
   | "lead_unqualified"  // si no califica — sirve para EXCLUIR, no para optimizar

@@ -17,24 +17,6 @@
  * dibujo escala con la anchura y los rótulos pasan a números.
  */
 
-/* ---------- PORTADA ---------- */
-@media (max-width: 900px) {
-  header#top,
-  main > header {
-    grid-template-columns: 1fr !important;
-  }
-  /* La foto va PRIMERO en móvil: en una pantalla estrecha el visitante decide
-     en el primer scroll, y el venue convence antes que el titular. */
-  main > header > figure {
-    order: -1;
-    min-height: clamp(240px, 42vh, 380px) !important;
-  }
-  main > header > div {
-    padding: 40px 24px 44px !important;
-    min-height: 0 !important;
-  }
-}
-
 /* ---------- NAV ---------- */
 @media (max-width: 1080px) {
   nav .reja { height: auto !important; padding-block: 12px; flex-wrap: wrap; }
@@ -59,6 +41,13 @@
   nav .reja { padding-inline: 16px; }
 }
 
+/* ---------- PIE ---------- */
+@media (max-width: 720px) {
+  /* Una columna eran dos pantallas y media de enlaces. */
+  footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 28px 20px !important; }
+  footer nav > div:first-child { grid-column: 1 / -1; }
+}
+
 /* ---------- REJAS DE CONTENIDO ---------- */
 @media (max-width: 720px) {
   .reja { padding-inline: 24px; }
@@ -77,10 +66,9 @@
   h2 { font-size: clamp(24px, 6.4vw, 36px); }
 }
 
-/* ---------- CIFRAS ---------- */
+/* ---------- CIFRAS DE LAS INTERIORES ---------- */
 @media (max-width: 720px) {
-  /* De 5 celdas en fila a 2 por fila: en móvil 5 columnas dan 78 px cada una y
-     "~22 000 ft²" no cabe. */
+  /* La franja de cifras de app/[lang]/[slug]/page.tsx: dos por fila en lugar de una debajo de otra. */
   section > div[style*="display: flex"] > div,
   section > div[style*="display:flex"] > div {
     flex: 1 1 45% !important;

@@ -1,5 +1,5 @@
 import { FAQ } from "@/lib/contenido";
-import { RUTAS, type Idioma } from "@/lib/i18n";
+import type { Idioma } from "@/lib/i18n";
 
 /**
  * LAS DUDAS, EN LA HOME Y ANTES DEL FORMULARIO.
@@ -19,94 +19,36 @@ import { RUTAS, type Idioma } from "@/lib/i18n";
  * llueve?». Contestar ahí es quitar el freno justo donde aprieta.
  *
  * ─────────────────────────────────────────────────────────────────────────
- * POR QUÉ NO ES UN ACORDEÓN
+ * AHORA SÍ SE PLIEGAN (23-dic-2026)
  * ─────────────────────────────────────────────────────────────────────────
  *
- * Un acordeón esconde ocho respuestas detrás de ocho clics y obliga a adivinar
- * cuál contesta lo tuyo por el título. Aquí las respuestas son cortas y caben
- * abiertas: se barre la columna con la vista y se para en la que importa.
- *
- * Y hay una razón que no es de diseño: los buscadores de IA citan texto que
- * está en el HTML servido. Abierto se cita; detrás de un clic, según el
- * rastreador, puede que no. Media razón de ser de este sitio es que ChatGPT o
- * Perplexity puedan contestar «¿qué pasa si llueve en Club Wynwood?» con
- * nuestras palabras.
+ * Estuvieron abiertas para que los buscadores de IA citaran el texto. Con `<details>` el texto sigue entero en el HTML
+ * servido, así que se cita igual, y las dieciséis preguntas se leen en una pantalla de teléfono en lugar de dos y
+ * media. La primera —el precio— queda abierta: es la que todos traen.
  */
-/**
- * 24-sep: trece preguntas abiertas eran tres pantallas y media de móvil justo
- * antes del formulario. Las seis primeras (precio, aforo, lluvia, qué incluye,
- * catering y barra, por separado) siguen abiertas; el resto va en un <details>,
- * que queda en el HTML servido, así que los buscadores de IA lo siguen citando.
- */
-const ABIERTAS = 6;
-
 export default function Dudas({ lang }: { lang: Idioma }) {
   const es = lang === "es";
-  const Pregunta = ({ f }: { f: (typeof FAQ)[number] }) => (
-    <div style={{ padding: "20px 0 22px", borderBottom: "1px solid var(--regla)" }}>
-      <dt style={{ font: "600 17px/1.35 var(--display), Georgia, serif", color: "var(--tinta)", letterSpacing: "-.005em", paddingBottom: 9 }}>
-        {f.q[lang]}
-      </dt>
-      <dd style={{ margin: 0, fontSize: 14, lineHeight: 1.68, color: "var(--texto)", maxWidth: "52ch" }}>
-        {f.a[lang]}
-      </dd>
-    </div>
-  );
-  const rejilla: React.CSSProperties = {
-    margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", columnGap: 52,
-  };
-
   return (
-    <section
-      aria-labelledby="dudas-titulo"
-      style={{ borderTop: "1px solid var(--regla)", background: "var(--papel)" }}
-    >
-      <div className="reja" style={{ paddingBlock: 74 }}>
-        <div className="ojo" style={{ paddingBottom: 16 }}>
-          {es ? "Antes de escribir" : "Before you ask"}
+    <section aria-labelledby="dudas-titulo" style={{ borderTop: "1px solid var(--regla)", background: "var(--papel)" }}>
+      <div className="reja du-rejilla">
+        <div>
+          <h2 id="dudas-titulo" style={{ marginBottom: 16, maxWidth: "14ch" }}>
+            {es ? "Lo que casi todos preguntan." : "The questions everyone asks."}
+          </h2>
+          <p style={{ margin: 0, maxWidth: "36ch", fontSize: 16, lineHeight: 1.6, color: "var(--texto)" }}>
+            {es
+              ? "Si lo tuyo no está, escríbelo en el formulario y te respondemos con la disponibilidad."
+              : "If yours isn't here, add it to the form and we'll answer it along with availability."}
+          </p>
         </div>
-
-        <h2 id="dudas-titulo" style={{ marginBottom: 12, maxWidth: "20ch" }}>
-          {es ? "Lo que casi todos preguntan." : "The questions everyone asks."}
-        </h2>
-
-        <p style={{ margin: "0 0 42px", maxWidth: "56ch", fontSize: 15,
-                    lineHeight: 1.7, color: "var(--texto)" }}>
-          {es
-            ? "Están contestadas aquí para que no tengas que escribir para averiguarlo. Si lo tuyo no está, va en el formulario y te lo respondemos con la disponibilidad."
-            : "Answered here so you don't have to write in. If your question isn't here, add it to the form and we'll answer it along with availability."}
-        </p>
-
-        {/* Dos columnas en pantalla ancha, una en móvil. Las respuestas son
-            cortas, así que abiertas no cansan y se barren con la vista. */}
-        <dl style={{ ...rejilla, borderTop: "1px solid var(--regla)" }}>
-          {FAQ.slice(0, ABIERTAS).map((f) => <Pregunta key={f.q.es} f={f} />)}
-        </dl>
-        {FAQ.length > ABIERTAS && (
-          <details style={{ marginTop: 22 }}>
-            <summary style={{ cursor: "pointer", fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--tinta)", padding: "12px 0" }}>
-              {es ? `Más preguntas (${FAQ.length - ABIERTAS})` : `More questions (${FAQ.length - ABIERTAS})`}
-            </summary>
-            <dl style={rejilla}>
-              {FAQ.slice(ABIERTAS).map((f) => <Pregunta key={f.q.es} f={f} />)}
-            </dl>
-          </details>
-        )}
-
-        <a
-          href={`/${lang}/${RUTAS.faq[lang]}`}
-          style={{
-            display: "inline-block",
-            marginTop: 30,
-            fontFamily: "var(--mono)",
-            fontSize: 11,
-            letterSpacing: ".18em",
-            textTransform: "uppercase",
-            color: "var(--ocre)",
-          }}
-        >
-          {es ? "Todas las preguntas" : "See all questions"} →
-        </a>
+        <div className="du-lista">
+          {FAQ.map((f, i) => (
+            <details key={f.q.es} className="du plegado" open={i === 0}>
+              <summary>{f.q[lang]}</summary>
+              <p>{f.a[lang]}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

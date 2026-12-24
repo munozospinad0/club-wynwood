@@ -152,38 +152,18 @@ const aIngles = (s: string) => s.replace(/(\d) (\d{3})/g, "$1,$2").replace(" ft�
 export default function Cifras({ lang }: { lang: Idioma }) {
   const es = lang === "es";
   return (
-    <section aria-label={es ? "Las cifras del recinto" : "The venue in figures"}
-             style={{ borderBottom: "1px solid var(--regla)", background: "var(--papel-2)" }}>
-      <div style={{ display: "flex", flexWrap: "wrap" }}>
-        {CELDAS.map((c) => (
-          <div key={c.etiqueta.es}
-               style={{ flex: "1 1 200px", padding: "24px 24px 26px",
-                        borderRight: "1px solid var(--regla)",
-                        display: "flex", flexDirection: "column", gap: 12 }}>
-            <div className="ojo">{c.etiqueta[lang]}</div>
-
-            {/* El dibujo va ENTRE la etiqueta y el número, no debajo: así se ve
-                antes de leer la cifra, que es justo el orden que buscamos. */}
-            {/* Alto fijo para las cinco celdas: si cada glifo ocupa lo que
-                necesita, los números quedan a alturas distintas y la fila se
-                lee como cinco cosas sueltas en vez de como una tabla. */}
-            <div style={{ height: 62, display: "flex", alignItems: "center" }}>
-              {c.glifo}
-            </div>
-
-            <div>
-              <div style={{ fontFamily: "var(--display)", fontWeight: 600, fontSize: 30,
-                            lineHeight: 1, letterSpacing: "-.02em" }}>{es ? c.valor : aIngles(c.valor)}</div>
-              {c.sub && <div style={{ fontSize: 12, color: "var(--texto)", paddingTop: 5 }}>{es ? c.sub : aIngles(c.sub)}</div>}
-              {c.lectura && (
-                <div style={{ fontSize: 11.5, color: "var(--texto-3)", paddingTop: 6, lineHeight: 1.4 }}>
-                  {c.lectura[lang]}
-                </div>
-              )}
-            </div>
+    <section className="cf" aria-label={es ? "Las cifras del recinto" : "The venue in figures"}>
+      {CELDAS.map((c) => (
+        <div key={c.etiqueta.es} className="cf-celda">
+          <div className="cf-etiqueta">{c.etiqueta[lang]}</div>
+          {/* El dibujo va ENTRE la etiqueta y el número: así se ve antes de leer la cifra. */}
+          <div className="cf-glifo">{c.glifo}</div>
+          <div>
+            <div className="cf-valor">{es ? c.valor : aIngles(c.valor)}</div>
+            {c.lectura && <div className="cf-lectura">{c.sub ? `${es ? c.sub : aIngles(c.sub)} · ` : ""}{c.lectura[lang]}</div>}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </section>
   );
 }

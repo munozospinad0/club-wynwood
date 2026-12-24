@@ -19,13 +19,15 @@ export default function Revelado() {
     if (!("IntersectionObserver" in window)) return;
 
     const bloques: HTMLElement[] = [];
-    document.querySelectorAll<HTMLElement>("section, article").forEach((s) => {
+    document.querySelectorAll<HTMLElement>("main section, main article").forEach((s) => {
       const hijos = s.querySelectorAll<HTMLElement>(":scope > div, :scope > figure");
       let n = 0;
       (hijos.length ? Array.from(hijos) : [s]).forEach((el) => {
-        if (bloques.includes(el) || el.offsetHeight < 40) return;
+        if (bloques.includes(el) || el.offsetHeight < 40 || el.closest("details")) return;
+        // Lo que ya se está viendo no se toca: apagarlo para volverlo a encender era un parpadeo (23-dic).
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
         el.classList.add("rv");
-        el.style.transitionDelay = `${Math.min(n, 4) * 60}ms`;
+        el.style.transitionDelay = `${Math.min(n, 3) * 50}ms`;
         bloques.push(el);
         n++;
       });

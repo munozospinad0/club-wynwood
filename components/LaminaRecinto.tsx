@@ -1606,8 +1606,40 @@ export default function LaminaRecinto({
    * el panel del recorrido, que vive aquí dentro; este solo difiere el SVG.
    * Sin JavaScript no hay dibujo: el texto, los rótulos y las zonas siguen llegando.
    */
+  /*
+   * Y DESDE EL 23-DIC, SOLO CUANDO ALGUIEN LO PIDE. Medido en un teléfono medio (CPU 4x): con el dibujo
+   * montado, el 52 % de los cuadros llegaba tarde al bajar la portada y el bloqueo sumaba 4 s; sin él,
+   * 1,5 %. Mientras nadie lo toca se ve una imagen suya (public/plano/plano-sur.webp, la misma cámara y
+   * la misma caja). El dibujo vivo entra al tocar un modo, una vista, una zona o el simulador, y al
+   * empezar el recorrido. En computador entra solo, cuando la sección se acerca.
+   */
   const [conDibujo, setConDibujo] = useState(false);
-  useEffect(() => { startTransition(() => setConDibujo(true)); }, []);
+  const [enVista, setEnVista] = useState(false);
+  // Pedido con el dedo: entra ya dibujado (la imagen que estaba ahí ya era él). El recorrido sí lo dibuja, con su semilla.
+  const deDedo = useRef(true);
+  const pedido = useRef(false);
+  const pedirDibujo = useCallback(() => {
+    if (pedido.current) return;
+    pedido.current = true;
+    startTransition(() => { if (deDedo.current) setFase("quieto"); setConDibujo(true); });
+  }, []);
+  useEffect(() => { if (cine) deDedo.current = false; if (cine || aforo || modoDirigido) pedirDibujo(); }, [cine, aforo, modoDirigido, pedirDibujo]);
+  useEffect(() => {
+    const el = raiz.current;
+    if (!el || !("IntersectionObserver" in window)) { pedirDibujo(); return; }
+    const computador = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches;
+    if (computador) deDedo.current = false;
+    const cerca = new IntersectionObserver((e) => {
+      if (!e.some((x) => x.isIntersecting)) return;
+      cerca.disconnect();
+      if (computador) pedirDibujo();
+    }, { rootMargin: "500px 0px" });
+    // Las animaciones de reposo corren solo mientras el dibujo se ve (clase `viva`, app/lamina.css).
+    const vista = new IntersectionObserver((e) => setEnVista(e[e.length - 1].isIntersecting));
+    cerca.observe(el);
+    vista.observe(el);
+    return () => { cerca.disconnect(); vista.disconnect(); };
+  }, [pedirDibujo]);
 
   const [vertical, setVertical] = useState(false);
   useEffect(() => {
@@ -1636,7 +1668,7 @@ export default function LaminaRecinto({
       setFase((f) => (f === "pendiente" ? "dibujar" : f));
       ev("view_plate", { plate_name: "recinto" });
       io.disconnect();
-      temporizador = setTimeout(() => setFase("listo"), 2400);
+      temporizador = setTimeout(() => setFase((f) => (f === "dibujar" ? "listo" : f)), 2400);
     }, { threshold: 0.2 });
     io.observe(el);
     return () => { io.disconnect(); if (temporizador) clearTimeout(temporizador); };
@@ -1648,7 +1680,7 @@ export default function LaminaRecinto({
     let temporizador: ReturnType<typeof setTimeout> | null = null;
     const cuadro = requestAnimationFrame(() => {
       setFase("dibujar");
-      temporizador = setTimeout(() => setFase("listo"), 2400);
+      temporizador = setTimeout(() => setFase((f) => (f === "dibujar" ? "listo" : f)), 2400);
     });
     return () => { cancelAnimationFrame(cuadro); if (temporizador) clearTimeout(temporizador); };
   }, [semillaDibujo]);
@@ -1662,11 +1694,13 @@ export default function LaminaRecinto({
 
   function elegirModo(m: Modo) {
     onManual?.();
+    pedirDibujo();
     setModo(m);
     if (m !== "todo") ev("toggle_layer", { layer: m });
   }
   function elegirVista(v: Vista) {
     onManual?.();
+    pedirDibujo();
     setVista(v);
     if (v !== "sur") ev("toggle_layer", { layer: "vista", view: v });
   }
@@ -1674,10 +1708,11 @@ export default function LaminaRecinto({
   const alSalir = useCallback((z: Zona) => setZona((a) => (a === z ? null : a)), []);
   const alTocar = useCallback((z: Zona) => {
     onManual?.();
+    pedirDibujo();
     setZona((actual) => (actual === z ? null : z));
     setZonaLeida(z);
     ev("select_zone", { zone: z });
-  }, [onManual]);
+  }, [onManual, pedirDibujo]);
 
   const g = GEOS[vista];
   const vb = VBS[vista];
@@ -1738,7 +1773,7 @@ export default function LaminaRecinto({
     "--zoom": zoom.toFixed(3),
   });
 
-  const clase = `lam ${fase === "listo" ? "dibujar listo" : fase}${zona ? " enfocado" : ""}${dirigiendo ? " recorriendo" : ""}${cine ? " cine" : ""}`;
+  const clase = `lam ${fase === "listo" ? "dibujar listo" : fase}${zona ? " enfocado" : ""}${dirigiendo ? " recorriendo" : ""}${cine ? " cine" : ""}${enVista ? " viva" : ""}`;
   const capas = (capasDirigidas ?? []).join(" ");
 
   return (
@@ -1760,10 +1795,12 @@ export default function LaminaRecinto({
           <div className="lam-escenario">
             <figure className="lam-fig" style={{ aspectRatio: String(ratioCaja) }}>
               <div className="lam-lienzo" style={camara}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {!conDibujo && <img className="lam-previa" src="/plano/plano-sur.webp" width={1642} height={1169} alt={t.aria} loading="lazy" decoding="async" />}
                 {conDibujo && <Dibujo lang={lang} zona={zona} aforo={aforo} vista={vista} alEntrar={alEntrar} alSalir={alSalir} alTocar={alTocar} />}
 
                 {dirigiendo && puntoDirigido && (
-                  <div className={`lam-guia-punto${fracCaja(p(puntoDirigido[0], puntoDirigido[1], 0))[0] > 0.66 ? " izq" : ""}`} style={pctCaja(p(puntoDirigido[0], puntoDirigido[1], 0))} aria-hidden="true">
+                  <div className={`lam-guia-punto${fracCaja(p(puntoDirigido[0], puntoDirigido[1], 0))[0] * zoom + tx > 0.6 ? " izq" : ""}`} style={pctCaja(p(puntoDirigido[0], puntoDirigido[1], 0))} aria-hidden="true">
                     <span className="lam-guia-halo" />
                     <span className="lam-guia-nucleo" />
                     {(rotuloPunto || cifraPunto) && (

@@ -53,6 +53,17 @@
   display: block;
   z-index: 1;
 }
+/* La imagen del dibujo que se ve mientras nadie lo pide (components/LaminaRecinto.tsx, 23-dic). */
+.lam-previa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Reposo con vida SOLO a la vista: fuera de pantalla, las palmeras y la gente seguían animándose y frenaban
+   el resto de la página (medido el 23-dic: 52 % de cuadros tarde al bajar en un teléfono medio). */
+.lam:not(.viva):not(.cine) .lam-lienzo * { animation-play-state: paused !important; }
+@media (max-width: 900px) {
+  /* En el teléfono, el reposo se queda para el cine: la regla de más abajo buscaba `.pierna` y las clases son
+     `.pierna-a` y `.pierna-b`, así que nunca las paró. */
+  .lam:not(.cine) :is(.palma, .peaton, .sombrilla, .cortina, .lampara, .parado, [class^="pierna"], [class^="brazo"]) { animation: none !important; }
+  .lam:not(.cine) .peatones { display: none; }
+}
 /* Las lineas de guia de los rotulos van en un SVG aparte encima del dibujo. */
 .lam-guias { z-index: 2; pointer-events: none; }
 .lam.pendiente .lam-guias, .lam.dibujar .lam-guias { opacity: 0; transition: opacity .5s ease; }
@@ -1209,12 +1220,6 @@
 .cine-cierre .rec-titulo { color: var(--papel); margin-top: 8px; }
 .cine-cierre .rec-intro { color: var(--texto-3); margin-bottom: 22px; }
 .cine-cierre form { max-width: none; }
-.cine-cierre label { color: var(--texto-3) !important; }
-.cine-cierre input, .cine-cierre select, .cine-cierre textarea {
-  background: #2b251d !important;
-  color: var(--papel) !important;
-  border-color: var(--regla-osc) !important;
-}
 .cine-cierre .boton { background: var(--papel); color: var(--tinta); }
 .cine-cierre p { color: var(--texto-3); }
 .cine-cierre .respuesta { color: var(--papel); }
@@ -1446,6 +1451,8 @@
   text-overflow: ellipsis;
 }
 .lam.cine .lam-foto.postal figcaption { font-size: 10.5px; }
+/* En el teléfono el pie ocupa dos líneas (arriba) y con 34 px la primera caía encima de la foto. */
+@media (max-width: 860px) { .lam.cine .lam-foto.postal .lam-foto-marco { padding-bottom: 50px; } .lam.cine .lam-foto.postal img { max-height: calc(100% - 60px); } }
 /* Con la foto encima, la marca se esconde: señalaria un punto del dibujo que
    no se ve. */
 .lam-foto.visible ~ * .lam-guia-punto { opacity: 0; }
@@ -1529,13 +1536,12 @@
 .lam-lectura-sirve { color: var(--tinta-2); }
 .lam-lectura-ojo { padding-left: 12px; border-left: 1px solid var(--ocre); color: var(--texto); font-size: 13.5px !important; }
 @media (max-width: 860px) {
-  .lam-zonas-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .lam-zona-tab { grid-template-columns: 1fr; gap: 6px; padding: 12px 6px 12px 0; }
-  .lam-zona-tab .lam-item-nombre { font-size: 13px; }
+  /* Se deslizan: cinco columnas en 390 px encimaban los nombres. */
+  .lam-zonas-tabs { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; margin-inline: -24px; padding-inline: 24px; }
+  .lam-zonas-tabs::-webkit-scrollbar { display: none; }
+  .lam-zona-tab { flex: none; grid-template-columns: 22px auto; gap: 8px; align-items: center; padding: 14px 0; }
+  .lam-zona-tab .lam-item-nombre { font-size: 14.5px; white-space: nowrap; }
   .lam-zona-tab .lam-item-dato { display: none; }
-}
-@media (max-width: 520px) {
-  .lam-zona-tab .lam-item-nombre { font-size: 12px; }
 }
 .lam.cine .lam-zonas { display: none; }
 
@@ -1561,6 +1567,16 @@
   .rec-tablero { grid-template-columns: 1fr; }
   .rec-tarjeta-recorrido .rec-capitulos { grid-template-columns: 1fr; }
   .rec-tarjeta-recorrido .rec-arranque { flex-wrap: wrap; }
+}
+
+.lam-nota { font-family: var(--cuerpo); font-size: 14px; letter-spacing: 0; text-transform: none; line-height: 1.6 !important; }
+@media (max-width: 720px) {
+  /* Diez botones en cinco filas eran media pantalla: las capas se deslizan y los puntos de vista se quedan para pantallas grandes. */
+  .lam:not(.cine) .lam-modos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -24px; padding-inline: 24px; }
+  .lam:not(.cine) .lam-modos::-webkit-scrollbar { display: none; }
+  .lam:not(.cine) .lam-modo { flex: none; min-height: 44px; }
+  .lam:not(.cine) .lam-vistas { display: none; }
+  .rec-tarjeta-recorrido .rec-capitulos { display: none; }
 }
 
 /* ── el boton de la portada que abre el recorrido ────────────────────────── */
@@ -1702,6 +1718,8 @@
 /* La cifra puede ser larga («sin cocina · sin cerramiento · sin clima»): que
    parta en lineas antes de salirse del papel. */
 .lam-guia-rotulo { white-space: normal; max-width: 290px; width: max-content; }
+/* En el teléfono el dibujo del cine mide ~340 px: con 290 la cifra se salía por el borde. */
+@media (max-width: 620px) { .lam-guia-rotulo { max-width: 128px; } .lam.cine .lam-guia-cifra { font-size: 15.5px; } }
 .lam-guia-punto.izq .lam-guia-rotulo { left: auto; right: 18px; text-align: right; align-items: flex-end; }
 .lam-guia-cifra { font-size: 15px; line-height: 1.1; }
 .lam.cine .lam-guia-cifra { font-size: 18px; }

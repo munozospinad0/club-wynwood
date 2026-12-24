@@ -90,6 +90,11 @@ const SESION_SIN_NOMBRE = {
   es: "sesión fotográfica del predio, noviembre de 2026 · sin los nombres comerciales de la fachada",
   en: "photo shoot of the venue, November 2026 · business names removed from the façade",
 };
+/** El piso estaba mojado o manchado el día de la sesión y se limpió; no se agregó nada (tanda 7, 11-nov-2026). */
+const SESION_PISO = {
+  es: "sesión fotográfica del predio, noviembre de 2026 · retoque de limpieza en el piso",
+  en: "photo shoot of the venue, November 2026 · floor cleaned up in retouching",
+};
 const VISUALIZACION = {
   es: "visualización sobre la foto de noviembre de 2026: paredes en blanco, techo en su color",
   en: "rendering over the November 2026 photo: white walls, ceiling in its original colors",
@@ -101,7 +106,7 @@ const BROKER = { es: "ficha comercial del inmueble, 2026", en: "the property's c
 
 export const FOTOS: Foto[] = [
   // ─────────────────────────────────────────────── el jardín y el paseo
-  { id: "entrada-jardin", src: "/fotos/cw-04-entrada-jardin.webp", w: 1920, h: 1440, zona: "jardin", tipo: "real", fuente: SESION_SIN_NOMBRE,
+  { id: "entrada-jardin", src: "/fotos/cw-04-entrada-seca.webp", w: 1920, h: 1440, zona: "jardin", tipo: "real", fuente: SESION_PISO,
     punto: { x: 70, y: 218, rumbo: 0 },
     alt: { es: "La entrada al jardín desde el estacionamiento: el paseo entre setos y palmeras, con el Pabellón a la izquierda",
            en: "The way into the Garden from the parking lot: the walkway between hedges and palms, with the Pavilion on the left" } },
@@ -109,7 +114,11 @@ export const FOTOS: Foto[] = [
     punto: { x: 72, y: 128, rumbo: 225 },
     alt: { es: "El paseo de losas con juntas de césped, las palmeras reales y el Pabellón al fondo",
            en: "The slab walkway with turf joints, the royal palms and the Pavilion behind" } },
-  { id: "patio-mural", src: "/fotos/cw-44-patio-mural.webp", w: 1920, h: 1440, zona: "jardin", tipo: "real", fuente: SESION_SIN_NOMBRE,
+  // Encuadre cuadrado de la 42, a la altura de las copas: deja fuera el piso mojado. Solo para la tarjeta de la portada.
+  { id: "palmeras-pabellon", src: "/fotos/cw-42-palmeras-pabellon.webp", w: 1500, h: 1500, zona: "jardin", tipo: "real", fuente: SESION, galeria: false,
+    alt: { es: "Las palmeras reales del Jardín junto al techo de paja del Pabellón",
+           en: "The Garden's royal palms next to the Pavilion's thatched roof" } },
+  { id: "patio-mural", src: "/fotos/cw-44-patio-seco.webp", w: 1920, h: 1440, zona: "jardin", tipo: "real", fuente: SESION_PISO,
     punto: { x: 8, y: 114, rumbo: 90 },
     alt: { es: "El apron pavimentado junto a la fachada, con el mural de punta a punta",
            en: "The paved apron along the façade, with the mural from end to end" } },
@@ -121,7 +130,7 @@ export const FOTOS: Foto[] = [
     alt: { es: "Las dos hileras de palmeras reales sobre el césped y el pabellón", en: "The two rows of real palms over the turf and the Pavilion" } },
 
   // ─────────────────────────────────────────────── el pabellón
-  { id: "pabellon-frente", src: "/fotos/cw-43-pabellon-frente.webp", w: 1920, h: 1277, zona: "pabellon", tipo: "real", fuente: SESION,
+  { id: "pabellon-frente", src: "/fotos/cw-43-pabellon-seco.webp", w: 1920, h: 1275, zona: "pabellon", tipo: "real", fuente: SESION_PISO,
     punto: { x: 31, y: 136, rumbo: 180 },
     alt: { es: "El Pabellón de frente: techo de paja a cuatro aguas sobre postes de madera, abierto por los costados",
            en: "The Pavilion head-on: a hipped thatch roof on timber posts, open on every side" } },
@@ -222,7 +231,7 @@ export const FOTOS: Foto[] = [
            en: "Inside the building: an open double-height floor, polished concrete and glass-walled offices at the back" } },
 
   // ─────────────────────────────────────────────── desde el aire
-  { id: "pabellon-dron", src: "/fotos/cw-50-pabellon-dron.webp", w: 1920, h: 1439, zona: "aereas", tipo: "real", fuente: SESION,
+  { id: "pabellon-dron", src: "/fotos/cw-50-pabellon-seco.webp", w: 1920, h: 1275, zona: "aereas", tipo: "real", fuente: SESION_PISO,
     punto: { x: 74, y: 104, rumbo: 225 }, encuadre: "48% 55%",
     alt: { es: "El Pabellón desde el dron: la pirámide de paja entre palmeras reales, en la esquina de dos calles de Wynwood",
            en: "The Pavilion from the drone: the thatch pyramid among royal palms, on a Wynwood street corner" } },
@@ -259,6 +268,17 @@ export const fotoPorSrc = (src: string) => POR_SRC.get(src);
 
 /** La galería: todas las que se enseñan, en el orden de `ZONAS` y, dentro de cada zona, de la lista. */
 export const GALERIA: Foto[] = ZONAS.flatMap((z) => FOTOS.filter((f) => f.zona === z.clave && f.galeria !== false));
+
+/**
+ * «Todas» abre con estas doce y sigue con el resto (23-dic-2026). Por zonas, las primeras eran seis vistas seguidas del
+ * mismo paseo y nadie llegaba a ver un evento montado.
+ */
+const PRIMERO = ["lounge", "pabellon-dron", "noche", "patio-mural", "bajo-palapa", "entrada-jardin", "coctel", "cabanas-fila",
+  "montaje", "skyline", "pabellon-frente", "salon-blanco"];
+export const GALERIA_TODAS: Foto[] = [
+  ...PRIMERO.map((id) => GALERIA.find((f) => f.id === id)!),
+  ...GALERIA.filter((f) => !PRIMERO.includes(f.id)),
+];
 
 /** La foto de la portada: el dron sobre el Pabellón. */
 export const PORTADA = "portada-dron";

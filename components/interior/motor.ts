@@ -84,7 +84,7 @@ export class MotorInterior {
   }
   private animar(dur: number, paso: (k: number) => void) { return new Promise<void>((fin) => { this.anim = { t: 0, dur, paso, fin }; }); }
 
-  medir() { const w = this.lienzo.clientWidth, h = this.lienzo.clientHeight; if (!w || !h) return; this.r.setSize(w, h, false); this.cam.aspect = w / h; const hz = w > h ? 84 : 62; this.cam.fov = Math.min(78, (2 * Math.atan(Math.tan((hz * RAD) / 2) / this.cam.aspect)) / RAD); this.cam.updateProjectionMatrix(); this.pide = true; }
+  medir() { const w = this.lienzo.clientWidth, h = this.lienzo.clientHeight; if (!w || !h) return; this.r.setSize(w, h, false); this.cam.aspect = w / h; const hz = w > h ? 84 : 62; this.cam.fov = Math.min(78, (2 * Math.atan(Math.tan((hz * RAD) / 2) / this.cam.aspect)) / RAD); /* En vertical el texto ocupa el tercio de abajo: la escena sube para que el piso y sus puntos queden a la vista. */ if (h > w) this.cam.setViewOffset(w, h, 0, h * 0.13, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix(); this.pide = true; }
   agarrar(x: number, y: number) { this.tomado = [x, y]; this.tocado = true; this.vy = this.vp = 0; }
   arrastrar(x: number, y: number) { if (!this.tomado || this.anim) return; const g = this.cam.fov / this.lienzo.clientHeight; const dy = -(x - this.tomado[0]) * g, dp = (y - this.tomado[1]) * g; this.tomado = [x, y]; this.mirar(dy, dp); this.vy = dy * 60; this.vp = dp * 60; }
   soltar() { this.tomado = null; }

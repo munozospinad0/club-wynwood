@@ -13,8 +13,8 @@ import "@/app/interior3d.css";
  * «Vacío / Montado» es el argumento del club hecho botón: se alquila el espacio; lo de adentro lo pones tú.
  */
 const T = {
-  es: { titulo: "Recorrido por dentro del edificio", cerrar: "Salir", paradas: "Espacios", vacio: "Vacío", montado: "Montado", estado: "Cómo se ve", ir: "Ir a", fecha: "Consultar mi fecha", pista: "Arrastra para mirar. Toca un punto del piso para caminar.", nota: "Visualización hecha con los planos y las fotos del edificio. Pintura, muebles y montaje son un ejemplo.", carga: "Abriendo el edificio", antes: "Espacio anterior", sigue: "Espacio siguiente", falla: "Este equipo no pudo abrir el recorrido. Aquí están las vistas." },
-  en: { titulo: "Tour inside the building", cerrar: "Exit", paradas: "Spaces", vacio: "Empty", montado: "Set up", estado: "How it looks", ir: "Go to", fecha: "Check my date", pista: "Drag to look around. Tap a spot on the floor to walk.", nota: "Rendering based on the building's plans and photos. Paint, furniture and setup are an example.", carga: "Opening the building", antes: "Previous space", sigue: "Next space", falla: "This device couldn't open the tour. Here are the views." },
+  es: { titulo: "Recorrido por dentro del edificio", cerrar: "Salir", paradas: "Espacios", vacio: "Vacío", montado: "Montado", estado: "Cómo se ve", ir: "Ir a", fecha: "Consultar mi fecha", pista: "Arrastra para mirar. Toca el punto rojo para caminar.", nota: "Visualización hecha con los planos y las fotos del edificio. Pintura, muebles y montaje son un ejemplo.", carga: "Abriendo el edificio", antes: "Espacio anterior", sigue: "Espacio siguiente", falla: "Este equipo no pudo abrir el recorrido. Aquí están las vistas." },
+  en: { titulo: "Tour inside the building", cerrar: "Exit", paradas: "Spaces", vacio: "Empty", montado: "Set up", estado: "How it looks", ir: "Go to", fecha: "Check my date", pista: "Drag to look around. Tap the red spot to walk.", nota: "Rendering based on the building's plans and photos. Paint, furniture and setup are an example.", carga: "Opening the building", antes: "Previous space", sigue: "Next space", falla: "This device couldn't open the tour. Here are the views." },
 } as const;
 
 export default function Interior({ lang, destino, alCerrar }: { lang: Idioma; destino: string; alCerrar: () => void }) {
@@ -23,12 +23,14 @@ export default function Interior({ lang, destino, alCerrar }: { lang: Idioma; de
   const n = ESTACIONES.findIndex((e) => e.id === est); const e = ESTACIONES[n];
 
   useEffect(() => {
-    const d = caja.current, c = lienzo.current; if (!d || !c) return; d.showModal(); let m: MotorInterior | null = null, vivo = true, ro: ResizeObserver | null = null; ev("view_plate", { plate_name: "interior", chapter: "entrada", step: 1 });
+    const d = caja.current, c = lienzo.current; if (!d || !c) return; d.showModal(); d.focus(); let m: MotorInterior | null = null, vivo = true, ro: ResizeObserver | null = null; ev("view_plate", { plate_name: "interior", chapter: "entrada", step: 1 });
+    // Un punto que cae debajo del texto o de los botones no se muestra.
+    const libre = (q: Punto) => [...d.querySelectorAll(".in3-texto > *, footer > a, footer > nav")].every((x) => { const r = x.getBoundingClientRect(); return q.x < r.left - 40 || q.x > r.right + 40 || q.y < r.top - 22 || q.y > r.bottom + 60; });
     const antes = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden";
     void (async () => {
       try {
         const { MotorInterior } = await import("./motor"); if (!vivo) return;
-        m = new MotorInterior(c, { base: "/interior/", liviano: window.matchMedia("(max-width: 900px), (pointer: coarse)").matches, quieto: window.matchMedia("(prefers-reduced-motion: reduce)").matches, alPuntos: (p) => { if (vivo) setPuntos(p); } }); motor.current = m;
+        m = new MotorInterior(c, { base: "/interior/", liviano: window.matchMedia("(max-width: 900px), (pointer: coarse)").matches, quieto: window.matchMedia("(prefers-reduced-motion: reduce)").matches, alPuntos: (p) => { if (vivo) setPuntos(p.map((q) => ({ ...q, ver: q.ver && libre(q) }))); } }); motor.current = m;
         if (location.search.includes("maqueta=qa")) (window as unknown as { __int: MotorInterior }).__int = m;
         await m.cargar("entrada"); if (!vivo) return; ro = new ResizeObserver(() => m?.medir()); ro.observe(c); setListo(true);
       } catch (x) { console.warn("interior", x); if (vivo) setFalla(true); }
@@ -44,7 +46,7 @@ export default function Interior({ lang, destino, alCerrar }: { lang: Idioma; de
   useEffect(() => { lista.current?.querySelector<HTMLElement>("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }, [est]);
 
   return (
-    <dialog ref={caja} className={`in3${listo || falla ? " in3-lista" : ""}`} aria-label={t.titulo} onClose={alCerrar}>
+    <dialog ref={caja} tabIndex={-1} className={`in3${listo || falla ? " in3-lista" : ""}`} aria-label={t.titulo} onClose={alCerrar}>
       <picture hidden={listo && !falla}>
         <source media="(max-aspect-ratio: 1/1)" srcSet={`/interior/fija-${est}-${montado ? "montado" : "vacio"}-v.webp`} />
         {/* eslint-disable-next-line @next/next/no-img-element */}

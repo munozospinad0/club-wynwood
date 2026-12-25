@@ -75,6 +75,8 @@ export async function generateMetadata(
       // la marca y el claim encima. Antes se compartía la foto pelada, sin decir
       // de quién era ni qué se alquilaba — y es lo que ve quien recibe el enlace
       // por WhatsApp o lo abre desde un anuncio.
+      // Next 16 ya no la hereda del archivo de la raíz en estas páginas: se declara.
+      images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image" },
     /**
@@ -209,6 +211,7 @@ export default async function Layout(
 
   return (
     <html
+      data-scroll-behavior="smooth"
       lang={BCP47[lang]}
       data-lang={lang}
       className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}

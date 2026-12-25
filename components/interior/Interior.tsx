@@ -42,7 +42,7 @@ export default function Interior({ lang, destino, alCerrar }: { lang: Idioma; de
     setTocado(true); if (falla) { setEst(id); return; } const m = motor.current; if (!m || m.ocupado || id === m.est) return; setEspera(true); setPuntos([]);
     try { if (await m.ir(id)) { setEst(id); ev("view_plate", { plate_name: "interior", chapter: id, step: ESTACIONES.findIndex((x) => x.id === id) + 1 }); } } catch (x) { console.warn("interior", x); setFalla(true); setEst(id); } finally { setEspera(false); }
   }, [falla]);
-  const montar = async (si: boolean) => { if (falla) { setMontado(si); return; } const m = motor.current; if (!m || m.ocupado || si === montado) return; setEspera(true); try { if (await m.montar(si)) { setMontado(si); ev("toggle_layer", { layer: si ? "interior_montado" : "interior_vacio", zone: est }); } } catch (x) { console.warn("interior", x); setFalla(true); setMontado(si); } finally { setEspera(false); } };
+  const montar = async (si: boolean) => { if (falla) { setMontado(si); return; } const m = motor.current; if (!m || m.ocupado || si === montado) return; setEspera(true); setMontado(si); try { if (await m.montar(si)) { ev("toggle_layer", { layer: si ? "interior_montado" : "interior_vacio", zone: est }); } } catch (x) { console.warn("interior", x); setFalla(true); } finally { setEspera(false); } };
   useEffect(() => { lista.current?.querySelector<HTMLElement>("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }, [est]);
 
   return (

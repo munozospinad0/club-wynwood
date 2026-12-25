@@ -209,6 +209,7 @@ export default async function Layout(
 
   return (
     <html
+      data-scroll-behavior="smooth"
       lang={BCP47[lang]}
       data-lang={lang}
       className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}

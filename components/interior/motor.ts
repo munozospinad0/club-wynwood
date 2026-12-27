@@ -6,7 +6,7 @@
 import { BufferGeometry, CubeCamera, CubeTexture, DoubleSide, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Matrix4, Mesh, PerspectiveCamera, RedFormat, Scene, ShaderMaterial, Vector3, WebGLCubeRenderTarget, WebGLRenderer } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { ESTACIONES, type EstacionId } from "@/lib/interior";
+import { ESTACIONES, VERSION_INTERIOR, type EstacionId } from "@/lib/interior";
 
 const CARAS = ["px", "nx", "py", "ny", "pz", "nz"]; const RAD = Math.PI / 180;
 const suave = (x: number) => x * x * (3 - 2 * x); const corto = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180;
@@ -34,7 +34,7 @@ export class MotorInterior {
     this.mC = mat(false); this.mM = mat(true); this.mD = new ShaderMaterial({ side: DoubleSide, vertexShader: VERT, fragmentShader: `varying vec3 vP; uniform vec3 pA; void main() { gl_FragColor = vec4(distance(vP, pA), 0.0, 0.0, 1.0); }`, uniforms: { pA: { value: new Vector3() } } });
   }
   private e(id: EstacionId) { return ESTACIONES.find((x) => x.id === id)!; }
-  private url(k: string, c: string) { return `${this.o.base}${k}-${c}${this.o.liviano ? "-m" : ""}.webp`; }
+  private url(k: string, c: string) { return `${this.o.base}${k}-${c}${this.o.liviano ? "-m" : ""}.webp${VERSION_INTERIOR}`; }
   private clave(id: EstacionId, montado: boolean) { return `${id}-${montado ? "montado" : "vacio"}`; }
   /** En la memoria de video quedan las tres últimas; las demás vuelven de la caché del navegador. */
   private soltarViejas() { for (const [k, p] of [...this.cubos].slice(0, -3)) { if (k === this.clave(this.est, this.montado)) continue; this.cubos.delete(k); void p.then((t) => t.dispose()).catch(() => {}); } }
@@ -47,7 +47,7 @@ export class MotorInterior {
     return p;
   }
   async cargar(id: EstacionId) {
-    const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); const [g] = await Promise.all([l.loadAsync(this.o.base + "interior.glb"), this.cubo(id, true)]); if (!this.vivo) return;
+    const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); const [g] = await Promise.all([l.loadAsync(this.o.base + "interior.glb" + VERSION_INTERIOR), this.cubo(id, true)]); if (!this.vivo) return;
     g.scene.updateMatrixWorld(true); g.scene.traverse((n) => { const m = n as Mesh; if (!m.isMesh) return; const casa = /casa/.test(m.name + (m.parent?.name ?? "")); const q = new Mesh(m.geometry as BufferGeometry, casa ? this.mC : this.mM); q.matrixAutoUpdate = false; q.matrix.copy(m.matrixWorld as Matrix4); q.frustumCulled = false; if (casa) this.casa = q; else { this.montaje = q; q.renderOrder = 1; } this.escena.add(q); });
     await this.poner(id); this.medir(); this.cuadro = requestAnimationFrame(this.paso);
   }

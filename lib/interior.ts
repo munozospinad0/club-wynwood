@@ -4,6 +4,8 @@
  * lo dice siempre. No se publican superficies ni nada del operador.
  */
 export type EstacionId = "entrada" | "galeria" | "salon" | "paso" | "gran-salon" | "sala";
+/** Súbela cada vez que cambien public/interior/: el navegador guarda esos archivos hasta 7 días y mezclaría imágenes viejas con geometría nueva. */
+export const VERSION_INTERIOR = "?v=2";
 export interface Estacion { id: EstacionId; ojo: [number, number, number]; /** Hacia dónde se mira al llegar: 0 norte, 90 este. */ rumbo: number; alza?: number; vecinas: EstacionId[]; nombre: { es: string; en: string }; linea: { es: string; en: string } }
 export const ESTACIONES: Estacion[] = [
   { id: "entrada", ojo: [69.5, 5.4, 90], rumbo: 14, vecinas: ["galeria"], nombre: { es: "Entrada", en: "Entrance" }, linea: { es: "Del jardín al salón por una vidriera de piso a techo.", en: "From the garden into the hall through a full glass storefront." } },

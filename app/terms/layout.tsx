@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist } from "next/font/google";
-import "../globals.css";
+import "../estilos.css";
 
 /** Igual que /privacy: fuera de [lang], bilingüe, la pide Meta para publicar la app. */
 export const metadata: Metadata = {

@@ -6,7 +6,7 @@ import {
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { LUCES, type Luz } from "./luz";
-import { bombillas, entorno, fotoProfunda, haz, horneada, lluvia, objeto, palma, pantalla, salpicaduras, sombraContacto, uniformesComunes, vidriera } from "./materiales";
+import { barrio, bombillas, copiaBarrio, entorno, fotoProfunda, haz, horneada, lluvia, objeto, palma, pantalla, salpicaduras, sombraContacto, uniformesComunes, ventanas, vidriera } from "./materiales";
 import type { Camara, Escena, FotoReal, Slide } from "@/lib/maqueta";
 
 /**
@@ -44,7 +44,7 @@ export class Motor {
   private t = 0; private antes = 0; private cuadro = 0; private visible = true; private vivo = true; private listo = false;
   private giro = { az: 0, el: 0, vaz: 0, vel: 0, agarrado: false, x: 0, y: 0 }; private mira = new Vector2(); private miraA = new Vector2();
   private dpr = 1; private lentos = 0; private cuadros = 0; private foto: { mat: ShaderMaterial; malla: Mesh; t: number; a: number; asp: number } | null = null; private fotoActual: FotoReal | null = null;
-  private pendiente: number | null = null; actual = 0;
+  private pendiente: number | null = null; actual = 0; private barrioVer = { value: 0 }; private palmas: BufferGeometry[] = [];
 
   constructor(private canvas: HTMLCanvasElement, private slides: Slide[], private o: OpcionesMotor) {
     this.r = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance", stencil: false });
@@ -71,7 +71,7 @@ export class Motor {
     for (const n of ["edificio", "interior", "altillo", "pabellon"]) poner(n, horneada(this.u, cc, lc)); poner("paja", horneada(this.u, cc, lc, { tipo: "PAJA", detalle: dPaja }));
     poner("techo", horneada(this.u, cb, lb), 5); this.piezas.interior.visible = false;
 
-    const ob = new Object3D(); const mPalma = palma(this.u);
+    const ob = new Object3D(); const mPalma = this.mats.palma = palma(this.u); this.palmas = [g.palmaA, g.palmaB];
     for (const k of [0, 1]) {
       const de = palmas.filter((p) => p.k === k); const geo = g[k ? "palmaB" : "palmaA"]; const im = new InstancedMesh(geo, mPalma, de.length); im.frustumCulled = false; const f = new Float32Array(de.length);
       de.forEach((p, i) => { ob.position.set(p.x, 0, p.y); ob.rotation.set(p.ix, p.g, -p.iy); ob.scale.setScalar(p.e); ob.updateMatrix(); im.setMatrixAt(i, ob.matrix); f[i] = (p.x * 1.7 + p.y * 0.9) % 6.28; });
@@ -80,7 +80,24 @@ export class Motor {
     this.poblar(g); this.luminarias(); this.agua(); this.suelo();
     this.r.compile(this.escena, this.camara);
     this.listo = true; if (this.pendiente !== null) { const n = this.pendiente; this.pendiente = null; this.ir(n, true); } else this.ir(this.actual, true);
-    this.arrancar(); this.o.alListo?.();
+    this.arrancar(); this.o.alListo?.(); void this.cargarBarrio().catch((e) => console.warn("barrio", e));
+  }
+  /**
+   * Las cuadras de alrededor. Bajan después de que la maqueta ya se ve, y aparecen en un segundo: el teléfono no espera por ellas.
+   * Si algo falla, queda el suelo que se desvanece (`entorno`), que es lo que había antes.
+   */
+  private async cargarBarrio() {
+    const { base, liviano } = this.o; const s = liviano ? "-m" : ""; const cargador = new GLTFLoader(); cargador.setMeshoptDecoder(MeshoptDecoder); type Copia = { x: number; y: number; g: number; e: number; k?: number; c?: string; ix?: number; iy?: number };
+    const [glb, sitios, cd, ld, ce, le] = await Promise.all([cargador.loadAsync(base + "barrio.glb"), fetch(base + "barrio.json").then((x) => x.json()) as Promise<Record<"carros" | "arboles" | "palmas", Copia[]>>, ...["d", "e"].flatMap((l) => [this.textura(`${base}color-${l}${s}.webp`), this.luzHorneada(`${base}luz-${l}${s}.webp`)])]) as [Awaited<ReturnType<GLTFLoader["loadAsync"]>>, Record<"carros" | "arboles" | "palmas", Copia[]>, Texture, Texture, Texture, Texture];
+    if (!this.vivo) return; const g: Record<string, BufferGeometry> = {}; glb.scene.traverse((n) => { if ((n as Mesh).isMesh) g[n.name] = this.limpia(n as Mesh); });
+    const grupo = new Group(); const mas = (o: Mesh | InstancedMesh) => { o.frustumCulled = false; grupo.add(o); }; const ver = this.barrioVer;
+    const piso = new PlaneGeometry(1120, 1170); piso.rotateX(-Math.PI / 2); piso.translate(80, -0.12, 115); const uv = piso.attributes.uv as BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
+    mas(new Mesh(piso, barrio(this.u, ver, cd, ld))); mas(new Mesh(g.b_casas, barrio(this.u, ver, ce, le))); mas(new Mesh(g.ventanas, ventanas(this.u, ver)));
+    const m = copiaBarrio(this.u, ver, (this.mats.verde.uniforms.tDet as { value: Texture }).value); if (liviano) for (const k of ["carros", "arboles", "palmas"] as const) sitios[k] = sitios[k].filter((p) => Math.hypot(p.x - 80, p.y - 110) < 300);   // lo que ya casi no se ve no se le carga al teléfono
+    const ob = new Object3D(); const c = new Color();
+    const copiar = (geo: BufferGeometry, l: Copia[], mat: ShaderMaterial, nombre: "aTinte" | "aFase") => { const im = new InstancedMesh(geo.clone(), mat, l.length); const t = new Float32Array(l.length * 3), f = new Float32Array(l.length); l.forEach((p, i) => { ob.position.set(p.x, -0.15, p.y); ob.rotation.set(0, p.g, 0); ob.scale.setScalar(p.e); ob.updateMatrix(); im.setMatrixAt(i, ob.matrix); if (p.c) c.set(p.c); t.set([c.r, c.g, c.b], i * 3); f[i] = (p.x * 1.7 + p.y * 0.9) % 6.28; }); im.geometry.setAttribute(nombre, new InstancedBufferAttribute(nombre === "aTinte" ? t : f, nombre === "aTinte" ? 3 : 1)); mas(im); };
+    copiar(g.carro, sitios.carros, m, "aTinte"); for (const k of [0, 1]) { copiar(g[k ? "arbolB" : "arbolA"], sitios.arboles.filter((p) => p.k === k), m, "aTinte"); if (this.palmas[k]) copiar(this.palmas[k], sitios.palmas.filter((p) => p.k === k), this.mats.palma, "aFase"); }
+    this.escena.add(grupo); this.r.compile(this.escena, this.camara); this.piezas.barrio = grupo; this.piezas.entorno.visible = false; this.arrancar();
   }
   /** La geometría viaja comprimida en enteros; antes de aplicarle su escala hay que pasarla a decimales. */
   private limpia(m: Mesh) {
@@ -244,11 +261,12 @@ export class Motor {
     const cam = this.camara; cam.fov = c.fov; cam.position.set(c.x + Math.sin(az) * Math.cos(el) * c.dist, c.y + Math.sin(el) * c.dist, c.z + Math.cos(az) * Math.cos(el) * c.dist); cam.lookAt(c.x, c.y, c.z);
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; cam.setViewOffset(w, h, -c.lado * w, c.alto * h, w, h);
     if (this.foto) { const f = this.foto; const paso = dt / (f.a ? 1.15 : 0.7); if (f.a && this.camT > 0.62) f.t = Math.min(1, f.t + paso); else if (!f.a) f.t = Math.max(0, f.t - paso); f.malla.visible = f.t > 0; const q = f.mat.uniforms; q.uAbre.value = suave(f.t); q.uZoom.value = 1.10 + (this.o.quieto ? 0 : 0.045 * Math.sin(t * 0.33)); q.uMira.value.set(this.mira.x + (this.o.quieto ? 0 : 0.42 * Math.sin(t * 0.5)), this.mira.y + (this.o.quieto ? 0 : 0.22 * Math.cos(t * 0.4))); }
+    if (this.piezas.barrio) this.barrioVer.value = Math.min(1, this.barrioVer.value + (this.o.quieto ? 1 : dt / 1.1));
     this.r.render(this.escena, cam);
   }
   /** Para sacar las imágenes fijas de cada slide (herramientas/maqueta-fijas.mjs). */
-  fija(n: number, t = 9) { this.vivo = true; this.ir(n, true); cancelAnimationFrame(this.cuadro); this.cuadro = 0; for (let i = 0; i < t * 20; i++) { this.t += 0.05; } this.camT = 1; this.cam = { ...this.camA }; this.dibujar(0.05); this.dibujar(0.05); }
-  estado() { return { listo: this.listo, dpr: this.dpr, slide: this.actual, dibujos: this.r.info.render.calls, triangulos: this.r.info.render.triangles }; }
+  fija(n: number, t = 9) { this.vivo = true; this.barrioVer.value = 1; this.ir(n, true); cancelAnimationFrame(this.cuadro); this.cuadro = 0; for (let i = 0; i < t * 20; i++) { this.t += 0.05; } this.camT = 1; this.cam = { ...this.camA }; this.dibujar(0.05); this.dibujar(0.05); }
+  estado() { return { listo: this.listo, barrio: this.barrioVer.value, dpr: this.dpr, slide: this.actual, dibujos: this.r.info.render.calls, triangulos: this.r.info.render.triangles }; }
 
   destruir() { this.vivo = false; cancelAnimationFrame(this.cuadro); this.escena.traverse((o) => { const m = o as Mesh; m.geometry?.dispose?.(); const k = m.material as ShaderMaterial | undefined; if (k?.uniforms) Object.values(k.uniforms).forEach((q) => (q.value as Texture)?.isTexture && (q.value as Texture).dispose()); k?.dispose?.(); }); this.r.dispose(); }
 }

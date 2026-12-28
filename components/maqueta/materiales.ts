@@ -1,4 +1,4 @@
-import { AdditiveBlending, DoubleSide, FrontSide, ShaderMaterial, Texture, Vector2, Vector3, type IUniform } from "three";
+import { AdditiveBlending, DoubleSide, FrontSide, NoBlending, ShaderMaterial, Texture, Vector2, Vector3, type IUniform } from "three";
 import { SALIDA } from "./luz";
 
 /** Lo que comparten todos los materiales: se cambia una vez y cambia toda la maqueta. */
@@ -219,5 +219,44 @@ export function fotoProfunda() {
         vec3 f = texture2D(tFoto, clamp(p, 0.002, 0.998)).rgb; float bv = 1.0 - 0.22 * dot(vUv - 0.5, vUv - 0.5) * 2.0;
         gl_FragColor = vec4(f * bv * m, m);
       }`,
+  });
+}
+
+/**
+ * EL BARRIO (28-dic-2026): la manzana de verdad, que se pierde con la distancia. No usa transparencia de verdad: lo que está más
+ * cerca reemplaza a lo de atrás y deja ver el cielo de la página por donde se borra; así no hay que ordenar nada.
+ * `uVer` lo hace aparecer cuando termina de bajar, sin saltos.
+ */
+const LEJOS = /* glsl */ `uniform vec3 uBorde; uniform float uVer; vec4 cwLejos(vec3 c, vec3 p) {
+  float d = length((p.xz - vec2(80.0, 110.0)) * vec2(1.0, 0.94)); float a = (1.0 - smoothstep(330.0, 545.0, d)) * uVer; if (a < 0.004) discard;
+  c = mix(c, uBorde + 0.12 * c, 0.42 * smoothstep(90.0, 480.0, d)); return vec4(cwSrgb(cwTono(c)) * a, a); }`;
+export function barrio(u: Comunes, ver: IUniform<number>, color: Texture, luz: Texture) {
+  return new ShaderMaterial({
+    side: DoubleSide, blending: NoBlending, uniforms: { ...u, uVer: ver, tColor: { value: color }, tLuz: { value: luz } },
+    vertexShader: /* glsl */ `varying vec2 vUv; varying vec3 vP; void main() { vUv = uv; vP = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: /* glsl */ `varying vec2 vUv; varying vec3 vP; uniform sampler2D tColor, tLuz; uniform vec3 uSol, uCielo, uLamp, uK; ${SALIDA} ${LEJOS}
+      void main() { vec3 c = texture2D(tColor, vUv).rgb; c = c * c * (c * 0.305306011 + 0.682171111) + c * 0.012522878; vec3 l = texture2D(tLuz, vUv).rgb; l = l * l * uK;
+        gl_FragColor = cwLejos(c * (l.r * uSol + max(l.g, 0.05) * uCielo + l.b * uLamp), vP); }`,
+  });
+}
+/** Ventanas: de día reflejan el cielo; al caer la tarde se encienden, unas sí y otras no. uv = (azar, altura). */
+export function ventanas(u: Comunes, ver: IUniform<number>) {
+  return new ShaderMaterial({
+    side: DoubleSide, blending: NoBlending, uniforms: { ...u, uVer: ver },
+    vertexShader: /* glsl */ `varying vec2 vUv; varying vec3 vP; void main() { vUv = uv; vP = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: /* glsl */ `varying vec2 vUv; varying vec3 vP; uniform vec3 uLamp, uCielo; ${SALIDA} ${LEJOS}
+      void main() { float f = fract(vUv.x * 37.7); vec3 on = mix(vec3(1.0, 0.72, 0.40), vec3(0.82, 0.88, 1.0), step(0.78, f)) * (0.35 + 0.65 * fract(vUv.x * 91.3)) * step(0.56, vUv.x);
+        gl_FragColor = cwLejos(vec3(0.02, 0.027, 0.04) + uCielo * (0.05 + 0.13 * vUv.y) + uLamp.r * on * 0.62, vP); }`,
+  });
+}
+/** Carros y árboles del barrio: copias con color por vértice; el blanco puro toma el tinte de cada copia. */
+export function copiaBarrio(u: Comunes, ver: IUniform<number>, hoja: Texture) {
+  return new ShaderMaterial({
+    side: DoubleSide, blending: NoBlending, uniforms: { ...u, uVer: ver, tDet: { value: hoja } },
+    vertexShader: /* glsl */ `attribute vec3 color, aTinte; varying vec3 vC, vP, vN; varying float vH; uniform vec3 uSol, uCielo, uLamp;
+      void main() { vec4 p = instanceMatrix * vec4(position, 1.0); vec3 n = normalize(mat3(instanceMatrix) * normal); vec3 b = color.r > 0.95 ? aTinte : color; float d = max(dot(n, normalize(vec3(-0.62, 0.80, 0.55))), 0.0);
+        vC = b * (uSol * d + uCielo * (0.62 + 0.38 * n.y) * (0.55 + 0.45 * smoothstep(0.0, 4.0, p.y)) + uLamp * 0.10); vP = p.xyz; vN = abs(n); vH = step(color.r * 1.05, color.g); gl_Position = projectionMatrix * viewMatrix * p; }`,
+    fragmentShader: /* glsl */ `varying vec3 vC, vP, vN; varying float vH; uniform sampler2D tDet; ${SALIDA} ${LEJOS}
+      void main() { vec2 q = vN.y > max(vN.x, vN.z) ? vP.xz : (vN.x > vN.z ? vP.zy : vP.xy); float d = texture2D(tDet, q / 7.0).r * 0.6 + texture2D(tDet, q / 17.0 + 0.3).r * 0.4; gl_FragColor = cwLejos(vC * mix(1.0, 0.18 + 1.75 * d * d + 0.35 * d, vH), vP); }`,
   });
 }

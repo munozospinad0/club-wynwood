@@ -5,6 +5,7 @@ import { FAQ, pagina } from "@/lib/contenido";
 import { foto, ROTULO_VISUALIZACION } from "@/lib/fotos";
 import { grafo, faqPage, localBusiness, eventVenue, webPage } from "@/lib/schema";
 import type { ClaveRuta } from "@/lib/i18n";
+import Aereas from "@/components/Aereas";
 import Boleto from "@/components/Boleto";
 import LaminaEdificio from "@/components/LaminaEdificio";
 import Laminas from "@/components/Laminas";
@@ -55,6 +56,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               : "Club Wynwood is ~22,000 sq ft of outdoor event space in Miami's Wynwood Arts District, with a ~4,000 sq ft covered pavilion for rainy days, on-site parking and its own liquor license. You bring the production; we provide the space."}
           </p>
         </div>
+        <Aereas lang={lang} />
         <Galeria lang={lang} />
       </section>
 

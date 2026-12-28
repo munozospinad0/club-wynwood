@@ -16,6 +16,8 @@
   .pie-mapa > div:first-child { grid-column: 1 / -1; }
 }
 
+/* Teléfonos angostos: holgura para que el botón quepa también mientras carga la letra. */
+@media (max-width: 385px) { .cab .boton { padding-inline: 13px; } .cab-in { gap: 6px; } .cab-lado { gap: 4px; } .cab .marca { padding-right: 10px; } }
 /* Teléfonos de 320 px: el nombre no cabe junto al botón; queda el logo, que ya lo dice. */
 @media (max-width: 350px) {
   .cab .marca { padding-inline: 8px; }

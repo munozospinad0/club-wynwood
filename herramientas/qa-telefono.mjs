@@ -14,10 +14,11 @@ let malas = 0;
 await Promise.all([0, 1].map(async (k) => {
   for (const [w, h, d] of TAM.filter((_, i) => i % 2 === k)) {
     const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: d, isMobile: w < 800, hasTouch: w < 800});
-    if (process.env.ENTRADA) { const p = await c.newPage(); await p.goto(process.env.ENTRADA, { waitUntil: "commit" }); await p.close(); }
-    await c.route(/\.(glb|mp4)(\?|$)/, (r) => r.abort());
+    await c.route(carpeta ? /\.(glb|mp4)(\?|$)/ : /\.(glb|mp4|webp|jpg|png|woff2)(\?|$)|_next\/image|\/maqueta\//, (r) => r.abort());
+    const p = await c.newPage();
+    if (process.env.ENTRADA) await p.goto(process.env.ENTRADA, { waitUntil: "domcontentloaded" });
     for (const r of RUTAS) {
-      const p = await c.newPage(); await p.goto(base + r, { waitUntil: "load" }); await p.waitForTimeout(400);
+      await p.goto(base + r, { waitUntil: "domcontentloaded" }); await p.waitForTimeout(carpeta ? 1500 : 300);
       const f = await p.evaluate(() => {
         const caja = (s) => { const e = document.querySelector(s); if (!e || getComputedStyle(e).display === "none") return null; const q = e.getBoundingClientRect(); return { a: q.left, b: q.right, desborda: e.scrollWidth > e.clientWidth + 1 }; };
         const marca = caja(".marca"), menu = caja(".cab-enlaces"), lado = caja(".cab-lado"), W = innerWidth, f = [];
@@ -32,7 +33,6 @@ await Promise.all([0, 1].map(async (k) => {
       if (f.length) malas++;
       console.log(f.length ? "MAL " : "bien", `${w}x${h}`, r, f.join(" · "));
       if (carpeta) await p.screenshot({ path: `${carpeta}/${w}${r.replaceAll("/", "_")}.png` });
-      await p.close();
     }
     await c.close();
   }

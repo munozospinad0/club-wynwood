@@ -1,22 +1,24 @@
 /**
- * EL INTERIOR: EMPAQUETAR Y REVISAR  ·  node herramientas/interior-fijas.mjs --caras=~/.cache/cw-interior/pano [--lado=2048] [--prueba=carpeta]
+ * EL INTERIOR: EMPAQUETAR Y REVISAR  ·  node herramientas/interior-fijas.mjs --caras=~/.cache/cw-interior/pano3 [--lado=3072] [--solo=caras|fijas] [--prueba=carpeta]
  *
- * 1. Pasa las caras renderizadas en Blender a WebP (escritorio 2048, teléfono 1024) en public/interior/.
+ * 1. Pasa las caras renderizadas en Blender a WebP en public/interior/: 3072 (-hd), 2048 y 1024 (-m). El motor elige según la pantalla.
  * 2. Saca del propio motor las imágenes fijas (fija-{parada}-{montado|vacio}.webp), que ve quien no puede cargar el 3D.
  * Con --prueba no toca public/: deja las caras y las capturas en esa carpeta, con una caminata a medio camino y el cambio vacío/montado.
  * Igual que maqueta-fijas.mjs: no levanta ningún servidor y necesita Playwright (~/crossworld) y LD_LIBRARY_PATH en WSL.
  */
 import { createRequire } from "node:module"; import { execFileSync } from "node:child_process"; import { readFileSync, mkdirSync, existsSync, rmSync } from "node:fs"; import { dirname, join, extname } from "node:path"; import { fileURLToPath } from "node:url"; import { homedir, tmpdir } from "node:os";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), ".."); const { chromium } = createRequire(import.meta.url)(homedir() + "/crossworld/node_modules/playwright");
-const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1]; const prueba = arg("prueba"); const caras = arg("caras")?.replace(/^~/, homedir()); const lado = arg("lado") ?? "2048";
+const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1]; const prueba = arg("prueba"); const caras = arg("caras")?.replace(/^~/, homedir()); const lado = arg("lado") ?? "3072"; const solo = arg("solo"); const sharp = createRequire(import.meta.url)("sharp");
 const pub = join(RAIZ, "public/interior"); const dir = prueba ? join(prueba, "caras") : pub; mkdirSync(dir, { recursive: true });
 const EST = ["entrada", "galeria", "salon", "paso", "gran-salon", "sala"]; const listas = [];
 for (const e of EST) for (const m of ["montado", "vacio"]) {
-  const six = ["px", "nx", "py", "ny", "pz", "nz"].map((c) => [c, caras && join(caras, `${e}-${m}-${c}-${lado}.png`)]);
+  const six = ["px", "nx", "py", "ny", "pz", "nz"].map((c) => { const f = caras && join(caras, `${e}-${m}-${c}-${lado}.png`); return [c, f && !existsSync(f) ? f.replace(`-${lado}.png`, "-2048.png") : f]; });      // techo y piso pueden venir a 2048
   if (caras) { if (!six.every(([, f]) => existsSync(f))) { console.log("falta", e, m); continue; }
-    for (const [c, f] of six) for (const [suf, l, q] of prueba ? [["", lado, 85], ["-m", lado, 85]] : [["", +lado, 84], ["-m", 1024, 80]]) execFileSync("ffmpeg", ["-v", "error", "-y", "-i", f, "-vf", `scale=${l}:${l}:flags=lanczos`, "-c:v", "libwebp", "-quality", String(q), "-compression_level", "6", join(dir, `${e}-${m}-${c}${suf}.webp`)]); }
+    // smartSubsample: el rojo de las vigas y los cantos finos no se corren de color. Lo que se achica se afila apenas.
+    if (solo !== "fijas") await Promise.all(six.map(async ([c, f]) => { for (const [suf, l, q] of prueba ? [["-hd", +lado, 88], ["", Math.min(2048, +lado), 88], ["-m", Math.min(1024, +lado), 82]] : [["-hd", 3072, 87], ["", 2048, 87], ["-m", 1024, 82]]) { let i = sharp(f).removeAlpha(); const de = (await sharp(f).metadata()).width; if (l > de) i = i.resize(l, l, { kernel: "lanczos3" }); else if (l < de) i = i.resize(l, l, { kernel: "lanczos3" }).sharpen({ sigma: 0.5, m1: 0.4, m2: 0.8 }); await i.webp({ quality: q, smartSubsample: true, effort: 5 }).toFile(join(dir, `${e}-${m}-${c}${suf}.webp`)); } })); }
   listas.push([e, m]);
 }
+if (solo === "caras") process.exit(0);
 const paquete = join(tmpdir(), `cw-interior-${process.pid}.js`);
 execFileSync("npx", ["--yes", "esbuild@0.25", "--bundle", "--format=iife", "--global-name=CW", "--alias:@=" + RAIZ, "--loader:.ts=ts", "--log-level=error", "--outfile=" + paquete], { input: `export { MotorInterior } from "./components/interior/motor"; export { ESTACIONES } from "./lib/interior";`, cwd: RAIZ, stdio: ["pipe", "inherit", "inherit"] });
 const TIPO = { ".webp": "image/webp", ".glb": "model/gltf-binary", ".js": "text/javascript" };

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Idioma } from "@/lib/i18n";
-import { ESTACIONES, type EstacionId } from "@/lib/interior";
+import { ESTACIONES, VERSION_INTERIOR, type EstacionId } from "@/lib/interior";
 import { ev } from "@/lib/medicion";
 import { Cerrar, Flecha, FlechaDer, FlechaIzq } from "../Iconos";
 import type { MotorInterior, Punto } from "./motor";
@@ -48,9 +48,9 @@ export default function Interior({ lang, destino, alCerrar }: { lang: Idioma; de
   return (
     <dialog ref={caja} tabIndex={-1} className={`in3${listo || falla ? " in3-lista" : ""}`} aria-label={t.titulo} onClose={alCerrar}>
       <picture hidden={listo && !falla}>
-        <source media="(max-aspect-ratio: 1/1)" srcSet={`/interior/fija-${est}-${montado ? "montado" : "vacio"}-v.webp`} />
+        <source media="(max-aspect-ratio: 1/1)" srcSet={`/interior/fija-${est}-${montado ? "montado" : "vacio"}-v.webp${VERSION_INTERIOR}`} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="in3-fija" src={`/interior/fija-${est}-${montado ? "montado" : "vacio"}.webp`} alt={falla ? `${e.nombre[lang]}. ${e.linea[lang]}` : ""} />
+        <img className="in3-fija" src={`/interior/fija-${est}-${montado ? "montado" : "vacio"}.webp${VERSION_INTERIOR}`} alt={falla ? `${e.nombre[lang]}. ${e.linea[lang]}` : ""} />
       </picture>
       <canvas ref={lienzo} hidden={falla} tabIndex={0} aria-label={`${e.nombre[lang]}. ${e.linea[lang]}`}
         onPointerDown={(x) => { x.currentTarget.setPointerCapture(x.pointerId); apoyo.current = [x.clientX, x.clientY]; motor.current?.agarrar(x.clientX, x.clientY); }}

@@ -11,7 +11,7 @@
 .in3 canvas:focus-visible { outline: 3px solid var(--cian); outline-offset: -6px; }
 .in3-lista canvas { opacity: 1; }
 .in3-fija { filter: brightness(.82); }
-.in3-velo { position: absolute; inset: auto 0 0; height: 52%; background: linear-gradient(to top, rgba(14, 27, 46, .86), rgba(14, 27, 46, .5) 22%, transparent 58%), radial-gradient(78% 100% at 0 100%, rgba(14, 27, 46, .84), rgba(14, 27, 46, .62) 45%, transparent); pointer-events: none; }
+.in3-velo { position: absolute; inset: auto 0 0; height: 52%; background: linear-gradient(to top, rgba(14, 27, 46, .86), rgba(14, 27, 46, .5) 22%, transparent 58%), radial-gradient(78% 100% at 0 100%, rgba(14, 27, 46, .84), rgba(14, 27, 46, .62) 45%, transparent); background-repeat: no-repeat; pointer-events: none; }
 .in3 header { position: absolute; inset: 20px clamp(16px, 3vw, 40px) auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; pointer-events: none; }
 .in3 header > * { pointer-events: auto; }
 .in3 header .mq-pildora { min-height: 48px; padding: 0 20px 0 14px; gap: 8px; }

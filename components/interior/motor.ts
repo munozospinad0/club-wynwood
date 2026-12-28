@@ -15,9 +15,13 @@ const VERT = `varying vec3 vP; void main() { vec4 w = modelMatrix * vec4(positio
 const FRAG = `varying vec3 vP; uniform samplerCube tA, tB, dA, dB; uniform vec3 pA, pB; uniform float uK, uAlfa, uVer;
   float ve(samplerCube d, vec3 r) { float l = length(r); return 1.0 - smoothstep(0.15 + l * 0.012, 0.5 + l * 0.03, l - textureCube(d, r).r); }
   void main() {
-    vec3 a = vP - pA, b = vP - pB; float wa = 1.0 - uK, wb = uK;
-    if (uVer > 0.5) { wa *= ve(dA, a) + 0.0004; wb *= ve(dB, b) + 0.0004; }
-    vec3 c = (textureCube(tA, vec3(-a.x, a.yz)).rgb * wa + textureCube(tB, vec3(-b.x, b.yz)).rgb * wb) / max(wa + wb, 1e-6);
+    vec3 a = vP - pA, b = vP - pB, ra = vec3(-a.x, a.yz), rb = vec3(-b.x, b.yz); vec3 c;
+    if (uVer > 0.5) {
+      // Manda la parada que ve el punto, aunque la mezcla ya vaya en la otra. Lo que ninguna ve sale muy desenfocado: un tono, no un objeto repetido.
+      float va = ve(dA, a), vb = ve(dB, b), wa = va * (1.03 - uK), wb = vb * (uK + 0.03), h = 0.012 * (1.0 - max(va, vb)) + 1e-5, w = wa + wb;
+      vec3 borroso = mix(textureLod(tA, ra, 6.0).rgb, textureLod(tB, rb, 6.0).rgb, uK);
+      c = (textureCube(tA, ra).rgb * wa + textureCube(tB, rb).rgb * wb + borroso * h) / (w + h);
+    } else c = mix(textureCube(tA, ra).rgb, textureCube(tB, rb).rgb, uK);
     gl_FragColor = vec4(c, uAlfa);
   }`;
 

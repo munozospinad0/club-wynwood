@@ -16,6 +16,12 @@
   .pie-mapa > div:first-child { grid-column: 1 / -1; }
 }
 
+/* Teléfonos de 320 px: el nombre no cabe junto al botón; queda el logo, que ya lo dice. */
+@media (max-width: 350px) {
+  .cab .marca { padding-inline: 8px; }
+  .cab .marca span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
 /* ---------- REJAS DE CONTENIDO ---------- */
 @media (max-width: 720px) {
   .reja { padding-inline: 22px; }

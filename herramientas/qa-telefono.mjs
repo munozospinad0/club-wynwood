@@ -1,6 +1,7 @@
 /**
  * LA CABECERA EN CADA TAMAÑO DE PANTALLA. Falla si el menú pisa el logo, si algo se sale del ancho o si el botón queda fuera.
  * Uso: node herramientas/qa-telefono.mjs [https://clubwynwood.com] [carpeta-para-capturas]
+ * Vista previa protegida: ENTRADA="enlace para compartir de Vercel" · RUTAS="/en,/es" para medir solo algunas.
  */
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
@@ -12,7 +13,8 @@ const b = await chromium.launch({ args: ["--disable-gpu"] });
 let malas = 0;
 await Promise.all([0, 1].map(async (k) => {
   for (const [w, h, d] of TAM.filter((_, i) => i % 2 === k)) {
-    const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: d, isMobile: w < 800, hasTouch: w < 800, extraHTTPHeaders: process.env.CABECERAS ? JSON.parse(process.env.CABECERAS) : {} });
+    const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: d, isMobile: w < 800, hasTouch: w < 800});
+    if (process.env.ENTRADA) { const p = await c.newPage(); await p.goto(process.env.ENTRADA, { waitUntil: "commit" }); await p.close(); }
     await c.route(/\.(glb|mp4)(\?|$)/, (r) => r.abort());
     for (const r of RUTAS) {
       const p = await c.newPage(); await p.goto(base + r, { waitUntil: "load" }); await p.waitForTimeout(400);

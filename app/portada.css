@@ -4,6 +4,23 @@
 .po-real h2 { font-size: clamp(44px, 6vw, 100px); line-height: .96; }
 .po-real h2 em { color: var(--coral); }
 .po-real .respuesta { margin: 0 0 10px; color: #cdd7e6; }
+/* Las aéreas en movimiento (components/Aereas.tsx) */
+.aer { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 86svh; margin-bottom: 72px; overflow: hidden; background: var(--tinta); }
+.aer-toma { position: absolute; inset: 0; opacity: 0; transition: opacity .9s linear; }
+.aer-toma.activa { opacity: 1; }
+.aer-toma :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.aer::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(0deg, rgba(11, 21, 37, .8), rgba(11, 21, 37, 0)); pointer-events: none; }
+.aer-mandos { position: absolute; z-index: 1; left: clamp(20px, 4vw, 56px); bottom: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.aer-mandos button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(14, 27, 46, .72); color: #fff; font: 500 15.5px/1 var(--cuerpo); cursor: pointer; }
+.aer-mandos button[aria-pressed="true"] { background: #fff; color: var(--tinta); }
+.aer-mandos .aer-pausa { display: grid; place-items: center; width: 44px; padding: 0; }
+.aer > p { position: absolute; z-index: 1; right: clamp(20px, 4vw, 56px); bottom: 38px; margin: 0; font-size: 14.5px; }
+@media (max-aspect-ratio: 1/1) {
+  .aer { aspect-ratio: 4 / 5; margin-bottom: 44px; }
+  .aer-mandos { left: 16px; right: 16px; bottom: 44px; gap: 6px; }
+  .aer-mandos button { padding-inline: 14px; font-size: 15px; }
+  .aer > p { left: 18px; right: auto; bottom: 15px; font-size: 13.5px; }
+}
 
 /* ── para qué ────────────────────────────────────────────────────────────── */
 .po-para { padding-block: 120px; }

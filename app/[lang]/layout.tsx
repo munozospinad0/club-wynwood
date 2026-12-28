@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
-import "../globals.css";
-import "../responsive.css";
-import "../formulario.css";
-import "../boleto.css";
-import "../galeria.css";
+import "../estilos.css";
 import { BASE, BCP47, IDIOMAS, INDEXABLE, alternativas, asIdioma, href } from "@/lib/i18n";
 const asIdioma_ = (p: { lang: string }) => ({ lang: asIdioma(p.lang) });
 import { VENUE } from "@/lib/venue";

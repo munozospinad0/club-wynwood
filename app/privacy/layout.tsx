@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist } from "next/font/google";
-import "../globals.css";
+import "../estilos.css";
 
 /**
  * /privacy vive FUERA de [lang] a propósito: Meta pide UNA URL de política de

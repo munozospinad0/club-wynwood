@@ -1,0 +1,10 @@
+/*
+ * LA ÚNICA ENTRADA DE ESTILOS COMUNES. El orden importa: responsive.css corrige a globals.css.
+ * Importados sueltos desde los layouts, Next 16 los partió en dos archivos y cargó responsive.css primero:
+ * el menú de escritorio salió encima del logo en todos los teléfonos (28-dic-2026). No volver a importarlos sueltos.
+ */
+@import "./globals.css";
+@import "./responsive.css";
+@import "./formulario.css";
+@import "./boleto.css";
+@import "./galeria.css";

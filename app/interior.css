@@ -201,3 +201,18 @@
 }
 @media (prefers-reduced-motion: reduce) { .int-tarjeta img { transition: none; } }
 .int-faq { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 28px; font-size: 16.5px; font-weight: 500; color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 5px; }
+
+/* ── alquiler a largo plazo: usos posibles y la ficha del formulario (components/Alquiler.tsx) ── */
+.int-usos { display: grid; gap: 32px; padding-bottom: 104px; }
+.int-usos h2 { max-width: 12ch; font-size: clamp(34px, 3.8vw, 58px); }
+.int-usos h2 + p { margin: 14px 0 0; max-width: 40ch; font-size: 17px; color: var(--texto); }
+.int-usos dl { margin: 0; }
+.int-usos dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding-block: 15px; border-top: 1px solid var(--regla); }
+.int-usos dt { font-size: 18px; font-weight: 500; color: var(--tinta); }
+.int-usos dd { margin: 0; font-size: 16px; color: var(--texto); }
+.int-nota a { color: inherit; }
+.int-ficha { max-width: 760px; padding: 44px 48px 46px; border-radius: 26px; background: #fdfdfb; color: var(--tinta); }
+.int-ficha .fm { max-width: none; }
+@media (min-width: 900px) { .int-usos { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; } }
+@media (max-width: 899px) { .int-usos { padding-bottom: 76px; } }
+@media (max-width: 520px) { .int-ficha { padding: 30px 20px; } .int-ficha .fm-dos { grid-template-columns: 1fr; } }

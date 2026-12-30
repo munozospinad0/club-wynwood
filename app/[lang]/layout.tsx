@@ -6,6 +6,7 @@ const asIdioma_ = (p: { lang: string }) => ({ lang: asIdioma(p.lang) });
 import { VENUE } from "@/lib/venue";
 import { PAGINAS } from "@/lib/contenido";
 import type { ClaveRuta } from "@/lib/i18n";
+import { ARTICULOS } from "@/lib/blog";
 import Marca from "@/components/Marca";
 import SelectorIdioma from "@/components/SelectorIdioma";
 import Revelado from "@/components/Revelado";
@@ -171,6 +172,7 @@ const NAV = [
   { es: "El Pabellón", en: "The Pavilion", clave: "tikiHut" as const },
   { es: "Bodas", en: "Weddings", clave: "bodas" as const },
   { es: "Corporativo", en: "Corporate", clave: "corporativo" as const },
+  { es: "Alquiler largo", en: "Long-term lease", clave: "alquilerLargo" as const },
   { es: "Preguntas", en: "FAQ", clave: "faq" as const },
 ];
 
@@ -196,7 +198,7 @@ export default async function Layout(
    */
   const nombre = (clave: ClaveRuta) => PAGINAS.find((p) => p.clave === clave)?.h1[lang] ?? clave;
   const GRUPOS: Array<{ titulo: string; claves: ClaveRuta[] }> = [
-    { titulo: es ? "Qué se alquila" : "The spaces", claves: ["jardin", "tikiHut", "aforos"] },
+    { titulo: es ? "Qué se alquila" : "The spaces", claves: ["jardin", "tikiHut", "aforos", "alquilerLargo"] },
     // 5-dic-2026: seis páginas no estaban en el pie y solo recibían enlaces de cuatro páginas cada una
     // (las demás, de 25): bodas pequeñas, cena de ensayo, showers, Sweet 16, cumpleaños de adulto y
     // desfiles. /en/bridal-shower-venue, una de ellas, es de las que han traído solicitudes.
@@ -289,6 +291,8 @@ export default async function Layout(
                     {g.claves.map((c) => (
                       <li key={c}><a href={href(c, lang)}>{c === "faq" ? (es ? "Preguntas frecuentes" : "Frequently asked questions") : nombre(c)}</a></li>
                     ))}
+                    {/* El blog entra al pie cuando hay algo publicado. */}
+                    {g.claves.includes("faq") && ARTICULOS.length > 0 && <li><a href={`/${lang}/blog`}>Blog</a></li>}
                   </ul>
                 </div>
               ))}

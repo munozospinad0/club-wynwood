@@ -46,6 +46,8 @@ export default function BarraFija({ lang }: { lang: Idioma }) {
   const es = lang === "es";
   const [visible, setVisible] = useState(false);
   const [ancla, setAncla] = useState<string | null>(null);
+  /** El bloque puede pedir otro texto (`data-barra`): en alquiler a largo plazo no se consulta una fecha. */
+  const [texto, setTexto] = useState<string | null>(null);
 
   useEffect(() => {
     const destino = buscarDestino();
@@ -53,6 +55,7 @@ export default function BarraFija({ lang }: { lang: Idioma }) {
     // Allí la barra no tiene a dónde llevar, así que no se pinta.
     if (!destino) return;
     setAncla(destino.id);
+    setTexto(destino.dataset.barra ?? null);
 
     /**
      * Dos observadores en vez de un `scroll`: un `scroll` en móvil dispara
@@ -120,7 +123,7 @@ export default function BarraFija({ lang }: { lang: Idioma }) {
           window.setTimeout(() => { d.tabIndex = -1; d.focus({ preventScroll: true }); }, 700);
         }}
       >
-        {es ? "Consultar mi fecha" : "Check my date"}
+        {texto ?? (es ? "Consultar mi fecha" : "Check my date")}
       </a>
       <p className="barra-fija__nota">
         {es ? "Sin compromiso" : "No commitment"}

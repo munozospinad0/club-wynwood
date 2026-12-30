@@ -57,7 +57,7 @@ export const PAGINAS: Pagina[] = [
       en: "The Garden is ~18,000 sq ft of open-air space in Wynwood, Miami — the largest part of the venue, and the one you can build out freely. A paved walkway runs from the building door to the parking lot, with artificial turf on one side and sand on the other, two rows of real palms, picnic tables and six furnished cabanas.",
     },
     title: {
-      es: "El Jardín — ~18.000 ft² al aire libre para eventos en Wynwood | Club Wynwood",
+      es: "El Jardín: ~18.000 ft² al aire libre en Wynwood | Club Wynwood",
       en: "The Garden — ~18,000 sq ft outdoor event space in Wynwood | Club Wynwood",
     },
     description: {
@@ -377,7 +377,7 @@ export const PAGINAS: Pagina[] = [
       en: "Before you pick a venue in Wynwood, settle six things: how many guests, your rain plan, how much power your production needs, where the truck loads in, how late the music can run, and who runs the bar. Here they are in the order to ask them, with our own answers.",
     },
     title: {
-      es: "Cómo organizar un evento en Wynwood, Miami — la lista de preguntas | Club Wynwood",
+      es: "Cómo organizar un evento en Wynwood, Miami | Club Wynwood",
       en: "How to host an event in Wynwood, Miami — the checklist | Club Wynwood",
     },
     description: {
@@ -488,7 +488,7 @@ export const PAGINAS: Pagina[] = [
       en: "The venue holds up to ~300 seated guests, with the grand entrance and the waltz in the Garden and dinner and dancing under the ~4,000 sq ft covered Pavilion. That covered space is also your rain plan, so the date doesn't depend on Miami weather.",
     },
     title: {
-      es: "Lugar para quinceañeras al aire libre en Wynwood, Miami — hasta 300 invitados | Club Wynwood",
+      es: "Lugar para quinceañeras en Wynwood, Miami | Club Wynwood",
       en: "Quinceañera venue in Wynwood, Miami — up to 300 guests | Club Wynwood",
     },
     description: {
@@ -628,7 +628,7 @@ export const PAGINAS: Pagina[] = [
     },
     description: {
       es: "Recinto al aire libre para pop-ups y mercados en Wynwood: ~22.000 ft², paseo pavimentado para los módulos y ~4.000 ft² techados. A 4 min a pie de Wynwood Walls.",
-      en: "Open-air space for pop-ups and markets in Wynwood: ~22,000 sq ft, a paved walkway for vendor booths and ~4,000 sq ft under a roof. 4 minutes on foot from Wynwood Walls.",
+      en: "Open-air space for pop-ups and markets in Wynwood: ~22,000 sq ft, a paved walkway for booths and ~4,000 sq ft covered. 4 minutes from Wynwood Walls.",
     },
     cifras: [
       { etiqueta: { es: "Superficie", en: "Area" }, valor: { es: "~22.000 ft²", en: "~22,000 sq ft" } },
@@ -692,7 +692,7 @@ export const PAGINAS: Pagina[] = [
       en: "The venue holds ~300 seated or ~600 standing guests — enough for anything from a whole graduating class to a family party. Hold the ceremony or speeches in the Garden and dinner under the covered Pavilion; its ~4,000 sq ft roof handles Miami's May and June rain.",
     },
     title: {
-      es: "Venue para graduaciones en Wynwood, Miami — hasta 600 invitados | Club Wynwood",
+      es: "Lugar para graduaciones en Wynwood, Miami | Club Wynwood",
       en: "Graduation venue in Wynwood, Miami — up to 600 guests | Club Wynwood",
     },
     description: {
@@ -1682,6 +1682,85 @@ export const PAGINAS: Pagina[] = [
       },
     ],
   },
+  {
+    clave: "alquilerLargo",
+    ojo: { es: "Alquiler comercial a largo plazo en Wynwood", en: "Commercial property for long-term lease in Wynwood" },
+    h1: { es: "Alquiler a largo plazo", en: "Long-term lease" },
+    titular: { es: "Un predio entero para tu concepto.", en: "A whole property for your concept." },
+    respuesta: {
+      es: "Club Wynwood se alquila también a largo plazo: ~22.000 ft² al aire libre, con un jardín y un pabellón techado, y un edificio de dos niveles de 15.961 ft² en el mismo predio de esquina, en 2129 NW 1st Ct, Miami. La zonificación es T5-O, dentro del NRD-1 de Wynwood. La renta, el plazo y las condiciones de entrega se dan a solicitud.",
+      en: "Club Wynwood is also available for long-term lease: ~22,000 sq ft outdoors, with a garden and a covered pavilion, plus a two-level, 15,961 sq ft building on the same corner property at 2129 NW 1st Ct, Miami. Zoning is T5-O, inside Wynwood's NRD-1 district. Rent, term and delivery conditions are available on request.",
+    },
+    title: {
+      es: "Alquiler comercial a largo plazo en Wynwood | Club Wynwood",
+      en: "Venue for Long-Term Lease in Wynwood, Miami | Club Wynwood",
+    },
+    description: {
+      es: "Predio comercial en alquiler a largo plazo en Wynwood, Miami: ~22.000 ft² al aire libre y edificio de 15.961 ft², zonificación T5-O. Condiciones a solicitud.",
+      en: "Commercial property for long-term lease in Wynwood, Miami: ~22,000 sq ft outdoors plus a 15,961 sq ft building, zoned T5-O (NRD-1). Terms on request.",
+    },
+    cifras: [
+      { etiqueta: { es: "Al aire libre", en: "Outdoors" }, valor: { es: "~22.000 ft²", en: "~22,000 sq ft" } },
+      { etiqueta: { es: "Edificio, 2 niveles", en: "Building, 2 levels" }, valor: { es: "15.961 ft²", en: "15,961 sq ft" } },
+      { etiqueta: { es: "Zonificación (NRD-1)", en: "Zoning (NRD-1)" }, valor: "T5-O" },
+      { etiqueta: { es: "Disponible", en: "Available" }, valor: { es: "Ya", en: "Now" } },
+    ],
+    foto: {
+      src: "/fotos/cw-01-lote-senalado.webp",
+      alt: { es: "Vista aérea del predio de Club Wynwood, señalado sobre su manzana", en: "Aerial view of the Club Wynwood property, outlined on its block" },
+      pie: { es: "El predio, señalado sobre su manzana.", en: "The property, outlined on its block." },
+    },
+    bloques: [
+      {
+        titulo: { es: "El exterior ya tiene forma", en: "The outdoor space already has a layout" },
+        corto: {
+          es: "Un jardín de ~18.000 ft² con paseo pavimentado, palmeras y seis cabañas, y un pabellón techado de ~4.000 ft². Caben ~600 personas de pie.",
+          en: "A ~18,000 sq ft garden with a paved walkway, palms and six cabanas, plus a ~4,000 sq ft covered pavilion. Room for ~600 people standing.",
+        },
+        enlaces: ["jardin", "tikiHut", "aforos"],
+        cuerpo: {
+          es: "El aforo que declara la propiedad es de ~600 personas de pie o ~300 sentadas usando todo el exterior. Es una cifra para eventos: el aforo de un negocio permanente lo fija la ciudad según el uso y el proyecto. Hay dos entradas por calles distintas, la de público por NW 21st Ct y la de carga por NW 1st Ct, así que la mercancía no cruza la zona de clientes. Las áreas marcadas con ~ son aproximadas y conviene contrastarlas con un levantamiento antes de firmar.",
+          en: "The owner's stated capacity is ~600 people standing or ~300 seated using all of the outdoor space. That is an event figure: the occupant load of a permanent business is set by the City based on the use and the project. There are two entrances on different streets, guests on NW 21st Ct and freight on NW 1st Ct, so deliveries don't cross the customer area. Areas marked with ~ are approximate and should be checked against a survey before you sign.",
+        },
+      },
+      {
+        titulo: { es: "El edificio, con cocina", en: "The building, with a kitchen" },
+        cuerpo: {
+          es: "Dos niveles, 15.961 ft² y construcción de 1940. Tiene un salón a doble altura, salas en el nivel superior y cocina. El estado de instalaciones, equipos y baños se revisa en la visita.",
+          en: "Two levels, 15,961 sq ft, built in 1940. It has a double-height hall, rooms on the upper level and a kitchen. The condition of systems, equipment and restrooms is reviewed at the site visit.",
+        },
+      },
+      {
+        titulo: { es: "En una esquina de Wynwood", en: "On a Wynwood corner" },
+        enlaces: ["barrio"],
+        cuerpo: {
+          es: "En 2129 NW 1st Ct, a unos 4 minutos a pie de Wynwood Walls y a unos 3 del acceso a la I-95 en auto. El barrio pasó de industrial a uso mixto con una norma propia, el NRD-1.",
+          en: "At 2129 NW 1st Ct, about a 4-minute walk from Wynwood Walls and about 3 minutes from I-95 by car. The area moved from industrial to mixed use under its own set of rules, the NRD-1.",
+        },
+      },
+      {
+        titulo: { es: "Qué se puede alquilar", en: "What you can lease" },
+        cuerpo: {
+          es: "El predio completo, solo el exterior o solo el edificio. Dinos qué necesitas y para qué uso, y el equipo te responde con lo que está disponible y en qué condiciones.",
+          en: "The whole property, the outdoor space alone or the building alone. Tell us what you need and for what use, and the team replies with what is available and on what terms.",
+        },
+      },
+      {
+        titulo: { es: "Qué se confirma en la visita", en: "What gets confirmed at the site visit" },
+        cuerpo: {
+          es: "Potencia eléctrica, estacionamiento, ancho de carga, baños, límites de horario y sonido, y estado de cubiertas e instalaciones. No publicamos esas cifras porque todavía no están medidas. Trae a tu arquitecto o contratista.",
+          en: "Electrical service, parking, load-in width, restrooms, hours and sound limits, and the condition of roofs and systems. We don't publish those figures because they haven't been measured yet. Bring your architect or contractor.",
+        },
+      },
+      {
+        titulo: { es: "Si representas a un cliente", en: "If you represent a tenant or buyer" },
+        cuerpo: {
+          es: "Indícalo en el formulario con el uso previsto y la fecha de inicio. Si el interés es de compra, también: lo trasladamos a la propiedad. No hay precio ni condiciones publicadas.",
+          en: "Say so in the form, with the intended use and start date. If the interest is in buying, say that too and we pass it on to ownership. No price or terms are published.",
+        },
+      },
+    ],
+  },
 ];
 
 export function pagina(clave: string): Pagina | undefined {
@@ -1792,8 +1871,8 @@ export const FAQ: Array<{ q: Record<Idioma, string>; a: Record<Idioma, string> }
   {
     q: { es: "¿El edificio se puede alquilar como oficina?", en: "Can I rent the building as an office?" },
     a: {
-      es: "Sí. El edificio de dos niveles se alquila aparte, para eventos o como oficina, y ya está disponible. La cocina es un adicional: se suma al alquiler cuando el catering la necesita.",
-      en: "Yes. The two-level building is rented separately, for events or as an office, and it's available now. Its kitchen is an add-on you can include when your caterer needs it.",
+      es: "Sí. El edificio de dos niveles se alquila aparte, para eventos o como oficina, y ya está disponible. La cocina es un adicional: se suma al alquiler cuando el catering la necesita. Para un contrato de varios años del edificio, el exterior o el predio completo, mira la página de alquiler a largo plazo.",
+      en: "Yes. The two-level building is rented separately, for events or as an office, and it's available now. Its kitchen is an add-on you can include when your caterer needs it. For a multi-year lease of the building, the outdoor space or the whole property, see the long-term lease page.",
     },
   },
   {

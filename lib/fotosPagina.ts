@@ -28,7 +28,7 @@ import type { ClaveRuta, Idioma } from "./i18n";
 type Uso =
   | "puerta" | "palmeras" | "cenital" | "aerea-palapa" | "bajo-palapa" | "lounge" | "montaje" | "cabanas-fila" | "noche"
   | "entrada-jardin" | "patio-mural" | "pabellon-frente" | "mural-lateral" | "cocina"
-  | "pabellon-dron" | "lote" | "skyline";
+  | "pabellon-dron" | "lote" | "skyline" | "salon-blanco";
 
 /**
  * LAS FOTOS DE CADA PÁGINA, ELEGIDAS A MANO (24-dic-2026). La primera abre la página; las otras acompañan a los primeros
@@ -60,6 +60,7 @@ const FOTOS_DE: Partial<Record<ClaveRuta, [Uso, ...Uso[]]>> = {
   salonVsJardin: ["pabellon-frente", "patio-mural", "lounge", "noche"],
   sweet16: ["montaje", "entrada-jardin", "pabellon-dron", "bajo-palapa"],
   swimWeek: ["puerta", "noche", "cenital", "pabellon-frente"],
+  alquilerLargo: ["lote", "patio-mural", "salon-blanco", "pabellon-dron"],
 };
 
 /** La maqueta 3D que se asoma en cada página, camino del recorrido: la escena que más se parece a lo que cuenta. */

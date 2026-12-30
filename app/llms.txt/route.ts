@@ -2,6 +2,7 @@ import { VENUE, ESPACIOS, FICHA, TIEMPOS } from "@/lib/venue";
 import { BASE, RUTAS, url, type ClaveRuta, type Idioma } from "@/lib/i18n";
 import { FAQ, pagina } from "@/lib/contenido";
 import { CAPITULOS, transcripcion } from "@/lib/recorrido";
+import { ARTICULOS, alternativasBlog } from "@/lib/blog";
 
 /**
  * /llms.txt — estándar emergente de AEO.
@@ -49,13 +50,15 @@ function bloque(titulo: string, lineas: string[]): string {
 /** Los enlaces de un idioma, con el título y la descripción que ya lleva cada página. */
 function enlaces(lang: Idioma): string[] {
   const es = lang === "es";
-  return (Object.keys(RUTAS) as ClaveRuta[]).flatMap((clave) => {
+  const blog = ARTICULOS.filter((a) => a.estado === "publicado")
+    .map((a) => `- [${a.h1[lang]}](${alternativasBlog(lang, a).canonical}): ${a.description[lang]}`);
+  return [...(Object.keys(RUTAS) as ClaveRuta[]).flatMap((clave) => {
     if (clave === "residencia") return [];
     if (clave === "home") return [`- [Club Wynwood](${url(clave, lang)}): ${es ? "el recinto, las fotos, la ficha técnica y el formulario de disponibilidad" : "the venue, photos, spec sheet and availability request form"}`];
     if (clave === "faq") return [`- [${es ? "Preguntas frecuentes" : "Frequently asked questions"}](${url(clave, lang)}): ${es ? "qué incluye, aforo, lluvia, catering, licencia de licor y cómo se cotiza" : "what's included, capacity, rain plan, catering, liquor license and how quotes work"}`];
     const p = pagina(clave);
     return p ? [`- [${p.title[lang].split(" | ")[0]}](${url(clave, lang)}): ${p.description[lang]}`] : [];
-  });
+  }), ...blog];
 }
 
 export function GET() {
@@ -129,6 +132,11 @@ export function GET() {
 
     bloque("Approximate times from the venue",
       TIEMPOS.map((t) => `- ${t.en}: ${t.valorEn}`)),
+
+    bloque("Long-term lease", [
+      `The whole property, the outdoor space or the two-level building can also be leased long term. Zoning: T5-O (NRD-1).`,
+      `Rent, term and delivery conditions are on request, and permits depend on the City of Miami: ${url("alquilerLargo", "en")}`,
+    ]),
 
     bloque("Rates", [
       "Not published. The quote depends on the date, the space used and the setup,",

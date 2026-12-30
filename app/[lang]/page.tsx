@@ -92,6 +92,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <p>{es ? oficina.detalleEs : oficina.detalleEn}</p>
               <p>{es ? "La cocina se puede sumar al alquiler si tu catering la necesita." : "The kitchen can be added to your rental if your caterer needs it."}</p>
               <a className="boton" href="#disponibilidad">{es ? "Preguntar por el edificio" : "Ask about the building"}<Flecha /></a>
+              <p><a href={href("alquilerLargo", lang)}>{es ? "¿Buscas un contrato de varios años? Alquiler a largo plazo" : "Looking for a multi-year lease? See long-term leasing"}</a></p>
             </div>
           </article>
         </div>

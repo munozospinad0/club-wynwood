@@ -12,6 +12,7 @@ import { ENTORNO } from "@/lib/venue";
 import { grafo, breadcrumb, faqPage, localBusiness, eventVenue, webPage } from "@/lib/schema";
 import Calculadora from "@/components/Calculadora";
 import Residencia from "@/components/Residencia";
+import { CierreAlquiler, LecturasAlquiler, UsosPosibles } from "@/components/Alquiler";
 import { ESCENA_DE, fotoEntorno, fotoFaq, fotoGrupoFaq, fotosDeBloques, heroeDe, miniaturaDe, type Escena, type FotoPagina } from "@/lib/fotosPagina";
 import "@/app/portada.css";
 import "@/app/interior.css";
@@ -67,7 +68,7 @@ export async function generateMetadata(
     return {
       // El título decía solo «Frequently asked questions»: no nombraba ni una de las preguntas que se buscan.
       title: lang === "es"
-        ? "Preguntas frecuentes: aforo, lluvia, catering y licencia de licor"
+        ? "Preguntas frecuentes: aforo, lluvia y catering"
         : "FAQ: capacity, rain plan, catering and liquor license",
       description: lang === "es"
         ? "Preguntas frecuentes de Club Wynwood: qué incluye el alquiler, cuánta gente cabe, plan de lluvia, catering y barra, estacionamiento, carga y cómo se cotiza."
@@ -84,7 +85,7 @@ export async function generateMetadata(
         ? "Residencia permanente en EE. UU. — EB-5 Direct"
         : "Permanent residency in the U.S. — EB-5 Direct",
       description: lang === "es"
-        ? "Servicio de Law Offices of Sandra Clavijo, firma de abogados de inmigración en Miami: asesoría en residencia por inversión EB-5 Direct. Servicio independiente del alquiler del venue."
+        ? "Law Offices of Sandra Clavijo, firma de abogados de inmigración en Miami: residencia por inversión EB-5 Direct. Independiente del alquiler del venue."
         : "A service of Law Offices of Sandra Clavijo, a Miami immigration law firm: EB-5 Direct residency-by-investment counsel. Independent from the venue rental.",
       alternates: alternativas("residencia", lang),
     };
@@ -213,7 +214,8 @@ export default async function PaginaInterior(
 
           Antes las 24 eran la misma plantilla: titular de una palabra, tres filas foto/texto iguales y las cifras al
           final. Ahora el primer pantallazo ya responde, y los párrafos largos van plegados debajo de su idea. */}
-      <Portada lang={lang} miga={p.h1[lang]} ojo={p.ojo[lang]} titular={p.titular[lang]} foto={heroe} cifras={p.cifras} />
+      <Portada lang={lang} miga={p.h1[lang]} ojo={p.ojo[lang]} titular={p.titular[lang]} foto={heroe} cifras={p.cifras}
+        cta={clave === "alquilerLargo" ? (es ? "Pedir condiciones" : "Request lease terms") : undefined} />
 
       {/* Bloque de respuesta citable: 40-60 palabras, conclusión primero. */}
       <div className="reja int-lede"><p className="respuesta">{p.respuesta[lang]}</p></div>
@@ -260,6 +262,8 @@ export default async function PaginaInterior(
         </section>
       )}
 
+      {clave === "alquilerLargo" && <UsosPosibles lang={lang} />}
+
       <Recorrido lang={lang} escena={ESCENA_DE[clave] ?? "jardin"} />
 
       {resto.length > 0 && (
@@ -274,7 +278,9 @@ export default async function PaginaInterior(
       {/* El cierre va ANTES de «Relacionado». Quien acaba de leer la página
           está en su punto de más intención: ofrecerle primero más lectura y
           después el formulario es pedirle que se enfríe antes de escribir. */}
-      <Cierre lang={lang} tema={TEMA[clave]?.[lang]} tipo={TIPO[clave]} />
+      {clave === "alquilerLargo"
+        ? <><LecturasAlquiler lang={lang} /><CierreAlquiler lang={lang} /></>
+        : <Cierre lang={lang} tema={TEMA[clave]?.[lang]} tipo={TIPO[clave]} />}
 
       <Seguir lang={lang} actual={clave} />
     </>
@@ -321,8 +327,10 @@ function Texto({ b, lang }: { b: Bloque; lang: Idioma }) {
  * EL PRIMER PANTALLAZO: de qué va, por qué aquí, cuánto cabe y los dos caminos (pedir fecha o verlo en 3D).
  * El `h1` lleva las dos cosas, el tema que se busca y el titular.
  */
-function Portada({ lang, miga, ojo, titular, foto, cifras, texto }: {
+function Portada({ lang, miga, ojo, titular, foto, cifras, texto, cta }: {
   lang: Idioma; miga: string; ojo: string; titular: string; foto: FotoPagina | null; cifras?: Pagina["cifras"]; texto?: string;
+  /** El botón principal, donde lo que se pide no es una fecha (alquiler a largo plazo). */
+  cta?: string;
 }) {
   const es = lang === "es";
   return (
@@ -335,7 +343,7 @@ function Portada({ lang, miga, ojo, titular, foto, cifras, texto }: {
         {/* 24-sep: la primera solicitud real entró por una página así (/en/company-holiday-party) y tuvo que bajar
             cuatro pantallas para encontrar dónde pedir fecha. El botón va donde ya decidió leer. */}
         <div className="int-acciones">
-          <a href="#disponibilidad" className="boton boton-claro">{es ? "Consultar mi fecha" : "Check my date"}<Flecha /></a>
+          <a href="#disponibilidad" className="boton boton-claro">{cta ?? (es ? "Consultar mi fecha" : "Check my date")}<Flecha /></a>
           <a href={`/${lang}/tour`} className="boton boton-hueco">{es ? "Verlo en 3D" : "See it in 3D"}</a>
         </div>
       </div>
@@ -428,7 +436,7 @@ function Comparacion({ lang }: { lang: Idioma }) {
  * barrio. A la novia que busca sitio para su boda, «465 millones de gasto en
  * comida y bebida» no le dice nada y le alarga la página.
  */
-const CON_ENTORNO = new Set<ClaveRuta>(["corporativo", "swimWeek", "offsite", "popups", "produccion", "artbasel", "barrio"]);
+const CON_ENTORNO = new Set<ClaveRuta>(["alquilerLargo", "corporativo", "swimWeek", "offsite", "popups", "produccion", "artbasel", "barrio"]);
 
 /**
  * El barrio en números, con la fuente a la vista.
@@ -559,7 +567,7 @@ const FAMILIA: Record<string, "espacio" | "ocasion" | "referencia"> = {
   bodasIntimas: "ocasion",
   cumpleanosAdultos: "ocasion",
   offsite: "ocasion",
-  jardin: "espacio", tikiHut: "espacio",
+  jardin: "espacio", tikiHut: "espacio", alquilerLargo: "espacio",
   bodas: "ocasion", corporativo: "ocasion", quinces: "ocasion",
   graduaciones: "ocasion", popups: "ocasion", produccion: "ocasion",
   artbasel: "ocasion", finDeAno: "ocasion", pequenos: "ocasion",
@@ -613,7 +621,7 @@ function Seguir({ lang, actual }: { lang: Idioma; actual: ClaveRuta }) {
 
   // Sin repetidos y con tope: tres de su familia en rueda, un espacio y, si faltan (los dos espacios solo se tienen el uno al otro),
   // las que más se piden. Cuatro siempre: con cinco quedaba un hueco al final de la reja.
-  const pedidas = PAGINAS.filter((p) => p.clave !== actual && ["aforos", "bodas", "corporativo"].includes(p.clave));
+  const pedidas = PAGINAS.filter((p) => p.clave !== actual && (actual === "alquilerLargo" ? ["aforos", "barrio"] : ["aforos", "bodas", "corporativo"]).includes(p.clave));
   const vistos = new Set<string>();
   const elegidas = [...enRueda, ...espacios, ...pedidas]
     .filter((p) => !vistos.has(p.clave) && vistos.add(p.clave))

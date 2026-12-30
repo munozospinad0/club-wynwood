@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { IDIOMAS, RUTAS, type ClaveRuta, type Idioma } from "@/lib/i18n";
+import { SLUGS } from "@/lib/blog/slugs";
 
 /**
  * Cambia de idioma manteniendo la MISMA página.
@@ -24,7 +25,9 @@ export default function SelectorIdioma({ lang }: { lang: Idioma }) {
     (k) => RUTAS[k][lang] === segActual
   );
 
-  const segOtro = clave ? RUTAS[clave][otro] : "";
+  // El blog tiene un nivel más: /es/blog/<artículo> ↔ /en/blog/<artículo>.
+  const articulo = Object.values(SLUGS).find((s) => s[lang] === partes[2]);
+  const segOtro = segActual === "blog" ? `blog${articulo ? `/${articulo[otro]}` : ""}` : clave ? RUTAS[clave][otro] : "";
   const destino = segOtro ? `/${otro}/${segOtro}` : `/${otro}`;
 
   return (

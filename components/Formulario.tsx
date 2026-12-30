@@ -51,12 +51,12 @@ import { VENUE } from "@/lib/venue";
  */
 
 const CRM = process.env.NEXT_PUBLIC_CRM_URL ?? "https://crm-wynwood.vercel.app";
-const ENDPOINT = `${CRM}/api/solicitud`;
+export const ENDPOINT = `${CRM}/api/solicitud`;
 
 type Estado = "idle" | "enviando" | "ok" | "error";
 
 /** Lee una cookie por nombre. Devuelve "" si no está o si están bloqueadas. */
-function cookie(nombre: string): string {
+export function cookie(nombre: string): string {
   try {
     const m = document.cookie.match(new RegExp("(?:^|; )" + nombre + "=([^;]*)"));
     return m ? decodeURIComponent(m[1]) : "";
@@ -65,7 +65,7 @@ function cookie(nombre: string): string {
   }
 }
 
-function idUnico(): string {
+export function idUnico(): string {
   return typeof crypto !== "undefined" && crypto.randomUUID
     ? crypto.randomUUID()
     : `cw-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
@@ -89,7 +89,7 @@ function idUnico(): string {
  * hecha para él. La página por defecto es la inglesa, así que lo veía casi todo
  * el mundo.
  */
-const PREFIJOS: Array<{ cc: string; iso: string; es: string; en: string }> = [
+export const PREFIJOS: Array<{ cc: string; iso: string; es: string; en: string }> = [
   { cc: "1", iso: "US", es: "Estados Unidos +1", en: "United States +1" },
   { cc: "57", iso: "CO", es: "Colombia +57", en: "Colombia +57" },
   { cc: "52", iso: "MX", es: "México +52", en: "Mexico +52" },
@@ -284,7 +284,7 @@ function Opciones({ nombre, lista, valor }: { nombre: string; lista: Array<{ val
 }
 
 /** Tres intentos con espera creciente. Un 4xx no se reintenta: no mejora. */
-async function entregar(cuerpo: Record<string, unknown>): Promise<Respuesta | null> {
+export async function entregar(cuerpo: Record<string, unknown>): Promise<Respuesta | null> {
   for (let intento = 1; intento <= 3; intento++) {
     try {
       const r = await fetch(ENDPOINT, {

@@ -4,6 +4,7 @@ import { BASE, BCP47, IDIOMAS, IDIOMA_POR_DEFECTO, RUTAS, todasLasRutas, url, ty
 import { pagina } from "@/lib/contenido";
 import { foto, PORTADA } from "@/lib/fotos";
 import { fotoFaq, heroeDe } from "@/lib/fotosPagina";
+import { ARTICULOS, alternativasBlog } from "@/lib/blog";
 
 /**
  * Sitemap con alternativas por idioma.
@@ -50,7 +51,7 @@ function imagenDe(clave: ClaveRuta, lang: Idioma): string[] | undefined {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return todasLasRutas().map(({ clave, lang, url: loc }) => ({
+  const paginas: MetadataRoute.Sitemap = todasLasRutas().map(({ clave, lang, url: loc }) => ({
     url: loc,
     lastModified: LASTMOD,
     changeFrequency: clave === "home" ? ("weekly" as const) : ("monthly" as const),
@@ -65,6 +66,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     images: imagenDe(clave as ClaveRuta, lang),
   }));
+
+  // El blog: solo lo publicado, nunca un borrador (tampoco en las vistas previas).
+  const publicados = ARTICULOS.filter((a) => a.estado === "publicado");
+  const blog: MetadataRoute.Sitemap = IDIOMAS.flatMap((lang) => [
+    ...(publicados.length ? [{ url: alternativasBlog(lang).canonical, lastModified: publicados[0].fecha, alternates: { languages: alternativasBlog(lang).languages } }] : []),
+    ...publicados.map((a) => ({
+      url: alternativasBlog(lang, a).canonical,
+      lastModified: a.fecha,
+      alternates: { languages: alternativasBlog(lang, a).languages },
+      images: [`${BASE}${foto(a.foto).src}`],
+    })),
+  ]);
+  return [...paginas, ...blog];
 }
 
 /** Se exporta para que un test pueda comprobar que salen 7 x 2 = 14 URLs. */

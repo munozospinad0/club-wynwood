@@ -1688,20 +1688,20 @@ export const PAGINAS: Pagina[] = [
     h1: { es: "Alquiler a largo plazo", en: "Long-term lease" },
     titular: { es: "Un predio entero para tu concepto.", en: "A whole property for your concept." },
     respuesta: {
-      es: "Club Wynwood se alquila también a largo plazo: ~22.000 ft² al aire libre, con un jardín y un pabellón techado, y un edificio de dos niveles de 15.961 ft² en el mismo predio de esquina, en 2129 NW 1st Ct, Miami. La zonificación es T5-O, dentro del NRD-1 de Wynwood. La renta, el plazo y las condiciones de entrega se dan a solicitud.",
-      en: "Club Wynwood is also available for long-term lease: ~22,000 sq ft outdoors, with a garden and a covered pavilion, plus a two-level, 15,961 sq ft building on the same corner property at 2129 NW 1st Ct, Miami. Zoning is T5-O, inside Wynwood's NRD-1 district. Rent, term and delivery conditions are available on request.",
+      es: "Club Wynwood se alquila también a largo plazo: ~22.000 ft² al aire libre, con un jardín y un pabellón techado, y un edificio de dos niveles en el mismo predio de esquina, en 2129 NW 1st Ct, Miami. La zonificación es T5-O, dentro del NRD-1 de Wynwood. La renta, el plazo y las condiciones de entrega se dan a solicitud.",
+      en: "Club Wynwood is also available for long-term lease: ~22,000 sq ft outdoors, with a garden and a covered pavilion, plus a two-level building on the same corner property at 2129 NW 1st Ct, Miami. Zoning is T5-O, inside Wynwood's NRD-1 district. Rent, term and delivery conditions are available on request.",
     },
     title: {
       es: "Alquiler comercial a largo plazo en Wynwood | Club Wynwood",
       en: "Venue for Long-Term Lease in Wynwood, Miami | Club Wynwood",
     },
     description: {
-      es: "Predio comercial en alquiler a largo plazo en Wynwood, Miami: ~22.000 ft² al aire libre y edificio de 15.961 ft², zonificación T5-O. Condiciones a solicitud.",
-      en: "Commercial property for long-term lease in Wynwood, Miami: ~22,000 sq ft outdoors plus a 15,961 sq ft building, zoned T5-O (NRD-1). Terms on request.",
+      es: "Predio comercial en alquiler a largo plazo en Wynwood, Miami: ~22.000 ft² al aire libre y edificio de dos niveles, zonificación T5-O. Condiciones a solicitud.",
+      en: "Commercial property for long-term lease in Wynwood, Miami: ~22,000 sq ft outdoors plus a two-level building, zoned T5-O (NRD-1). Terms on request.",
     },
     cifras: [
       { etiqueta: { es: "Al aire libre", en: "Outdoors" }, valor: { es: "~22.000 ft²", en: "~22,000 sq ft" } },
-      { etiqueta: { es: "Edificio, 2 niveles", en: "Building, 2 levels" }, valor: { es: "15.961 ft²", en: "15,961 sq ft" } },
+      { etiqueta: { es: "Edificio de 1940", en: "Building from 1940" }, valor: { es: "2 niveles", en: "2 levels" } },
       { etiqueta: { es: "Zonificación (NRD-1)", en: "Zoning (NRD-1)" }, valor: "T5-O" },
       { etiqueta: { es: "Disponible", en: "Available" }, valor: { es: "Ya", en: "Now" } },
     ],
@@ -1726,8 +1726,8 @@ export const PAGINAS: Pagina[] = [
       {
         titulo: { es: "El edificio, con cocina", en: "The building, with a kitchen" },
         cuerpo: {
-          es: "Dos niveles, 15.961 ft² y construcción de 1940. Tiene un salón a doble altura, salas en el nivel superior y cocina. El estado de instalaciones, equipos y baños se revisa en la visita.",
-          en: "Two levels, 15,961 sq ft, built in 1940. It has a double-height hall, rooms on the upper level and a kitchen. The condition of systems, equipment and restrooms is reviewed at the site visit.",
+          es: "Dos niveles y construcción de 1940; la superficie exacta se entrega a solicitud. Tiene un salón a doble altura, salas en el nivel superior y cocina. El estado de instalaciones, equipos y baños se revisa en la visita.",
+          en: "Two levels, built in 1940; the exact area is available on request. It has a double-height hall, rooms on the upper level and a kitchen. The condition of systems, equipment and restrooms is reviewed at the site visit.",
         },
       },
       {

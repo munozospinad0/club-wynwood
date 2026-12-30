@@ -104,10 +104,10 @@ export const adecuacion: Articulo = {
       titulo: { es: "Si visitas Club Wynwood", en: "If you visit Club Wynwood" },
       parrafos: {
         es: [
-          "El edificio es de 1940, tiene dos niveles, 15.961 ft² y cocina. Las imágenes del interior rotuladas como visualización no son fotos. Ven con tu arquitecto o contratista: el estado real se comprueba en la visita.",
+          "El edificio es de 1940, tiene dos niveles y cocina. Las imágenes del interior rotuladas como visualización no son fotos. Ven con tu arquitecto o contratista: el estado real se comprueba en la visita.",
         ],
         en: [
-          "The building dates from 1940 and has two levels, 15,961 sq ft and a kitchen. Interior images labeled as renderings on this site are not photos. Come with your architect or contractor: the actual condition is checked at the site visit.",
+          "The building dates from 1940 and has two levels and a kitchen. Interior images labeled as renderings on this site are not photos. Come with your architect or contractor: the actual condition is checked at the site visit.",
         ],
       },
     },

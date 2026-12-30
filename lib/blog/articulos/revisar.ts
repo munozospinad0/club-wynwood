@@ -100,10 +100,10 @@ export const revisar: Articulo = {
       titulo: { es: "Cómo responde Club Wynwood", en: "How Club Wynwood answers" },
       parrafos: {
         es: [
-          "Publicamos lo que está comprobado: ~22.000 ft² al aire libre, con ~4.000 ft² bajo techo, un edificio de 15.961 ft² de 1940, zonificación T5-O dentro del NRD-1 y dos entradas por calles distintas. Lo que no hemos medido (potencia eléctrica, estacionamiento, límites de sonido, baños) lo decimos así y se revisa en la visita.",
+          "Publicamos lo que podemos sostener: ~22.000 ft² al aire libre, con ~4.000 ft² bajo techo, un edificio de dos niveles de 1940, zonificación T5-O dentro del NRD-1 y dos entradas por calles distintas. Lo que no hemos medido o está por confirmar (superficie exacta del edificio, potencia eléctrica, estacionamiento, límites de sonido, baños) lo decimos así y se revisa en la visita.",
         ],
         en: [
-          "We publish what is verified: ~22,000 sq ft outdoors with ~4,000 sq ft under a roof, a 15,961 sq ft building from 1940, T5-O zoning inside the NRD-1, and two entrances on different streets. What we haven't measured (electrical service, parking, sound limits, restrooms) we say so, and it gets reviewed at the site visit.",
+          "We publish what we can stand behind: roughly 22,000 sq ft outdoors with ~4,000 sq ft under a roof, a two-level building from 1940, T5-O zoning inside the NRD-1, and two entrances on different streets. What we haven't measured or is still being confirmed (exact building area, electrical service, parking, sound limits, restrooms) we say so, and it gets reviewed at the site visit.",
         ],
       },
     },

@@ -95,11 +95,11 @@ export const licencias: Articulo = {
       parrafos: {
         es: [
           "Consulta con tu abogado una condición que te deje salir, o que aplace la renta, si la ciudad o el estado no aprueban tu uso. Es más fácil negociarla antes de firmar que explicarla después.",
-          "Club Wynwood tiene licencia de licor propia. Lo que pueda aplicarse a un negocio permanente se revisa caso por caso.",
+          "En Club Wynwood, el tipo de licencia de licor y lo que pueda aplicarse a un negocio permanente se confirman caso por caso.",
         ],
         en: [
           "Ask your attorney about a condition that lets you walk away, or delays rent, if the City or the state doesn't approve your use. It is easier to negotiate before signing than to explain afterward.",
-          "Club Wynwood holds its own liquor license. What could apply to a permanent business is reviewed case by case.",
+          "At Club Wynwood, the type of liquor license and what could apply to a permanent business are confirmed case by case.",
         ],
       },
     },

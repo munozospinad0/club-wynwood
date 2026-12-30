@@ -1,0 +1,31 @@
+/* EL BLOG (app/[lang]/blog). Usa además `.int-*` de app/interior.css. */
+.bl-cab { padding-block: 56px 48px; }
+.bl-cab h1 { margin: 28px 0 0; max-width: 17em; font-size: clamp(38px, 4.8vw, 72px); line-height: 1.02; }
+.bl-cab .respuesta { margin: 26px 0 0; max-width: 38em; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.5; color: var(--tinta); }
+.bl-meta { margin: 20px 0 0; font-size: 15px; color: var(--texto); }
+.bl-aviso { margin: 0 0 24px; padding: 12px 18px; border-radius: 12px; background: #fdebe8; font-size: 15px; color: var(--tinta); }
+.bl-foto { max-width: 1000px; }
+.bl-foto .int-marco { aspect-ratio: 16 / 9; }
+.bl-texto { max-width: 46em; padding-block: 56px 88px; font-size: 18px; line-height: 1.65; color: var(--tinta-2); }
+.bl-texto h2 { margin: 0; font-size: clamp(28px, 2.6vw, 40px); }
+.bl-texto section + section { margin-top: 52px; }
+.bl-texto p { margin: 16px 0 0; }
+.bl-texto > p:not(.int-enlaces) { margin-top: 28px; }
+.bl-texto > .int-enlaces { margin-top: 48px; }
+.bl-texto ul, .bl-texto ol { margin: 16px 0 0; padding-left: 1.3em; }
+.bl-texto li { margin-top: 8px; }
+.bl-texto sup { font-size: 12.5px; line-height: 0; }
+.bl-texto sup a { padding: 6px 2px; color: var(--acento); text-decoration: none; }
+.bl-fuentes { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--regla); font-size: 15.5px; }
+.bl-fuentes h2 { font-size: 24px; }
+.bl-fuentes li { overflow-wrap: anywhere; scroll-margin-top: 100px; }
+.bl-fuentes a { color: var(--tinta); }
+.bl-lista { display: grid; gap: 44px 28px; padding-bottom: 104px; }
+.bl-tarjeta { display: block; color: var(--tinta); text-decoration: none; }
+.bl-tarjeta .int-marco { margin-bottom: 16px; }
+.bl-tarjeta h2, .bl-tarjeta h3 { font: 600 21px/1.3 var(--cuerpo); letter-spacing: -.015em; }
+.bl-tarjeta p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--texto); }
+@media (hover: hover) and (pointer: fine) { .bl-tarjeta:hover :is(h2, h3) { text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 4px; } }
+@media (min-width: 700px) { .bl-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .bl-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .bl-cab { padding-block: 32px 34px; } .bl-texto { padding-block: 40px 64px; } }

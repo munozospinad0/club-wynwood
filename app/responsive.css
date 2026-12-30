@@ -1,6 +1,7 @@
 /* Comportamiento en pantallas chicas: cabecera, pie, rejas y la barra fija del teléfono. */
 
 /* ---------- CABECERA Y PIE ---------- */
+@media (max-width: 1240px) { .cab-enlaces { gap: 18px; } .cab-enlaces a { font-size: 14.5px; white-space: nowrap; } }
 @media (max-width: 1080px) { .cab-enlaces { display: none; } }
 @media (max-width: 760px) {
   :root { --barra: 62px; }

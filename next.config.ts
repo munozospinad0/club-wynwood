@@ -72,6 +72,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/es/tiki-hut", destination: "/es/el-pabellon", permanent: true },
       { source: "/en/tiki-hut", destination: "/en/the-pavilion", permanent: true },
+      // La invitación al evento del 18-nov-2026, ya pasado: quien conserve el enlace busca el inmueble.
+      { source: "/es/preview", destination: "/es/alquiler-largo-plazo-wynwood", permanent: false },
+      { source: "/en/preview", destination: "/en/long-term-lease-wynwood", permanent: false },
       { source: "/tiki-hut", destination: "/es/el-pabellon", permanent: true },
     ];
   },

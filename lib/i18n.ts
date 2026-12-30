@@ -81,6 +81,8 @@ export const RUTAS = {
   bodas: { es: "bodas", en: "weddings" },
   corporativo: { es: "eventos-corporativos", en: "corporate-events" },
   produccion: { es: "produccion-y-rodajes", en: "film-and-production" },
+  /* Contratos de varios años: edificio, exterior o el predio completo (30-dic-2026). Formulario propio en components/Alquiler.tsx. */
+  alquilerLargo: { es: "alquiler-largo-plazo-wynwood", en: "long-term-lease-wynwood" },
   faq: { es: "preguntas-frecuentes", en: "faq" },
   guia: { es: "organizar-un-evento-en-wynwood", en: "hosting-an-event-in-wynwood" },
   quinces: { es: "quinceaneras", en: "quinceaneras" },

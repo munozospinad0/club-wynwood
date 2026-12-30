@@ -8,6 +8,14 @@ y se archiva cuando el dominio se mueva.
 
 ---
 
+## 30 de diciembre de 2026: alquiler a largo plazo y blog (rama `seo/alquiler-largo-2027`)
+
+- Página nueva `/en/long-term-lease-wynwood` y `/es/alquiler-largo-plazo-wynwood`: textos en `lib/contenido.ts`, piezas en `components/Alquiler.tsx`,
+  formulario en `components/FormularioAlquiler.tsx`. Usa el mismo `/api/solicitud`; el motivo va en `tipo` y al principio de `mensaje`.
+- `/en/preview` y `/es/preview` redirigen a esa página (`next.config.ts`). El código de la preventa sigue en el repo.
+- Blog en `lib/blog/`: un archivo por artículo, en los dos idiomas. **No hay programación.** Un artículo en `borrador` da 404 en producción y no sale en el
+  sitemap; solo se ve en desarrollo y en las vistas previas de Vercel, con aviso y noindex. Para publicarlo: `estado: "publicado"` y desplegar.
+
 ## 24 de diciembre de 2026: el recorrido en 3D y el sistema visual nuevo
 
 - **La portada y `/tour` abren con una maqueta 3D** (`components/maqueta/`, `lib/maqueta.ts`, `app/maqueta.css`): siete slides, un tema por
